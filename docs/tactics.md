@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `c8a415f4eee10379273d69d8aa01d8d32a999044`
+Mathlib version: `8189cb0d0154bd40af2f8a78dfaa420489b5c505`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -881,7 +881,6 @@ Apply a function to an equality or inequality in either a local hypothesis or th
 * If the goal is `a ≤ b` (or similarly for `a < b`), and `f` is actually an `OrderIso`,
   `apply_fun f` will replace the goal with `f a ≤ f b`.
   If `f` is anything else (e.g. just a function, or an `Equiv`), `apply_fun` will fail.
-
 
 Typical usage is:
 ```lean
@@ -4409,7 +4408,6 @@ An inclusion family is declared using `registerInclusionFamily` and can be exten
 The `core` family provides reasoning about logical operators `∧`, `∨`, `¬` and `=`. This family
 is recommended to be included by default.
 
-
 * `inclusion [fam₁, x := e]` sets the parameter named `x` to the value of the term `e`.
   All the families in an `inclusion` call can access this parameter.
 * `inclusion (config := cfg) [fam₁, ...]` uses `cfg : InclusionConfig` as configuration options.
@@ -4906,28 +4904,33 @@ Given an instance `CanLift β γ`, `lift` can also lift `α → β` to `α → �
 automatically generates an instance `CanLift (Π a, β a) (Π a, γ a)`.
 
 `lift` is in some sense dual to the `zify` tactic. `lift (z : ℤ) to ℕ` will change the type of an
-integer `z` (in the supertype) to `ℕ` (the subtype), given a proof that `z ≥ 0`;
-propositions concerning `z` will still be over `ℤ`. `zify` changes propositions about `ℕ` (the
-subtype) to propositions about `ℤ` (the supertype), without changing the type of any variable.
+integer `z` \(in the supertype\) to `ℕ` \(the subtype\), given a proof that `z ≥ 0`;
+propositions concerning `z` will still be over `ℤ`. `zify` changes propositions about `ℕ` \(the
+subtype\) to propositions about `ℤ` \(the supertype\), without changing the type of any variable.
 
 The `norm_cast` tactic can be used after `lift` to normalize introduced casts.
 
 * `lift e to t using h with x` uses the expression `h` to prove the lifting condition `cond e`.
   If `h` is a variable, `lift` will try to clear it from the context. If you want to keep `h` in
-  the context, write `lift e to t using h with x rfl h` (see below).
+  the context, write `lift e to t using h with x rfl h` \(see below\).
+
 * If `e` is a variable, `lift e to t` is equivalent to `lift e to t with e`. The original variable
   `e` will be cleared from the context.
-* `lift e to t with x hx` adds `hx : ↑x = e` to the context (and if `e` is a variable, does not
-  clear it).
-* `lift e to t with x hx h` adds `hx : ↑x = e` and `h : cond e` to the context (and if `e` is a
-  variable, does not clear it). In particular, `lift e to t using h with x hx h`, where `h` is a
+
+* `lift e to t with x hx` adds `hx : ↑x = e` to the context \(and if `e` is a variable, does not
+  clear it\).
+
+* `lift e to t with x hx h` adds `hx : ↑x = e` and `h : cond e` to the context \(and if `e` is a
+  variable, does not clear it\). In particular, `lift e to t using h with x hx h`, where `h` is a
   variable, keeps `h` in the context.
-* `lift e to t with x rfl h` adds `h : cond e` to the context (and if `e` is a variable, does not
-  clear it). In particular, `lift e to t using h with x rfl h`, where `h` is a variable, keeps `h`
+
+* `lift e to t with x rfl h` adds `h : cond e` to the context \(and if `e` is a variable, does not
+  clear it\). In particular, `lift e to t using h with x rfl h`, where `h` is a variable, keeps `h`
   in the context.
 
 Examples:
-```lean
+
+```
 def P (n : ℤ) : Prop := n = 3
 
 example (n : ℤ) (h : P n) : n = 3 := by
