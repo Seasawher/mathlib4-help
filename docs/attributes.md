@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `8189cb0d0154bd40af2f8a78dfaa420489b5c505`
+Mathlib version: `6e8bb2cc53f23464302c4f2251037ccf3799a3a5`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -100,12 +100,6 @@ Mathlib version: `8189cb0d0154bd40af2f8a78dfaa420489b5c505`
 
 ## aesop_finiteness_proc
  simprocs in the Aesop rule set 'finiteness'
-
-## aesop_finsetNonempty
- simp theorems in the Aesop rule set 'finsetNonempty'
-
-## aesop_finsetNonempty_proc
- simprocs in the Aesop rule set 'finsetNonempty'
 
 ## algebraize
  Tag that lets the `algebraize` tactic know which `Algebra` property corresponds to this `RingHom`

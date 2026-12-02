@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `8189cb0d0154bd40af2f8a78dfaa420489b5c505`
+Mathlib version: `6e8bb2cc53f23464302c4f2251037ccf3799a3a5`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -700,7 +700,7 @@ and `S` that appear are comparable, in the sense that either `R` is an `S`-algeb
 `R`-algebra.
 
 * `algebra with R` uses the term `R` as the scalar ring, instead of attempting to infer it
-automatically.
+  automatically.
 
 ## algebra
 Defined in: `Mathlib.Tactic.Algebra.algebraWith`
@@ -719,7 +719,7 @@ and `S` that appear are comparable, in the sense that either `R` is an `S`-algeb
 `R`-algebra.
 
 * `algebra with R` uses the term `R` as the scalar ring, instead of attempting to infer it
-automatically.
+  automatically.
 
 ## algebraize
 Defined in: `Mathlib.Tactic.tacticAlgebraize__`
