@@ -1,6 +1,6 @@
 # Options
 
-Mathlib version: `8189cb0d0154bd40af2f8a78dfaa420489b5c505`
+Mathlib version: `6e8bb2cc53f23464302c4f2251037ccf3799a3a5`
 
 ## Elab.async
 type: `Bool`
@@ -5023,6 +5023,13 @@ default: `false`
 enable/disable tracing for the given module and submodules
 
 ## trace.Tactic.positivity
+type: `Bool`
+
+default: `false`
+
+enable/disable tracing for the given module and submodules
+
+## trace.Tactic.positivity.cache
 type: `Bool`
 
 default: `false`

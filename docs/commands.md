@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `8189cb0d0154bd40af2f8a78dfaa420489b5c505`
+Mathlib version: `6e8bb2cc53f23464302c4f2251037ccf3799a3a5`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -905,7 +905,94 @@ where the option is set to `true` *downwards*, whereas the `#min_imports` *comma
 imports needed from the command *upwards*.
 
 ## \#import_diff
-Defined in: `«command#import_diff_»`
+Defined in: `ImportGraph.importDiff`
+
+`#import_diff` compares two import states with respect to the import hierarchy, and reports
+statistics on the difference. (The compared imports do not need to be present in the current file.)
+
+There are two ways to use `import_diff`:
+
+**Relative** to the current file's imports, using `+` and `-`:
+
+```
+#import_diff
+  +public import Foo
+  -meta import Bar.Baz
+  +import Bar
+```
+
+This will take the current file's imports as the initial import state, and diff against the final import state constructed by adding in the `+` imports and removing the `-` imports.
+
+**Absolute**, using `to` and optionally `from`. The `from` imports are the initial import state, and the `to` imports the final one. If `from` is omitted, the current file's imports are used as the initial import state.
+
+```
+#import_diff
+  from
+    public import Foo
+    meta import Bar
+    import Baz
+  to
+    public import Foo
+    meta import Bar.Baz
+    import Bar
+    import Baz
+```
+
+Note: in both cases, imports may be separated by `;` instead of newlines, if desired.
+
+The output is a table of the form
+
+```null
+                 Δ   +   -   ∩
+modules imported •   •   •   •
+
+public           •   •   •   •
+private          •   •   •   •
+public meta      •   •   •   •
+private meta     •   •   •   •
+
+previous modules •   •   •   •
+ir loaded        •   •   •   •
+
+                 Δ   new old
+build depth      •   •   •
+```
+
+(Changes due to `import all` are shown only if nonzero.)
+
+**Columns:**
+- `Δ`: the net changes (collapsing `+` and `-`)
+- `+`: the size of the final state not present in the initial state
+- `-`: the size of the initial state not present in the final state
+- `∩`: the size of the overlap between the initial and final states
+
+**Rows:**
+- `modules imported`: The comparison of `modules imported` is module-system aware, and only
+  includes modules that actually make it to the environment (i.e. whose `*.olean`s are actually
+  loaded).
+- `public`/`private`/...: The count of changes to phase and visibility. Note that this might exceed
+  modules imported, as the availability of a module might change between the initial and final
+  state while it is imported in both. E.g., a module may have been upgraded from a private import to
+  a public import, or a module might now be imported as both meta and non-meta, while its imported
+  status remained unchanged.
+- `previous modules` compares the total number of prior modules in the build graph, ignoring module
+  system annotations.
+- `ir loaded`: compares the number of modules whose IR is loaded. `meta` imports cause more IR to
+  be loaded, as the IR for every module above them is loaded, ignoring module system annotations.
+  (Note: this is only accurate for `lake build`, as the server loads much more IR.)
+- `build depth`: compares the old and new depth of the build graph (counting the current module),
+  ignoring module system annotations.
+
+### Notes
+
+- Lean prepends `public import Init` and `public meta import Init` to each file behind the scenes
+  (assuming you have not written `prelude`, which suppresses this behavior). However, the shared
+  column (`∩`) deliberately ignores all contributions from these `Init` imports to provide a more
+  useful sense of what two import states have in common. (`build depth` is the only statistic which
+  *does* include contributions from `Init`.)
+
+## \#import_diff
+Defined in: `ImportGraph.oldImportDiff`
 
 `#import_diff foo bar ...` computes the new transitive imports that are added to a given file when
 modules `foo, bar, ...` are added to the set of imports of the file. More precisely, it computes the
