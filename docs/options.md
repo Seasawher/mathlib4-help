@@ -1,6 +1,6 @@
 # Options
 
-Mathlib version: `6e8bb2cc53f23464302c4f2251037ccf3799a3a5`
+Mathlib version: `065b579eb34c2ff551de6ae0177932a0667ef550`
 
 ## Elab.async
 type: `Bool`
@@ -2869,7 +2869,7 @@ Number of results requested from statesearch (default 6)
 ## statesearch.revision
 type: `String`
 
-default: `"v4.37.0-rc1"`
+default: `"v4.37.0-rc2"`
 
 Revision of LeanStateSearch to use
 

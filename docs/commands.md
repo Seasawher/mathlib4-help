@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `6e8bb2cc53f23464302c4f2251037ccf3799a3a5`
+Mathlib version: `065b579eb34c2ff551de6ae0177932a0667ef550`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -1359,7 +1359,7 @@ Defined in: `Lean.Parser.Command.printSig`
 Defined in: `Lean.Parser.Command.printAxioms`
 
 Prints the axioms used by a declaration, directly or indirectly.
-Please consult [the reference manual](https://lean-lang.org/doc/reference/4.37.0-rc1/find/?domain=Verso.Genre.Manual.section&name=validating-proofs) to understand the significance of the output.
+Please consult [the reference manual](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=validating-proofs) to understand the significance of the output.
 
 ## \#print
 Defined in: `Lean.Parser.Command.printTacTags`
