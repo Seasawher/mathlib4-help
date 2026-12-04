@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `065b579eb34c2ff551de6ae0177932a0667ef550`
+Mathlib version: `f7c961f0f9d707a693f6a51d6fcbb714e6c80369`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -530,6 +530,40 @@ example (x : Three) (p : Three → Prop) : p x := by
 ```
 
 `@[induction_eliminator]` works similarly for the `induction` tactic.
+
+## cat_nf
+ The `cat_nf` simp set records normal forms in category theory.
+
+Definitional unfolding theorems for functors, natural transformations and other categorical
+structures usually belong to this simp set.
+
+The standard practices for normalizing expressions in category theory are
+- Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
+- Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
+- Functor-like behaviors are applied. For instance, functorial projections are applied,
+  which means that eg `φ.app x ≫ ψ.app x` is the normal form of `(φ ≫ ψ).app x`.
+
+To keep this simp set confluent and predictable, please do not tag commutative diagrams with
+`cat_nf`: instances of `NatTrans.naturality` should not be tagged. Similarly,
+`CommaMorphism.w` should not be tagged.
+The `cat_nf` simp set records normal forms in category theory.
+
+Definitional unfolding theorems for functors, natural transformations and other categorical
+structures usually belong to this simp set.
+
+The standard practices for normalizing expressions in category theory are
+- Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
+- Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
+- Functor-like behaviors are applied. For instance, functorial projections are applied,
+  which means that eg `φ.app x ≫ ψ.app x` is the normal form of `(φ ≫ ψ).app x`.
+
+To keep this simp set confluent and predictable, please do not tag commutative diagrams with
+`cat_nf`: instances of `NatTrans.naturality` should not be tagged. Similarly,
+`CommaMorphism.w` should not be tagged.
+
+## cat_nf_proc
+ simproc set for cat_nf_proc
+Simplification procedure
 
 ## category_parenthesizer
  Register a parenthesizer for a syntax category.
