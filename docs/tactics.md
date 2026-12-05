@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `065b579eb34c2ff551de6ae0177932a0667ef550`
+Mathlib version: `f7c961f0f9d707a693f6a51d6fcbb714e6c80369`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
