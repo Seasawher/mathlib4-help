@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `f7c961f0f9d707a693f6a51d6fcbb714e6c80369`
+Mathlib version: `c2eaf807294d861704d89fbb9b72dba704741f0a`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
