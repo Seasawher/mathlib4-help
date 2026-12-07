@@ -1,6 +1,6 @@
 # Options
 
-Mathlib version: `f3b3c8db0dfe49acf351401f7c36a4267ff4a5bd`
+Mathlib version: `6ab08a033f29692d52a38863426c26b85ddbd89e`
 
 ## Elab.async
 type: `Bool`
