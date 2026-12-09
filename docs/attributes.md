@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `f5b7d335d253ead4ba240b0748f9eb3c2f4855a3`
+Mathlib version: `58222e8614fcdb3cc8bb124d3be262fd9ea9ccb2`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -632,6 +632,7 @@ commutators `TensorProduct.comm` inwards (to the right) until they cancel agains
 co-multiplications.
 
 The simp set makes the following choice of normal form
+
 * It regards `TensorProduct.map`, `TensorProduct.assoc`, `TensorProduct.comm` as the primitive
   constructions and rewrites everything else such as `lTensor`, `leftComm` using them.
 * It rewrites both sides into a right associated composition of linear maps.
@@ -655,6 +656,7 @@ commutators `TensorProduct.comm` inwards (to the right) until they cancel agains
 co-multiplications.
 
 The simp set makes the following choice of normal form
+
 * It regards `TensorProduct.map`, `TensorProduct.assoc`, `TensorProduct.comm` as the primitive
   constructions and rewrites everything else such as `lTensor`, `leftComm` using them.
 * It rewrites both sides into a right associated composition of linear maps.
@@ -1600,6 +1602,7 @@ prescribed by the presence of unitors, associators and commutators in its expres
 
 This simp set is opinionated about its normal form, which is why it cannot be used concurrently with
 some of the simp lemmas in the standard simp set:
+
 * It eliminates all mentions of whiskers by rewriting them to tensored homs,
   which goes against `whiskerLeft_id` and `id_whiskerRight`:
   `X ◁ f = 𝟙 X ⊗ₘ f`, `f ▷ X = 𝟙 X ⊗ₘ f`.
@@ -1634,6 +1637,7 @@ prescribed by the presence of unitors, associators and commutators in its expres
 
 This simp set is opinionated about its normal form, which is why it cannot be used concurrently with
 some of the simp lemmas in the standard simp set:
+
 * It eliminates all mentions of whiskers by rewriting them to tensored homs,
   which goes against `whiskerLeft_id` and `id_whiskerRight`:
   `X ◁ f = 𝟙 X ⊗ₘ f`, `f ▷ X = 𝟙 X ⊗ₘ f`.
