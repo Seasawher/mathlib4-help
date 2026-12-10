@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `f5b7d335d253ead4ba240b0748f9eb3c2f4855a3`
+Mathlib version: `58222e8614fcdb3cc8bb124d3be262fd9ea9ccb2`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -3330,6 +3330,7 @@ This tactic is based on `aesop`. It calls `assumption`, `intros`, `positivity`, 
 lemma or rule added to the `finiteness` ruleset, except that all `simp` rules are disabled.
 
 This tactic is extensible. By adding more rules, `finiteness` can prove more goals. For example:
+
 * `@[aesop (rule_sets := [finiteness]) safe 50] lemma ...`
 * `add_aesop_rules safe tactic (rule_sets := [finiteness]) (by ...)`
 
@@ -3355,6 +3356,7 @@ This tactic is based on `aesop`. It calls `assumption`, `intros`, `positivity`, 
 lemma or rule added to the `finiteness` ruleset, except that all `simp` rules are disabled.
 
 This tactic is extensible. By adding more rules, `finiteness` can prove more goals. For example:
+
 * `@[aesop (rule_sets := [finiteness]) safe 50] lemma ...`
 * `add_aesop_rules safe tactic (rule_sets := [finiteness]) (by ...)`
 
@@ -3380,6 +3382,7 @@ This tactic is based on `aesop`. It calls `assumption`, `intros`, `positivity`, 
 lemma or rule added to the `finiteness` ruleset, except that all `simp` rules are disabled.
 
 This tactic is extensible. By adding more rules, `finiteness` can prove more goals. For example:
+
 * `@[aesop (rule_sets := [finiteness]) safe 50] lemma ...`
 * `add_aesop_rules safe tactic (rule_sets := [finiteness]) (by ...)`
 
@@ -5031,6 +5034,7 @@ This can sometimes be expensive.
 
 `linarith (config := { .. })` takes a config object with five
 optional arguments:
+
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.
@@ -5093,6 +5097,7 @@ This can sometimes be expensive.
 
 `linarith (config := { .. })` takes a config object with five
 optional arguments:
+
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.
@@ -7100,6 +7105,7 @@ Peels matching quantifiers off of a given term and the goal and introduces the r
 - `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
 
 There are also variants that apply to an iff in the goal:
+
 - `peel n` peels `n` quantifiers in an iff.
 - `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
 
@@ -7239,6 +7245,7 @@ the goal if both sides contain the same terms and fails otherwise. `polynomial_n
 subexpressions at a given location.
 
 Variants of `polynomial` include:
+
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
 * `polynomial!`: run `polynomial` at default transparency
 * `polynomial_nf`: normalize all subexpression of the goal
@@ -7271,6 +7278,7 @@ the goal if both sides contain the same terms and fails otherwise. `polynomial_n
 subexpressions at a given location.
 
 Variants of `polynomial` include:
+
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
 * `polynomial!`: run `polynomial` at default transparency
 * `polynomial_nf`: normalize all subexpression of the goal
@@ -7303,6 +7311,7 @@ the goal if both sides contain the same terms and fails otherwise. `polynomial_n
 subexpressions at a given location.
 
 Variants of `polynomial` include:
+
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
 * `polynomial!`: run `polynomial` at default transparency
 * `polynomial_nf`: normalize all subexpression of the goal
@@ -7335,6 +7344,7 @@ the goal if both sides contain the same terms and fails otherwise. `polynomial_n
 subexpressions at a given location.
 
 Variants of `polynomial` include:
+
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
 * `polynomial!`: run `polynomial` at default transparency
 * `polynomial_nf`: normalize all subexpression of the goal
@@ -7376,6 +7386,7 @@ is suggested to the user.
   `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 Notes:
+
 * This tactic only works with a working internet connection, since it calls Sage
   using the SageCell web API at <https://sagecell.sagemath.org/>.
   Many thanks to the Sage team and organization for allowing this use.
@@ -7390,6 +7401,7 @@ positive/nonnegative/nonzero and combining this into a final proof. This tactic 
 goal or fails.
 
 For each subexpression `e`, `positivity` will try to:
+
 * try `@[positivity]`-tagged extensions to recursively prove `e` is positive/nonnegative/nonzero
   based on its subexpressions (see the `positivity` attribute for more details), or
 * try the `norm_num` tactic to prove `e` is positive/nonnegative/nonzero, or
@@ -7453,6 +7465,7 @@ with the `@[push]` attribute. `pull` works as both a tactic and a conv tactic.
 
 A lemma is considered a `pull` lemma if its reverse direction is a `push` lemma
 that actually moves the given constant away from the head. For example
+
 - `not_or : ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q` is a `pull` lemma, but `not_not : ¬ ¬ p ↔ p` is not.
 - `log_mul : log (x * y) = log x + log y` is a `pull` lemma, but `log_abs : log |x| = log x` is not.
 - `Pi.mul_def : f * g = fun (i : ι) => f i * g i` and `Pi.one_def : 1 = fun (x : ι) => 1` are both
@@ -7466,6 +7479,7 @@ TODO: define a `@[pull]` attribute for tagging `pull` lemmas that are not `push`
 * `pull (disch := tac) c` uses the tactic `tac` to discharge any hypotheses for `@[push]` lemmas.
 
 Examples:
+
 * `pull _ ∈ _` rewrites `x ∈ y ∨ ¬ x ∈ z` into `x ∈ y ∪ zᶜ`.
 * `pull (disch := positivity) Real.log` rewrites `log a + 2 * log b` into `log (a * b ^ 2)`.
 * `pull fun _ ↦ _` rewrites `f ^ 2 + 5` into `fun x => f x ^ 2 + 5` where `f` is a function.
@@ -7512,6 +7526,7 @@ To instead move a constant closer to the head of the expression, use the `pull` 
 * `push (disch := tac) c` uses the tactic `tac` to discharge any hypotheses for `@[push]` lemmas.
 
 Examples:
+
 * `push Not` is the same as `push ¬ _`, and it rewrites `¬ ∀ ε > 0, ∃ δ > 0, δ < ε` into
   `∃ ε > 0, ∀ δ > 0, ε ≤ δ`. Notably, this preserves the binder names.
 * `push _ ∈ _` rewrites `x ∈ {y} ∪ zᶜ` into `x = y ∨ ¬ x ∈ z`.
@@ -8036,6 +8051,7 @@ This gives a speedup because `simp` (called by `aesop`) can be very slow.
 https://github.com/leanprover-community/mathlib4/pull/25475 contains measurements from June 2025.
 
 Implementation notes:
+
 * `refine id ?_`:
   In some cases it is important that the type of the proof matches the expected type exactly.
   e.g. if the goal is `2 = 1 + 1`, the `rfl` tactic will give a proof of type `2 = 2`.
@@ -8637,6 +8653,7 @@ Defined in: `Mathlib.Tactic.«tacticSimp_intro_____..Only_»`
 The `simp_intro` tactic is a combination of `simp` and `intro`: it will simplify the types of
 variables as it introduces them and uses the new variables to simplify later arguments
 and the goal.
+
 * `simp_intro x y z` introduces variables named `x y z`
 * `simp_intro x y z ..` introduces variables named `x y z` and then keeps introducing `_` binders
 * `simp_intro (config := cfg) (discharger := tac) x y .. only [h₁, h₂]`:
@@ -9069,6 +9086,7 @@ fact that the type(s) of `x` and `y` are *subsingletons* (a type with exactly ze
 If `subsingleton` cannot close the goal, it fails.
 
 Techniques the `subsingleton` tactic can apply:
+
 - proof irrelevance
 - heterogeneous proof irrelevance (via `proof_irrel_heq`)
 - using `Subsingleton` (via `Subsingleton.elim`)
@@ -9620,6 +9638,7 @@ Defined in: `Mathlib.Tactic.tacticUse_discharger`
 `use_discharger` is used by `use` to discharge side goals.
 
 This is an extensible tactic using `macro_rules`. By default it can:
+
 * rewrite a goal `∃ _ : p, q` into `p ∧ q` if `p` is in Prop;
 * solve the goal `p ∧ q` by creating subgoals `p` and `q`;
 * apply `rfl`;
@@ -9915,6 +9934,7 @@ Defined in: `Mathlib.Tactic.wlog`
 requires showing that the case `h : ¬ P` can be reduced to the case where `P` holds
 (typically by symmetry). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
+
 - `h : ¬ P`: the assumption that `P` does not hold
 - `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
@@ -9935,6 +9955,7 @@ Defined in: `Mathlib.Tactic.wlog!`
 requires showing that the case `h : ¬ P` can be reduced to the case where `P` holds
 (typically by symmetry). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
+
 - `h : ¬ P`: the assumption that `P` does not hold
 - `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
