@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `58222e8614fcdb3cc8bb124d3be262fd9ea9ccb2`
+Mathlib version: `c61cf71fac680970b165e18363185f4153f8ee0b`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -641,13 +641,13 @@ The simp set makes the following choice of normal form
 
 ## Notes
 
-- It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
+* It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
   It is often useful to `trans` (or `calc`) with a term containing
   `(ε ⊗ₘ _) ∘ₗ δ` or `(_ ⊗ₘ ε) ∘ₗ δ`,
   and use one of `map_counit_comp_comul_left` `map_counit_comp_comul_right`
   `map_counit_comp_comul_left_assoc` `map_counit_comp_comul_right_assoc` to continue.
 
-- Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
+* Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
   so we wrap it inside a rudimentary simproc that only fires when `g ≠ id`.
 `coassoc_simps` is a simp set useful to prove tautologies on coalgebras.
 
@@ -665,13 +665,13 @@ The simp set makes the following choice of normal form
 
 ## Notes
 
-- It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
+* It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
   It is often useful to `trans` (or `calc`) with a term containing
   `(ε ⊗ₘ _) ∘ₗ δ` or `(_ ⊗ₘ ε) ∘ₗ δ`,
   and use one of `map_counit_comp_comul_left` `map_counit_comp_comul_right`
   `map_counit_comp_comul_left_assoc` `map_counit_comp_comul_right_assoc` to continue.
 
-- Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
+* Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
   so we wrap it inside a rudimentary simproc that only fires when `g ≠ id`.
 
 ## coassoc_simps_proc
@@ -1100,7 +1100,7 @@ pair `f₁`/`f₂`, where the arguments of `f₁` and `f₂` are the same list o
 be bound by the preceding `∀`. (Other antecedents are considered to generate "side goals".)
 
 If a lemma such as `add_le_add : a ≤ b → c ≤ d → a + c ≤ b + d` has been tagged with `gcongr`,
-then a direct consequence like `a ≤ b → a + c ≤ b + c` does *not* need to be tagged.
+then a direct consequence like `a ≤ b → a + c ≤ b + c` does _not_ need to be tagged.
 However, if a more specific lemma has fewer side conditions, it should also be tagged with `gcongr`.
 For example, `mul_le_mul_of_nonneg_right` and `mul_le_mul_of_nonneg_left` are both tagged.
 
@@ -1752,7 +1752,7 @@ Marks a definition to never be specialized during code generation.
 
 ## notation_class
  An attribute specifying that this is a notation class. Used by @[simps].
-`@[notation_class]` attribute. Note: this is *not* a `NameMapAttribute` because we key on the
+`@[notation_class]` attribute. Note: this is _not_ a `NameMapAttribute` because we key on the
 argument of the attribute, not the declaration name.
 
 ## oeisTag
@@ -2166,7 +2166,7 @@ This affects both elaboration and delaboration.
 ## variable_alias
  Attribute to record aliases for the `variable?` command.
 Attribute to record aliases for the `variable?` command. Aliases are structures that have no
-fields, and additional typeclasses are recorded as *arguments* to the structure.
+fields, and additional typeclasses are recorded as _arguments_ to the structure.
 
 Example:
 ```lean

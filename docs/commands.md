@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `58222e8614fcdb3cc8bb124d3be262fd9ea9ccb2`
+Mathlib version: `c61cf71fac680970b165e18363185f4153f8ee0b`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -120,7 +120,7 @@ There are also shorthand commands for several common conv tactics:
 Defined in: `Mathlib.CountHeartbeats.«command#count_heartbeatsApproximatelyIn__»`
 
 `#count_heartbeats in cmd` counts the heartbeats used in the enclosed command `cmd`.
-Use `#count_heartbeats` to count the heartbeats in *all* the following declarations.
+Use `#count_heartbeats` to count the heartbeats in _all_ the following declarations.
 
 This is most useful for setting sufficient but reasonable limits via `set_option maxHeartbeats`
 for long-running declarations.
@@ -163,10 +163,12 @@ Defined in: `Mathlib.CountHeartbeats.«command#count_heartbeats!_In__»`
 standard deviation. The command `#count_heartbeats! n in cmd` runs it `n` times instead.
 
 Example usage:
-```lean
+
+```
 #count_heartbeats! in
 def f := 37
 ```
+
 displays the info message `Min: 7 Max: 8 StdDev: 14%`.
 
 ## \#defeq_abuse
@@ -900,9 +902,9 @@ information.
 It also works incrementally, providing information that is better suited, for instance, to split
 files.
 
-Another important difference is that the `minImports` *linter* starts counting imports from
-where the option is set to `true` *downwards*, whereas the `#min_imports` *command* looks at the
-imports needed from the command *upwards*.
+Another important difference is that the `minImports` _linter_ starts counting imports from
+where the option is set to `true` _downwards_, whereas the `#min_imports` _command_ looks at the
+imports needed from the command _upwards_.
 
 ## \#import_diff
 Defined in: `ImportGraph.importDiff`
@@ -1392,9 +1394,9 @@ reveal that `Classical.axiomOfChoice` depends on the `Classical.choice` axiom.)
 ## \#print
 Defined in: `Mathlib.PrintSorries.«command#printSorriesIn_»`
 
-- `#print sorries` prints all sorries that the current module depends on.
-- `#print sorries id1 id2 ... idn` prints all sorries that the provided declarations depend on.
-- `#print sorries in CMD` prints all the sorries in declarations added by the command.
+* `#print sorries` prints all sorries that the current module depends on.
+* `#print sorries id1 id2 ... idn` prints all sorries that the provided declarations depend on.
+* `#print sorries in CMD` prints all the sorries in declarations added by the command.
 
 Displayed sorries are hoverable and support "go to definition".
 
@@ -1431,9 +1433,9 @@ theorem bar' : 1 = 1 ∨ 1 ≠ 1 := foo
 ## \#print
 Defined in: `Mathlib.PrintSorries.printSorriesStx`
 
-- `#print sorries` prints all sorries that the current module depends on.
-- `#print sorries id1 id2 ... idn` prints all sorries that the provided declarations depend on.
-- `#print sorries in CMD` prints all the sorries in declarations added by the command.
+* `#print sorries` prints all sorries that the current module depends on.
+* `#print sorries id1 id2 ... idn` prints all sorries that the provided declarations depend on.
+* `#print sorries in CMD` prints all the sorries in declarations added by the command.
 
 Displayed sorries are hoverable and support "go to definition".
 
@@ -1465,6 +1467,7 @@ Differentiable
 ```
 
 You can also see only theorems about a concrete function property
+
 ```
 #print_fun_prop_theorems HAdd.hAdd Continuous
 ```
@@ -1651,7 +1654,8 @@ Defined in: `Mathlib.Tactic.Widget.stringDiagram`
 Display the string diagram for a given term.
 
 Example usage:
-```lean
+
+```
 /- String diagram for the equality theorem. -/
 #string_diagram MonoidalCategory.whisker_exchange
 
@@ -1721,7 +1725,8 @@ The command `#whnf e` evaluates `e` to Weak Head Normal Form, which means that t
 of the expression is reduced to a primitive - a lambda or forall, or an axiom or inductive type.
 It is similar to `#reduce e`, but it does not reduce the expression completely,
 only until the first constructor is exposed. For example:
-```lean
+
+```
 open Nat List
 set_option pp.notation false
 #whnf [1, 2, 3].map succ
@@ -1729,6 +1734,7 @@ set_option pp.notation false
 #reduce [1, 2, 3].map succ
 -- cons 2 (cons 3 (cons 4 nil))
 ```
+
 The head of this expression is the `List.cons` constructor,
 so we can see from this much that the list is not empty,
 but the subterms `Nat.succ 1` and `List.map Nat.succ (List.cons 2 (List.cons 3 List.nil))` are
@@ -2605,31 +2611,37 @@ Some common uses:
 * If you define a new homomorphism-like structure (like `MulHom`) you can just run
   `initialize_simps_projections` after defining the `DFunLike` instance (or instance that implies
   a `DFunLike` instance).
+
   ```
     @[macro_inline]
     instance {mM : Mul M} {mN : Mul N} : FunLike (MulHom M N) M N := ...
     initialize_simps_projections MulHom (toFun → apply)
   ```
+
   This will generate `foo_apply` lemmas for each declaration `foo`.
 * If you prefer `coe_foo` lemmas that state equalities between functions, use
   `initialize_simps_projections MulHom (toFun → coe, as_prefix coe)`
   In this case you have to use `@[simps -fullyApplied]` whenever you call `@[simps]`.
 * You can also initialize to use both, in which case you have to choose which one to use by default,
   by using either of the following
+
   ```
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -coe)
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -apply)
   ```
+
   In the first case, you can get both lemmas using `@[simps, simps -fullyApplied coe]` and in
   the second case you can get both lemmas using `@[simps -fullyApplied, simps apply]`.
 * If you declare a new homomorphism-like structure (like `RelEmbedding`),
   then `initialize_simps_projections` will automatically find any `DFunLike` coercions
   that will be used as the default projection for the `toFun` field.
+
   ```
     initialize_simps_projections relEmbedding (toFun → apply)
   ```
 * If you have an isomorphism-like structure (like `Equiv`) you often want to define a custom
   projection for the inverse:
+
   ```
     def Equiv.Simps.symm_apply (e : α ≃ β) : β → α := e.symm
     initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
@@ -2683,31 +2695,37 @@ Some common uses:
 * If you define a new homomorphism-like structure (like `MulHom`) you can just run
   `initialize_simps_projections` after defining the `DFunLike` instance (or instance that implies
   a `DFunLike` instance).
+
   ```
     @[macro_inline]
     instance {mM : Mul M} {mN : Mul N} : FunLike (MulHom M N) M N := ...
     initialize_simps_projections MulHom (toFun → apply)
   ```
+
   This will generate `foo_apply` lemmas for each declaration `foo`.
 * If you prefer `coe_foo` lemmas that state equalities between functions, use
   `initialize_simps_projections MulHom (toFun → coe, as_prefix coe)`
   In this case you have to use `@[simps -fullyApplied]` whenever you call `@[simps]`.
 * You can also initialize to use both, in which case you have to choose which one to use by default,
   by using either of the following
+
   ```
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -coe)
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -apply)
   ```
+
   In the first case, you can get both lemmas using `@[simps, simps -fullyApplied coe]` and in
   the second case you can get both lemmas using `@[simps -fullyApplied, simps apply]`.
 * If you declare a new homomorphism-like structure (like `RelEmbedding`),
   then `initialize_simps_projections` will automatically find any `DFunLike` coercions
   that will be used as the default projection for the `toFun` field.
+
   ```
     initialize_simps_projections relEmbedding (toFun → apply)
   ```
 * If you have an isomorphism-like structure (like `Equiv`) you often want to define a custom
   projection for the inverse:
+
   ```
     def Equiv.Simps.symm_apply (e : α ≃ β) : β → α := e.symm
     initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
@@ -2801,13 +2819,16 @@ These files are commonly used in the SAT community for writing proofs.
 The input to the `lrat_proof` command is the name of the theorem to define,
 and the statement (written in CNF format) and the proof (in LRAT format).
 For example:
-```lean
+
+```
 lrat_proof foo
   "p cnf 2 4  1 2 0  -1 2 0  1 -2 0  -1 -2 0"
   "5 -2 0 4 3 0  5 d 3 4 0  6 1 0 5 1 0  6 d 1 0  7 0 5 2 6 0"
 ```
+
 produces a theorem:
-```lean
+
+```
 foo : ∀ (a a_1 : Prop), (¬a ∧ ¬a_1 ∨ a ∧ ¬a_1) ∨ ¬a ∧ a_1 ∨ a ∧ a_1
 ```
 
@@ -2920,10 +2941,12 @@ Defined in: `Mathlib.Notation3.notation3`
 `notation3` declares notation using Lean-3-style syntax.
 
 Examples:
-```lean
+
+```
 notation3 "∀ᶠ " (...) " in " f ", " r:(scoped p => Filter.eventually p f) => r
 notation3 "MyList[" (x", "* => foldr (a b => MyList.cons a b) MyList.nil) "]" => x
 ```
+
 By default notation is unable to mention any variables defined using `variable`, but
 `local notation3` is able to use such local variables.
 
@@ -3244,7 +3267,8 @@ Defined in: `Mathlib.Tactic.scopedNS`
 
 `scoped[NS]` is similar to the `scoped` modifier on attributes and notations,
 but it scopes the syntax in the specified namespace instead of the current namespace.
-```lean
+
+```
 scoped[Matrix] postfix:1024 "ᵀ" => Matrix.transpose
 -- declares `ᵀ` as a notation for matrix transposition
 -- which is only accessible if you `open Matrix` or `open scoped Matrix`.

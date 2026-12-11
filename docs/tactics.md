@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `58222e8614fcdb3cc8bb124d3be262fd9ea9ccb2`
+Mathlib version: `c61cf71fac680970b165e18363185f4153f8ee0b`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -276,7 +276,7 @@ such as `by _` to make it syntactically correct and show the current goal.
 ## abel
 Defined in: `Mathlib.Tactic.Abel.abel`
 
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -297,7 +297,8 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
 ```
@@ -305,7 +306,7 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel!
 Defined in: `Mathlib.Tactic.Abel.tacticAbel!`
 
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -326,7 +327,8 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
 ```
@@ -334,7 +336,7 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel1
 Defined in: `Mathlib.Tactic.Abel.abel1`
 
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -355,7 +357,8 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
 ```
@@ -363,7 +366,7 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel1!
 Defined in: `Mathlib.Tactic.Abel.abel1!`
 
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -384,7 +387,8 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
 ```
@@ -392,7 +396,7 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel_nf
 Defined in: `Mathlib.Tactic.Abel.abelNF`
 
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -413,7 +417,8 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
 ```
@@ -421,7 +426,7 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel_nf!
 Defined in: `Mathlib.Tactic.Abel.tacticAbel_nf!__`
 
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -442,7 +447,8 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
 ```
@@ -653,9 +659,9 @@ Defined in: `aesop_graph`
 A variant of the `aesop` tactic for use in the graph library. Changes relative
 to standard `aesop`:
 
-- We use the `SimpleGraph` rule set in addition to the default rule sets.
-- We instruct Aesop's `intro` rule to unfold with `default` transparency.
-- We instruct Aesop to fail if it can't fully solve the goal. This allows us to
+* We use the `SimpleGraph` rule set in addition to the default rule sets.
+* We instruct Aesop's `intro` rule to unfold with `default` transparency.
+* We instruct Aesop to fail if it can't fully solve the goal. This allows us to
   use `aesop_graph` for auto-params.
 
 ## aesop_graph?
@@ -1167,9 +1173,9 @@ Defined in: `Mathlib.Tactic.Borelize.tacticBorelize___`
 
 The behaviour of `borelize α` depends on the existing assumptions on `α`.
 
-- if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
+* if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
   `borelize α` replaces the former instance by `borel α`;
-- otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
+* otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
 
 Finally, `borelize α β γ` runs `borelize α; borelize β; borelize γ`.
 
@@ -1193,6 +1199,7 @@ lemma le_sqr_add (c z : ℝ) (cz : ‖c‖ ≤ ‖z‖) (z3 : 3 ≤ ‖z‖) :
 ```
 
 `bound` is built on top of `aesop`, and uses
+
 1. Apply lemmas registered via the `@[bound]` attribute
 2. Forward lemmas registered via the `@[bound_forward]` attribute
 3. Local hypotheses from the context
@@ -1281,9 +1288,9 @@ Defined in: `Mathlib.Tactic.ByCases.byCases!`
 
 `by_cases! h : p` runs the `by_cases h : p` tactic, followed by
 `push Not at h` in the second subgoal. For example,
-- `by_cases! h : a < b` creates one goal with hypothesis `h : a < b` and
+* `by_cases! h : a < b` creates one goal with hypothesis `h : a < b` and
   another with `h : b ≤ a`.
-- `by_cases! h : a ≠ b` creates one goal with hypothesis `h : a ≠ b` and
+* `by_cases! h : a ≠ b` creates one goal with hypothesis `h : a ≠ b` and
   another with `h : a = b`.
 
 ## by_contra
@@ -1553,7 +1560,8 @@ structured proofs.
   bound variables.
 
 Example:
-```lean
+
+```
 example (h : p ∨ q) : q ∨ p := by
   cases' h with hp hq
   · exact Or.inr hp
@@ -1592,7 +1600,8 @@ head symbol.
   or more subgoals.
 
 Example:
-```lean
+
+```
 example (h : a ∧ b ∨ c ∧ d) (h2 : e ∧ f) : True := by
   -- The following tactic destructs all conjunctions and disjunctions in the current context.
   cases_type* Or And
@@ -1615,7 +1624,8 @@ head symbol.
   or more subgoals.
 
 Example:
-```lean
+
+```
 example (h : a ∧ b ∨ c ∧ d) (h2 : e ∧ f) : True := by
   -- The following tactic destructs all conjunctions and disjunctions in the current context.
   cases_type* Or And
@@ -1640,7 +1650,8 @@ matches `p`.
   subgoals.
 
 Example:
-```lean
+
+```
 example (h : a ∧ b ∨ c ∧ d) (h2 : e ∧ f) : True := by
   -- The following tactic destructs all conjunctions and disjunctions in the current context.
   casesm* _∨_, _∧_
@@ -1665,7 +1676,8 @@ matches `p`.
   subgoals.
 
 Example:
-```lean
+
+```
 example (h : a ∧ b ∨ c ∧ d) (h2 : e ∧ f) : True := by
   -- The following tactic destructs all conjunctions and disjunctions in the current context.
   casesm* _∨_, _∧_
@@ -1810,7 +1822,6 @@ Defined in: `Mathlib.Tactic.Choose.choose`
   into context a function `a : X → Y → A`, `b : X → Y → B` and two assumptions:
   `h : ∀ (x : X) (y : Y), P x y (a x y) (b x y)` and
   `h' : ∀ (x : X) (y : Y), Q x y (a x y) (b x y)`. It also works with dependent versions.
-
 * `choose! a b h h' using hyp` does the same, except that it will remove dependency of
   the functions on propositional arguments if possible. For example if `Y` is a proposition
   and `A` and `B` are nonempty in the above example then we will instead get
@@ -1823,11 +1834,13 @@ which will effectively cause `choose` to start with an `intro hyp`.
 
 Like `intro`, the `choose` tactic supports type annotations to specify the expected type
 of the introduced variables. This is useful for documentation and for catching mistakes early:
-```lean
+
+```
 example (h : ∃ n : ℕ, n > 0) : True := by
   choose (n : ℕ) (hn : n > 0) using h
   trivial
 ```
+
 If the provided type does not match the actual type, an error is raised.
 
 Examples:
@@ -1859,7 +1872,6 @@ Defined in: `Mathlib.Tactic.Choose.tacticChoose!___Using_`
   into context a function `a : X → Y → A`, `b : X → Y → B` and two assumptions:
   `h : ∀ (x : X) (y : Y), P x y (a x y) (b x y)` and
   `h' : ∀ (x : X) (y : Y), Q x y (a x y) (b x y)`. It also works with dependent versions.
-
 * `choose! a b h h' using hyp` does the same, except that it will remove dependency of
   the functions on propositional arguments if possible. For example if `Y` is a proposition
   and `A` and `B` are nonempty in the above example then we will instead get
@@ -1872,11 +1884,13 @@ which will effectively cause `choose` to start with an `intro hyp`.
 
 Like `intro`, the `choose` tactic supports type annotations to specify the expected type
 of the introduced variables. This is useful for documentation and for catching mistakes early:
-```lean
+
+```
 example (h : ∃ n : ℕ, n > 0) : True := by
   choose (n : ℕ) (hn : n > 0) using h
   trivial
 ```
+
 If the provided type does not match the actual type, an error is raised.
 
 Examples:
@@ -2261,7 +2275,8 @@ of the patterns, `constructorm` fails.
   `· repeat constructorm p_1, ..., p_n`. It is more efficient because the pattern is compiled once.
 
 Examples:
-```lean
+
+```
 example : True ∧ (True ∨ True) := by
   constructorm* _ ∨ _, _ ∧ _, True
 ```
@@ -3089,7 +3104,7 @@ Defined in: `Mathlib.Tactic.ExtractGoal.extractGoal`
 `extract_goal` formats the current goal as a stand-alone theorem or definition after
 cleaning up the local context of irrelevant variables.
 
-A variable is *relevant* if (1) it occurs in the target type, (2) there is a relevant variable
+A variable is _relevant_ if (1) it occurs in the target type, (2) there is a relevant variable
 that depends on it, or (3) the type of the variable is a proposition that depends on a
 relevant variable.
 If the target is `False`, then for convenience `extract_goal` includes all variables.
@@ -3165,7 +3180,7 @@ This is like `constructor` except the goals are not reordered.
 ## field
 Defined in: `Mathlib.Tactic.FieldSimp.field`
 
-`field` solves equality goals in (semi-)fields. The goal must be an equality which is *universal*,
+`field` solves equality goals in (semi-)fields. The goal must be an equality which is _universal_,
 in the sense that it is true in any field in which the appropriate denominators don't vanish.
 (That is, it is a consequence purely of the field axioms.)
 
@@ -3185,7 +3200,8 @@ algorithm.
 * `field [t₁, ..., tₙ]` provides terms `t₁`, ..., `tₙ` to the discharger for nonzeroness proofs.
 
 Examples:
-```lean
+
+```
 example {x y : ℚ} (hx : x + y ≠ 0) : x / (x + y) + y / (x + y) = 1 := by field
 example {a b : ℝ} (ha : a ≠ 0) : a / (a * b) - 1 / b = 0 := by field
 
@@ -3208,7 +3224,7 @@ Defined in: `Mathlib.Tactic.FieldSimp.fieldSimp`
 `field_simp` normalizes expressions in (semi-)fields (i.e., does not require additive inverses)
 by rewriting them to a common denominator, i.e. to reduce them to expressions of the form `n / d`
 where neither `n` nor `d` contains any division symbol. The `field_simp` tactic will also clear
-denominators in field *(in)equalities*, by cross-multiplying.
+denominators in field _(in)equalities_, by cross-multiplying.
 
 A very common pattern is `field_simp; ring` (clear denominators, then the resulting goal is
 solvable by the axioms of a commutative ring). The finishing tactic `field` is a shorthand for this
@@ -3227,7 +3243,8 @@ known, etc). See `field_simp_discharge` for full details of the default discharg
   nonzeroness/positivity proofs.
 
 Examples:
-```lean
+
+```
 -- `x / (1 - y) / (1 + y / (1 - y))` is reduced to `x / (1 - y + y)`
 example (x y z : ℚ) (hy : 1 - y ≠ 0) :
     ⌊x / (1 - y) / (1 + y / (1 - y))⌋ < 3 := by
@@ -3284,11 +3301,13 @@ Defined in: `Lean.Elab.Tactic.finCases`
 `h : a ∈ A`, where `A : Finset X`, `A : Multiset X` or `A : List X`.
 
 As an example, in
+
 ```
 example (f : ℕ → Prop) (p : Fin 3) (h0 : f 0) (h1 : f 1) (h2 : f 2) : f p.val := by
   fin_cases p; simp
   all_goals assumption
 ```
+
 after `fin_cases p; simp`, there are three goals, `f 0`, `f 1`, and `f 2`.
 
 ## fin_omega
@@ -3557,7 +3576,8 @@ in this way are left for the user.
   This is useful if `gcongr` is too aggressive in breaking down the goal.
 
 Examples:
-```lean
+
+```
 example {a b x c d : ℝ} (h1 : a + 1 ≤ b + 1) (h2 : c + 2 ≤ d + 2) :
     x ^ 2 * a + c ≤ x ^ 2 * b + d := by
   -- LHS and RHS both have the form x ^ 2 * ?_ + ?_
@@ -3628,7 +3648,8 @@ generalized versions of `congr`/`congr!` and `rw`.
   This is useful if `gcongr` is too aggressive in breaking down the goal.
 
 Example:
-```lean
+
+```
 example (h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε) :
              ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) ≤ ε := by
   gconvert h with ε hε N n hn
@@ -4398,7 +4419,7 @@ The original goal is closed as if `sorry` was used.
 Defined in: `Inclusion.inclusion`
 
 `inclusion [fam₁, fam₂, ...]` is a low-level tactic for proving the main goal by reasoning
-about the set inclusion operator `∈` using the *inclusion families* `fam₁`, `fam₂`, ...
+about the set inclusion operator `∈` using the _inclusion families_ `fam₁`, `fam₂`, ...
 The goal `⊢ P` is first transformed into `⊢ P ∈ {True}` and then each family defines forward-
 and backward reasoning rules to replace the goal with a form suitable for checking by computation
 in the kernel, in other words, something that can be solved `by decide`.
@@ -4480,7 +4501,8 @@ Prefer `induction` when possible, because it promotes structured proofs.
   inductive hypothesis.
 
 Example:
-```lean
+
+```
 open Nat
 
 example (n : ℕ) : 0 < factorial n := by
@@ -4554,11 +4576,13 @@ and if bounds are found,
 splits into separate cases for each possible value of `n`.
 
 As an example, in
+
 ```
 example (n : ℕ) (w₁ : n ≥ 3) (w₂ : n < 5) : n = 3 ∨ n = 4 := by
   interval_cases n
   all_goals simp
 ```
+
 after `interval_cases n`, the goals are `3 = 3 ∨ 3 = 4` and `4 = 3 ∨ 4 = 4`.
 
 You can also explicitly specify a lower and upper bound to use,
@@ -4694,7 +4718,8 @@ arguments does nothing.
   parameters, using the names `h₁`, `h₂`, ... in turn. Use `_` to anonymize a specific hypothesis.
 
 Examples:
-```lean
+
+```
 example : ∀ a b : Nat, a = b → b = a := by
   introv h
   /-
@@ -5150,7 +5175,8 @@ specified linear combination of (in)equality hypotheses, or other (in)equality p
 which by default is ring-normalization.
 
 Example usage:
-```lean
+
+```
 example {a b : ℚ} (h1 : a = 1) (h2 : b = 3) : (a + b) / 2 = 2 := by
   linear_combination (h1 + h2) / 2
 
@@ -5199,6 +5225,7 @@ call.
 
 The variant `linear_combination (norm := tac) e` specifies explicitly the "normalization tactic"
 `tac` to be run on the subgoal(s) after constructing the linear combination.
+
 * The default normalization tactic is `ring1` (for equalities) or `Mathlib.Tactic.Ring.prove{LE,LT}`
   (for inequalities). These are finishing tactics: they close the goal or fail.
 * When working in algebraic categories other than commutative rings -- for example fields, abelian
@@ -5287,7 +5314,8 @@ If the set of scalar types encountered is not totally ordered (in the sense that
 `S` encountered, it holds that either `Algebra R S` or `Algebra S R`), then `match_scalars` fails.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid M] [Semiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (b + a) • x := by
   match_scalars
@@ -5765,7 +5793,8 @@ This means the example goal above is solved if `ring` can prove `⊢ a = c` (fro
 equalities, you can instead use `match_scalars` followed by specialized proofs for each scalar.
 
 Examples:
-```lean
+
+```
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (b + a) • x := by
   module
@@ -6687,7 +6716,8 @@ This tactic is extensible: tag a lemma with `@[nontriviality]` to use it in the 
   `nontriviality using *` adds all local hypotheses to the `simp` set.
 
 Examples:
-```lean
+
+```
 example {R : Type} [OrderedRing R] {a : R} (h : 0 < a) : 0 < a := by
   nontriviality -- There is now a `Nontrivial R` hypothesis available.
   assumption
@@ -7093,21 +7123,21 @@ Defined in: `Mathlib.Tactic.Peel.peel`
 
 Peels matching quantifiers off of a given term and the goal and introduces the relevant variables.
 
-- `peel e` peels all quantifiers (at reducible transparency),
+* `peel e` peels all quantifiers (at reducible transparency),
   using `this` for the name of the peeled hypothesis.
-- `peel e with h` is `peel e` but names the peeled hypothesis `h`.
+* `peel e with h` is `peel e` but names the peeled hypothesis `h`.
   If `h` is `_` then uses `this` for the name of the peeled hypothesis.
-- `peel n e` peels `n` quantifiers (at default transparency).
-- `peel n e with x y z ... h` peels `n` quantifiers, names the peeled hypothesis `h`,
+* `peel n e` peels `n` quantifiers (at default transparency).
+* `peel n e with x y z ... h` peels `n` quantifiers, names the peeled hypothesis `h`,
   and uses `x`, `y`, `z`, and so on to name the introduced variables; these names may be `_`.
   If `h` is `_` then uses `this` for the name of the peeled hypothesis.
   The length of the list of variables does not need to equal `n`.
-- `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
+* `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
 
 There are also variants that apply to an iff in the goal:
 
-- `peel n` peels `n` quantifiers in an iff.
-- `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
+* `peel n` peels `n` quantifiers in an iff.
+* `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
 
 Given `p q : ℕ → Prop`, `h : ∀ x, p x`, and a goal `⊢ : ∀ x, q x`, the tactic `peel h with x h'`
 will introduce `x : ℕ`, `h' : p x` into the context and the new goal will be `⊢ q x`. This works
@@ -7115,12 +7145,15 @@ with `∃`, as well as `∀ᶠ` and `∃ᶠ`, and it can even be applied to a se
 that this is a logically weaker setup, so using this tactic is not always feasible.
 
 For a more complex example, given a hypothesis and a goal:
-```lean
+
+```
 h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
 ⊢ ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) ≤ ε
 ```
+
 (which differ only in `<`/`≤`), applying `peel h with ε hε N n hn h_peel` will yield a tactic state:
-```lean
+
+```
 h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
 ε : ℝ
 hε : 0 < ε
@@ -7131,7 +7164,7 @@ h_peel : 1 / (n + 1 : ℝ) < ε
 ```
 and the goal can be closed with `exact h_peel.le`.
 Note that in this example, `h` and the goal are logically equivalent statements, but `peel`
-*cannot* be immediately applied to show that the goal implies `h`.
+_cannot_ be immediately applied to show that the goal implies `h`.
 
 In addition, `peel` supports goals of the form `(∀ x, p x) ↔ ∀ x, q x`, or likewise for any
 other quantifier. In this case, there is no hypothesis or term to supply, but otherwise the syntax
@@ -7415,7 +7448,8 @@ This tactic is extensible. See the `positivity` attribute documentation for more
   for division/reciprocal, or `0 ≤ x` for real powers.
 
 Examples:
-```lean
+
+```
 example {a : ℤ} (ha : 3 < a) : 0 ≤ a ^ 3 + a := by positivity
 
 example {a : ℤ} (ha : 1 < a) : 0 < |(3:ℤ) + a| := by positivity
@@ -7619,7 +7653,8 @@ propositions concerning `q` will still be over `ℚ`. `qify` changes proposition
   type `· ≤ ·` or `· ∣ ·` will allow `push_cast` to do more work.
 
 Examples:
-```lean
+
+```
 example (a b c x y z : ℕ) (h : ¬ x*y*z < 0) : c < a + 3*b := by
   qify
   qify at h
@@ -7815,7 +7850,8 @@ If a "generalized congruence" lemma has a side goal, `rel` will try to discharge
 discharged, or the terms `h₁`, ..., `hₙ` cannot solve the goals, the tactic fails.
 
 Examples:
-```lean
+
+```
 example {a b x c d : ℝ} (h1 : a ≤ b) (h2 : c ≤ d) :
     x ^ 2 * a + c ≤ x ^ 2 * b + d := by
   rel [h1, h2]
@@ -8084,7 +8120,8 @@ variable.
   type `· ≤ ·` or `· ∣ ·` will allow `push_cast` to do more work.
 
 Examples:
-```lean
+
+```
 /--
 import Mathlib
 
@@ -8121,7 +8158,7 @@ example {p q : Prop} (h : q) : p ∨ q := by
 ## ring
 Defined in: `Mathlib.Tactic.RingNF.ring`
 
-`ring` solves equations in *commutative* (semi)rings, allowing for variables in the
+`ring` solves equations in _commutative_ (semi)rings, allowing for variables in the
 exponent. If the goal is not appropriate for `ring` (e.g. not an equality) `ring_nf` will be
 suggested. See also `ring1`, which fails if the goal is not an equality.
 
@@ -8138,7 +8175,7 @@ example (x : ℕ) (h : x * 2 > 5): x + x > 5 := by ring; assumption -- suggests 
 ## ring!
 Defined in: `Mathlib.Tactic.RingNF.tacticRing!`
 
-`ring` solves equations in *commutative* (semi)rings, allowing for variables in the
+`ring` solves equations in _commutative_ (semi)rings, allowing for variables in the
 exponent. If the goal is not appropriate for `ring` (e.g. not an equality) `ring_nf` will be
 suggested. See also `ring1`, which fails if the goal is not an equality.
 
@@ -8155,7 +8192,7 @@ example (x : ℕ) (h : x * 2 > 5): x + x > 5 := by ring; assumption -- suggests 
 ## ring1
 Defined in: `Mathlib.Tactic.Ring.ring1`
 
-`ring1` solves the goal when it is an equality in *commutative* (semi)rings,
+`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
@@ -8171,7 +8208,7 @@ Extensions:
 ## ring1!
 Defined in: `Mathlib.Tactic.Ring.tacticRing1!`
 
-`ring1` solves the goal when it is an equality in *commutative* (semi)rings,
+`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
@@ -8187,7 +8224,7 @@ Extensions:
 ## ring1_nf
 Defined in: `Mathlib.Tactic.RingNF.ring1NF`
 
-`ring1` solves the goal when it is an equality in *commutative* (semi)rings,
+`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
@@ -8203,7 +8240,7 @@ Extensions:
 ## ring1_nf!
 Defined in: `Mathlib.Tactic.RingNF.tacticRing1_nf!_`
 
-`ring1` solves the goal when it is an equality in *commutative* (semi)rings,
+`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
@@ -8658,6 +8695,7 @@ and the goal.
 * `simp_intro x y z ..` introduces variables named `x y z` and then keeps introducing `_` binders
 * `simp_intro (config := cfg) (discharger := tac) x y .. only [h₁, h₂]`:
   `simp_intro` takes the same options as `simp` (see `simp`)
+
   ```
   example : x + 0 = y → x = z := by
     simp_intro h
@@ -9082,16 +9120,18 @@ and less messy than commenting the remainder of the proof.
 Defined in: `Mathlib.Tactic.subsingletonStx`
 
 `subsingleton` proves the main goal of the form `∀ a ... b, x = y` or `∀ a ... b, x ≍ y` using the
-fact that the type(s) of `x` and `y` are *subsingletons* (a type with exactly zero or one elements).
+fact that the type(s) of `x` and `y` are _subsingletons_ (a type with exactly zero or one elements).
 If `subsingleton` cannot close the goal, it fails.
 
 Techniques the `subsingleton` tactic can apply:
 
-- proof irrelevance
-- heterogeneous proof irrelevance (via `proof_irrel_heq`)
-- using `Subsingleton` (via `Subsingleton.elim`)
-- proving instances of the type `BEq α` are equal if they are both lawful
+* proof irrelevance
+* heterogeneous proof irrelevance (via `proof_irrel_heq`)
+* using `Subsingleton` (via `Subsingleton.elim`)
+* proving instances of the type `BEq α` are equal if they are both lawful
   (via `lawful_beq_subsingleton`)
+
+In addition:
 
 * `subsingleton [inst1, inst2, ...]` can be used to add additional `Subsingleton` instances
   to the local context. This can be more flexible than
@@ -9935,9 +9975,11 @@ requires showing that the case `h : ¬ P` can be reduced to the case where `P` h
 (typically by symmetry). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
 
-- `h : ¬ P`: the assumption that `P` does not hold
-- `this`: which is the statement that in the old context `P` suffices to prove the goal.
+* `h : ¬ P`: the assumption that `P` does not hold
+* `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
+
+In addition:
 
 * `wlog h : P with H` gives the name `H` to the statement that `P` proves the goal.
 * `wlog h : P generalizing x y ...` reverts certain parts of the context before creating the new
@@ -9956,9 +9998,11 @@ requires showing that the case `h : ¬ P` can be reduced to the case where `P` h
 (typically by symmetry). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
 
-- `h : ¬ P`: the assumption that `P` does not hold
-- `this`: which is the statement that in the old context `P` suffices to prove the goal.
+* `h : ¬ P`: the assumption that `P` does not hold
+* `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
+
+In addition:
 
 * `wlog h : P with H` gives the name `H` to the statement that `P` proves the goal.
 * `wlog h : P generalizing x y ...` reverts certain parts of the context before creating the new
@@ -9989,7 +10033,8 @@ propositions about `Int` (the supertype), without changing the type of any varia
   type `· ≤ ·` will allow `push_cast` to do more work.
 
 Examples:
-```lean
+
+```
 example (a b c x y z : Nat) (h : ¬ x*y*z < 0) : c < a + 3*b := by
   zify
   zify at h
