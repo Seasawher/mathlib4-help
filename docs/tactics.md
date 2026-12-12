@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `af91b10639455980660a841248276e69b23846b7`
+Mathlib version: `5948a652a19604fdd593b9ab4c2c41b7b85d6df4`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -798,12 +798,16 @@ and first-order unification with dependent types.
 
 Extensions:
 
- * * `apply (config := cfg) e` allows for additional configuration (see `Lean.Meta.ApplyConfig`):
+ * * `apply (config := cfg) e` allows for additional configuration \(see `Lean.Meta.ApplyConfig`\):
+
      * `newGoals` controls which new goals are added by `apply`, in which order.
+
      * `-synthAssignedInstances` will not synthesize instance implicit arguments if they have been
        assigned by `isDefEq`.
+
      * `+allowSynthFailures` will create new goals when instance synthesis fails, rather than erroring.
-     * `+approx` enables `isDefEq` approximations (see `Lean.Meta.approxDefEq`).
+
+     * `+approx` enables `isDefEq` approximations \(see `Lean.Meta.approxDefEq`\).
 
 ## apply
 Defined in: `Mathlib.Tactic.applyWith`
@@ -818,12 +822,16 @@ and first-order unification with dependent types.
 
 Extensions:
 
- * * `apply (config := cfg) e` allows for additional configuration (see `Lean.Meta.ApplyConfig`):
+ * * `apply (config := cfg) e` allows for additional configuration \(see `Lean.Meta.ApplyConfig`\):
+
      * `newGoals` controls which new goals are added by `apply`, in which order.
+
      * `-synthAssignedInstances` will not synthesize instance implicit arguments if they have been
        assigned by `isDefEq`.
+
      * `+allowSynthFailures` will create new goals when instance synthesis fails, rather than erroring.
-     * `+approx` enables `isDefEq` approximations (see `Lean.Meta.approxDefEq`).
+
+     * `+approx` enables `isDefEq` approximations \(see `Lean.Meta.approxDefEq`\).
 
 ## apply?
 Defined in: `Lean.Parser.Tactic.apply?`
@@ -2081,11 +2089,13 @@ This attempts to prove that a given instance of `compare` is equal to `compareOf
 introducing the arguments and trying the following approaches in order:
 
 1. seeing if `rfl` works
+
 2. seeing if the `compare` at hand is nonetheless essentially `compareOfLessAndEq`, but, because of
    implicit arguments, requires us to unfold the defs and split the `if`s in the definition of
    `compareOfLessAndEq`
+
 3. seeing if we can split by cases on the arguments, then see if the defs work themselves out
-   (useful when `compare` is defined via a `match` statement, as it is for `Bool`)
+   \(useful when `compare` is defined via a `match` statement, as it is for `Bool`\)
 
 ## compute_degree
 Defined in: `Mathlib.Tactic.ComputeDegree.computeDegree`
@@ -2976,7 +2986,7 @@ For example, `fun x y => f x y` becomes `f` after eta reduction.
 Defined in: `Mathlib.Tactic.etaStructStx`
 
 `eta_struct at loc` transforms structure constructor applications such as `S.mk x.1 ... x.n`
-(pretty printed as, for example, `{a := x.a, b := x.b, ...}`) into `x`.
+\(pretty printed as, for example, `{a := x.a, b := x.b, ...}`\) into `x`.
 This also exists as a `conv`-mode tactic.
 
 The transformation is known as eta reduction for structures, and it yields definitionally
@@ -3288,16 +3298,23 @@ example {K : Type*} [Field K] {x : K} (hx0 : x ≠ 0) :
 ## field_simp_discharge
 Defined in: `Mathlib.Tactic.FieldSimp.tacticField_simp_discharge`
 
-Default discharge strategy for `field` and `field_simp`: try to solve the (in)equality `prop`,
+Default discharge strategy for `field` and `field_simp`: try to solve the \(in\)equality `prop`,
 of the form `t = 0` or `t > 0`, by one of the following strategies:
 
 * Use an assumption from the context.
+
 * Use the `norm_num` tactic.
+
 * Use the `positivity` tactic.
+
 * Use the `simp` tactic with `discharge` as discharger and lemmas stating:
+
   * `2 ≠ 0`, `3 ≠ 0`, `4 ≠ 0`
+
   * `x ≠ 0 → y ≠ 0 → x * y ≠ 0`
-  * `a ≠ 0 → a ^ n ≠ 0` (for `n : ℕ` and `n : ℤ`)
+
+  * `a ≠ 0 → a ^ n ≠ 0` \(for `n : ℕ` and `n : ℤ`\)
+
   * `↑n + 1 ≠ 0`, if `n : ℕ` and the field has characteristic 0.
 
 If none of the strategies finds a proof for `prop`, the result is `none`.

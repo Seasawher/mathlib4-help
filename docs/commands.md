@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `af91b10639455980660a841248276e69b23846b7`
+Mathlib version: `5948a652a19604fdd593b9ab4c2c41b7b85d6df4`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -405,7 +405,7 @@ iff_of_true : ∀ {a b : Prop}, a → b → (a ↔ b)
 9│0,1,2,3,8│ ∀I        │ ∀ {a b : Prop}, a → b → (a ↔ b)
 ```
 
-## Overview
+# Overview
 
 The `#explode` command takes the body of the theorem and decomposes it into its parts,
 displaying each expression constructor one at a time. The constructor is indicated
@@ -449,7 +449,7 @@ These are the main constructor types:
     0│  │ x │ X
     ```
 
-## In more detail
+# In more detail
 
 The output of `#explode` is a Fitch-style proof in a four-column diagram modeled after Metamath
 proof displays like [this](http://us.metamath.org/mpeuni/ru.html). The headers of the columns are
@@ -894,7 +894,7 @@ This command behaves similarly to `#eval`;
 Defined in: `Mathlib.Linter.MinImports.«command#import_bumps»`
 
 The `minImports` linter incrementally computes the minimal imports needed for each file to build.
-Whenever it detects that a new command requires an increase in the (transitive) imports that it
+Whenever it detects that a new command requires an increase in the \(transitive\) imports that it
 computed so far, it emits a warning mentioning the bigger minimal imports.
 
 Unlike the related `#min_imports` command, the linter takes into account notation and tactic
@@ -902,9 +902,9 @@ information.
 It also works incrementally, providing information that is better suited, for instance, to split
 files.
 
-Another important difference is that the `minImports` _linter_ starts counting imports from
-where the option is set to `true` _downwards_, whereas the `#min_imports` _command_ looks at the
-imports needed from the command _upwards_.
+Another important difference is that the `minImports` *linter* starts counting imports from
+where the option is set to `true` *downwards*, whereas the `#min_imports` *command* looks at the
+imports needed from the command *upwards*.
 
 ## \#import_diff
 Defined in: `ImportGraph.importDiff`
@@ -2739,7 +2739,7 @@ Some common uses:
 Defined in: `Mathlib.Tactic.ToAdditive.commandInsert_to_additive_translation__`
 
 `insert_to_additive_translation mulName addName` inserts the translation `mulName ↦ addName`
-into the `to_additive` dictionary. This is useful for translating namespaces that don't (yet)
+into the `to_additive` dictionary. This is useful for translating namespaces that don't \(yet\)
 have a corresponding translated declaration.
 
 ## insert_to_dual_translation

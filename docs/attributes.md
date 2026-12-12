@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `af91b10639455980660a841248276e69b23846b7`
+Mathlib version: `5948a652a19604fdd593b9ab4c2c41b7b85d6df4`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -223,9 +223,7 @@ inference.
  an operation of a registered type that `basify` looks inside of
 
 ## basify_simp
- The simp set `basify` runs, after each case split and once at the end: the lemmas that clear
-away the degenerate branches, where some atom is `⊤` or `⊥`, and those that translate a proposition
-down, such as `↑a ≤ ↑b ↔ a ≤ b`. Lemmas tagged `@[basify_op]` are added here as well.
+ 
 The simp set `basify` runs, after each case split and once at the end: the lemmas that clear
 away the degenerate branches, where some atom is `⊤` or `⊥`, and those that translate a proposition
 down, such as `↑a ≤ ↑b ↔ a ≤ b`. Lemmas tagged `@[basify_op]` are added here as well.
@@ -631,53 +629,32 @@ The `closedness` attribute is a custom grind-set specialized to prove that sets 
 It is called by the `closedness` tactic.
 
 ## coassoc_simps
- `coassoc_simps` is a simp set useful to prove tautologies on coalgebras.
-
-The general algorithm it follows is to push the associators `TensorProduct.assoc` and
-commutators `TensorProduct.comm` inwards (to the right) until they cancel against
-co-multiplications.
-
-The simp set makes the following choice of normal form
-
-* It regards `TensorProduct.map`, `TensorProduct.assoc`, `TensorProduct.comm` as the primitive
-  constructions and rewrites everything else such as `lTensor`, `leftComm` using them.
-* It rewrites both sides into a right associated composition of linear maps.
-  In particular `LinearMap.comp_assoc` and `LinearEquiv.coe_trans` are tagged.
-* It rewrites `(f₂ ⊗ g₂) ∘ (f₁ ⊗ g₁)` into `(f₂ ∘ f₁) ⊗ (g₂ ∘ g₁)`.
-
-## Notes
-
-* It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
-  It is often useful to `trans` (or `calc`) with a term containing
-  `(ε ⊗ₘ _) ∘ₗ δ` or `(_ ⊗ₘ ε) ∘ₗ δ`,
-  and use one of `map_counit_comp_comul_left` `map_counit_comp_comul_right`
-  `map_counit_comp_comul_left_assoc` `map_counit_comp_comul_right_assoc` to continue.
-
-* Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
-  so we wrap it inside a rudimentary simproc that only fires when `g ≠ id`.
+ 
 `coassoc_simps` is a simp set useful to prove tautologies on coalgebras.
 
 The general algorithm it follows is to push the associators `TensorProduct.assoc` and
-commutators `TensorProduct.comm` inwards (to the right) until they cancel against
+commutators `TensorProduct.comm` inwards \(to the right\) until they cancel against
 co-multiplications.
 
 The simp set makes the following choice of normal form
 
 * It regards `TensorProduct.map`, `TensorProduct.assoc`, `TensorProduct.comm` as the primitive
   constructions and rewrites everything else such as `lTensor`, `leftComm` using them.
+
 * It rewrites both sides into a right associated composition of linear maps.
   In particular `LinearMap.comp_assoc` and `LinearEquiv.coe_trans` are tagged.
+
 * It rewrites `(f₂ ⊗ g₂) ∘ (f₁ ⊗ g₁)` into `(f₂ ∘ f₁) ⊗ (g₂ ∘ g₁)`.
 
-## Notes
+# Notes
 
 * It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
-  It is often useful to `trans` (or `calc`) with a term containing
+  It is often useful to `trans` \(or `calc`\) with a term containing
   `(ε ⊗ₘ _) ∘ₗ δ` or `(_ ⊗ₘ ε) ∘ₗ δ`,
   and use one of `map_counit_comp_comul_left` `map_counit_comp_comul_right`
   `map_counit_comp_comul_left_assoc` `map_counit_comp_comul_right_assoc` to continue.
 
-* Some lemmas (e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`) loops when tagged as simp,
+* Some lemmas \(e.g. `lid_comp_map : λ ∘ₗ (f ⊗ₘ g) = g ∘ₗ λ ∘ₗ (f ⊗ₘ id)`\) loops when tagged as simp,
   so we wrap it inside a rudimentary simproc that only fires when `g ≠ id`.
 
 ## coassoc_simps_proc
@@ -988,7 +965,7 @@ type. This may prevent the elaborator from incorrectly inferring implicit argume
  
 
 ## enat_to_nat_coe
- A simp set for pushing coercions from `ℕ` to `ℕ∞` in `enat_to_nat`.
+ 
 A simp set for pushing coercions from `ℕ` to `ℕ∞` in `enat_to_nat`.
 
 ## enat_to_nat_coe_proc
@@ -996,7 +973,7 @@ A simp set for pushing coercions from `ℕ` to `ℕ∞` in `enat_to_nat`.
 Simplification procedure
 
 ## enat_to_nat_top
- A simp set for simplifying expressions involving `⊤` in `enat_to_nat`.
+ 
 A simp set for simplifying expressions involving `⊤` in `enat_to_nat`.
 
 ## enat_to_nat_top_proc
@@ -1063,7 +1040,7 @@ Register an Expr presenter. It must have the type `ProofWidgets.ExprPresenter`.
 Initialize the attribute `field` grouping the simprocs associated to the `field_simp` tactic.
 
 ## fin_omega
- A simp set for the `fin_omega` wrapper around `omega`.
+ 
 A simp set for the `fin_omega` wrapper around `omega`.
 
 ## fin_omega_proc
@@ -1085,7 +1062,7 @@ formatting syntax of kind `k`.
 Initialization of `funProp` attribute
 
 ## functor_norm
- Simp set for `functor_norm`
+ 
 Simp set for `functor_norm`
 
 ## functor_norm_proc
@@ -1132,7 +1109,7 @@ This attribute is only meant to be used in `Init.Prelude` to build these constru
 types where we did not generate them immediately (due to `set_option genCtorIdx false`).
 
 ## ghost_simps
- Simplification rules for ghost equations.
+ 
 Simplification rules for ghost equations.
 
 ## ghost_simps_proc
@@ -1388,7 +1365,7 @@ implicit reducibility level; it will no longer unfold at `.instances` transparen
  sym simp theorems used to convert UIntX/IntX statements into BitVec ones
 
 ## integral_simps
- Simp set for integral rules.
+ 
 Simp set for integral rules.
 
 ## integral_simps_proc
@@ -1399,7 +1376,7 @@ Simplification procedure
  irreducible declaration
 
 ## is_poly
- A stub attribute for `is_poly`.
+ 
 
 ## lia
  The `[lia]` attribute is used to annotate declarations.When applied to an equational theorem, `[lia =]`, `[lia =_]`, or `[lia _=_]`will mark the theorem for use in heuristic instantiations by the `lia` tactic,
@@ -1556,23 +1533,15 @@ overloaded `Cls.op` operation, and similarly `instClsT.op_spec_<n>` based on the
  simp lemma used to post-process the theorem created by `@[method_specs]`.
 
 ## mfld_simps
- The simpset `mfld_simps` records several simp lemmas that are especially useful in manifolds.
-It is a subset of the whole set of simp lemmas, but it makes it possible to have quicker proofs
-(when used with `simp?` or `simp only`) while retaining readability.
-
-The typical use case is the following, in a file on manifolds:
-If `simp [foo, bar]` is slow, replace it with `simp? [foo, bar, mfld_simps]` and click the
-"Try this" suggestion in the infoview. The list of lemmas should be reasonable (contrary to the
-output of `simp? [foo, bar]` which might contain tens of lemmas), and the outcome should be quick
-enough.
+ 
 The simpset `mfld_simps` records several simp lemmas that are especially useful in manifolds.
 It is a subset of the whole set of simp lemmas, but it makes it possible to have quicker proofs
-(when used with `simp?` or `simp only`) while retaining readability.
+\(when used with `simp?` or `simp only`\) while retaining readability.
 
 The typical use case is the following, in a file on manifolds:
 If `simp [foo, bar]` is slow, replace it with `simp? [foo, bar, mfld_simps]` and click the
-"Try this" suggestion in the infoview. The list of lemmas should be reasonable (contrary to the
-output of `simp? [foo, bar]` which might contain tens of lemmas), and the outcome should be quick
+"Try this" suggestion in the infoview. The list of lemmas should be reasonable \(contrary to the
+output of `simp? [foo, bar]` which might contain tens of lemmas\), and the outcome should be quick
 enough.
 
 ## mfld_simps_proc
@@ -1586,13 +1555,15 @@ Simplification procedure
  Generate an `iff` lemma for an inductive `Prop`.
 
 ## mon_tauto
- `mon_tauto` is a simp set to prove tautologies about morphisms from some (tensor) power of `M`
-to `M`, where `M` is a (commutative) monoid object in a (braided) monoidal category.
+ 
+`mon_tauto` is a simp set to prove tautologies about morphisms from some \(tensor\) power of `M`
+to `M`, where `M` is a \(commutative\) monoid object in a \(braided\) monoidal category.
 
 **This `simp` set is incompatible with the standard simp set.**
 If you want to use it, make sure to add the following to your simp call to disable the problematic
 default simp lemmas:
-```lean
+
+```
 -MonoidalCategory.whiskerLeft_id, -MonoidalCategory.id_whiskerRight,
 -MonoidalCategory.tensor_comp, -MonoidalCategory.tensor_comp_assoc,
 -MonObj.mul_assoc, -MonObj.mul_assoc_assoc
@@ -1601,8 +1572,8 @@ default simp lemmas:
 The general algorithm it follows is to push the associators `α_` and commutators `β_` inwards until
 they cancel against the right sequence of multiplications.
 
-This approach is justified by the fact that a tautology in the language of (commutative) monoid
-objects "remembers" how it was proved: Every use of a (commutative) monoid object axiom inserts a
+This approach is justified by the fact that a tautology in the language of \(commutative\) monoid
+objects "remembers" how it was proved: Every use of a \(commutative\) monoid object axiom inserts a
 unitor, associator or commutator, and proving a tautology simply amounts to undoing those moves as
 prescribed by the presence of unitors, associators and commutators in its expression.
 
@@ -1613,48 +1584,16 @@ some of the simp lemmas in the standard simp set:
   which goes against `whiskerLeft_id` and `id_whiskerRight`:
   `X ◁ f = 𝟙 X ⊗ₘ f`, `f ▷ X = 𝟙 X ⊗ₘ f`.
   This goes against `whiskerLeft_id` and `id_whiskerRight` in the standard simp set.
+
 * It collapses compositions of tensored homs to the tensored hom of the compositions,
   which goes against `tensor_comp`:
   `(f₁ ⊗ₘ g₁) ≫ (f₂ ⊗ₘ g₂) = (f₁ ≫ f₂) ⊗ₘ (g₁ ≫ g₂)`. TODO: Isn't this direction Just Better?
+
 * It cancels the associators against multiplications,
   which goes against `mul_assoc`:
   `(α_ M M M).hom ≫ (𝟙 M ⊗ₘ μ) ≫ μ = (μ ⊗ₘ 𝟙 M) ≫ μ`,
   `(α_ M M M).inv ≫ (μ ⊗ₘ 𝟙 M) ≫ μ = (𝟙 M ⊗ₘ μ) ≫ μ`
-* It unfolds non-primitive coherence isomorphisms, like the tensor strengths `tensorμ`, `tensorδ`.
-`mon_tauto` is a simp set to prove tautologies about morphisms from some (tensor) power of `M`
-to `M`, where `M` is a (commutative) monoid object in a (braided) monoidal category.
 
-**This `simp` set is incompatible with the standard simp set.**
-If you want to use it, make sure to add the following to your simp call to disable the problematic
-default simp lemmas:
-```lean
--MonoidalCategory.whiskerLeft_id, -MonoidalCategory.id_whiskerRight,
--MonoidalCategory.tensor_comp, -MonoidalCategory.tensor_comp_assoc,
--MonObj.mul_assoc, -MonObj.mul_assoc_assoc
-```
-
-The general algorithm it follows is to push the associators `α_` and commutators `β_` inwards until
-they cancel against the right sequence of multiplications.
-
-This approach is justified by the fact that a tautology in the language of (commutative) monoid
-objects "remembers" how it was proved: Every use of a (commutative) monoid object axiom inserts a
-unitor, associator or commutator, and proving a tautology simply amounts to undoing those moves as
-prescribed by the presence of unitors, associators and commutators in its expression.
-
-This simp set is opinionated about its normal form, which is why it cannot be used concurrently with
-some of the simp lemmas in the standard simp set:
-
-* It eliminates all mentions of whiskers by rewriting them to tensored homs,
-  which goes against `whiskerLeft_id` and `id_whiskerRight`:
-  `X ◁ f = 𝟙 X ⊗ₘ f`, `f ▷ X = 𝟙 X ⊗ₘ f`.
-  This goes against `whiskerLeft_id` and `id_whiskerRight` in the standard simp set.
-* It collapses compositions of tensored homs to the tensored hom of the compositions,
-  which goes against `tensor_comp`:
-  `(f₁ ⊗ₘ g₁) ≫ (f₂ ⊗ₘ g₂) = (f₁ ≫ f₂) ⊗ₘ (g₁ ≫ g₂)`. TODO: Isn't this direction Just Better?
-* It cancels the associators against multiplications,
-  which goes against `mul_assoc`:
-  `(α_ M M M).hom ≫ (𝟙 M ⊗ₘ μ) ≫ μ = (μ ⊗ₘ 𝟙 M) ≫ μ`,
-  `(α_ M M M).inv ≫ (μ ⊗ₘ 𝟙 M) ≫ μ = (𝟙 M ⊗ₘ μ) ≫ μ`
 * It unfolds non-primitive coherence isomorphisms, like the tensor strengths `tensorμ`, `tensorδ`.
 
 ## mon_tauto_proc
@@ -1662,7 +1601,7 @@ some of the simp lemmas in the standard simp set:
 Simplification procedure
 
 ## monad_norm
- Simp set for `functor_norm`
+ 
 Simp set for `functor_norm`
 
 ## monad_norm_proc
@@ -1735,12 +1674,10 @@ Changes the inlining behavior. This attribute comes in several variants:
 Defines the user attribute `nolint` for skipping `#lint`
 
 ## nontriviality
- The `@[nontriviality]` simp set is used by the `nontriviality` tactic to automatically
-discharge theorems about the trivial case (where we know `Subsingleton α` and many theorems
-in e.g. groups are trivially true).
+ 
 The `@[nontriviality]` simp set is used by the `nontriviality` tactic to automatically
-discharge theorems about the trivial case (where we know `Subsingleton α` and many theorems
-in e.g. groups are trivially true).
+discharge theorems about the trivial case \(where we know `Subsingleton α` and many theorems
+in e.g. groups are trivially true\).
 
 ## nontriviality_proc
  simproc set for nontriviality_proc
@@ -1775,7 +1712,7 @@ Registers a parenthesizer for a parser.
 for parenthesizing syntax of kind `k`.
 
 ## parity_simps
- Simp attribute for lemmas about `Even`
+ 
 Simp attribute for lemmas about `Even`
 
 ## parity_simps_proc
@@ -1794,7 +1731,7 @@ for functions defined using `partial_fixpoint`.
  Apply a π-Base identifier to a declaration.
 
 ## pnat_to_nat_coe
- A simp set for the `pnat_to_nat` tactic.
+ 
 A simp set for the `pnat_to_nat` tactic.
 
 ## pnat_to_nat_coe_proc
@@ -1834,11 +1771,7 @@ Marks a structure to be pretty printed using the anonymous constructor notation 
  parser
 
 ## pull_end
- The simpset `pull_end` translates algebraic formulations of endomorphisms into the standard
-formulation of homomorphisms, so for example `1 : Equiv α α` becomes `Equiv.refl α` and
-`a * b` becomes `b.trans a`.
-
-The dual simpset is `push_end`.
+ 
 The simpset `pull_end` translates algebraic formulations of endomorphisms into the standard
 formulation of homomorphisms, so for example `1 : Equiv α α` becomes `Equiv.refl α` and
 `a * b` becomes `b.trans a`.
@@ -1876,11 +1809,7 @@ To tag the reverse direction of the lemma, use `@[push ←]`.
 The `push_cast` simp attribute.
 
 ## push_end
- The simpset `push_end` translates the standard formulations of endomorphisms to the
-algebraic formulation, so for example `Equiv.refl α` becomes `1 : Equiv α α` and
-`b.trans a` becomes `a * b`.
-
-The dual simpset is `pull_end`.
+ 
 The simpset `push_end` translates the standard formulations of endomorphisms to the
 algebraic formulation, so for example `Equiv.refl α` becomes `1 : Equiv α α` and
 `b.trans a` becomes `a * b`.
@@ -1892,8 +1821,7 @@ The dual simpset is `pull_end`.
 Simplification procedure
 
 ## qify_simps
- The simpset `qify_simps` is used by the tactic `qify` to move expressions from `ℕ` or `ℤ` to `ℚ`
-which gives a well-behaved division.
+ 
 The simpset `qify_simps` is used by the tactic `qify` to move expressions from `ℕ` or `ℤ` to `ℚ`
 which gives a well-behaved division.
 
@@ -1912,7 +1840,7 @@ with an extended local context (`withNewLocal`). Macros without registered prech
 unfolded, and identifier-less syntax is ultimately assumed to be well-formed.
 
 ## rclike_simps
- "Simp attribute for lemmas about `RCLike`"
+ 
 "Simp attribute for lemmas about `RCLike`"
 
 ## rclike_simps_proc
@@ -1943,8 +1871,7 @@ It is not possible to tag reflexivity lemmas for `=` using this attribute. These
 special case in the `rfl` tactic.
 
 ## rify_simps
- The simpset `rify_simps` is used by the tactic `rify` to move expressions from `ℕ`, `ℤ`, or
-`ℚ` to `ℝ`.
+ 
 The simpset `rify_simps` is used by the tactic `rify` to move expressions from `ℕ`, `ℤ`, or
 `ℚ` to `ℝ`.
 
@@ -2139,7 +2066,7 @@ Register the @[try_suggestion prio] attribute
  try_tactic elaborator
 
 ## typevec
- simp set for the manipulation of typevec and arrow expressions
+ 
 simp set for the manipulation of typevec and arrow expressions
 
 ## typevec_proc
@@ -2211,8 +2138,7 @@ Registers a widget module. Its type must implement `Lean.Widget.ToModule`.
  Apply a Wikidata identifier to a declaration.
 
 ## zify_simps
- The simpset `zify_simps` is used by the tactic `zify` to move expressions from `ℕ` to `ℤ`
-which gives a well-behaved subtraction.
+ 
 The simpset `zify_simps` is used by the tactic `zify` to move expressions from `ℕ` to `ℤ`
 which gives a well-behaved subtraction.
 
