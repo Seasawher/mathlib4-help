@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `c61cf71fac680970b165e18363185f4153f8ee0b`
+Mathlib version: `af91b10639455980660a841248276e69b23846b7`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -92,14 +92,14 @@ example : 1 + 1 = 2 := by
 Defined in: `Mathlib.Tactic.DefEqAbuse.defeqAbuse`
 
 > **WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking
-changes to transparency handling. Its syntax may change at any time, and it may not behave as
-expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
+> changes to transparency handling. Its syntax may change at any time, and it may not behave as
+> expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
 
 `#defeq_abuse in tac` runs `tac` with `backward.isDefEq.respectTransparency` both `true` and
 `false`. If the tactic succeeds with `false` but fails with `true`, it identifies the specific
 `isDefEq` checks that fail with the stricter setting.
 
-The tactic still executes (using the permissive setting if needed), so proofs remain valid
+The tactic still executes \(using the permissive setting if needed\), so proofs remain valid
 during debugging.
 
 ## \#find
@@ -660,7 +660,9 @@ A variant of the `aesop` tactic for use in the graph library. Changes relative
 to standard `aesop`:
 
 * We use the `SimpleGraph` rule set in addition to the default rule sets.
+
 * We instruct Aesop's `intro` rule to unfold with `default` transparency.
+
 * We instruct Aesop to fail if it can't fully solve the goal. This allows us to
   use `aesop_graph` for auto-params.
 
@@ -730,7 +732,7 @@ and `S` that appear are comparable, in the sense that either `R` is an `S`-algeb
 ## algebraize
 Defined in: `Mathlib.Tactic.tacticAlgebraize__`
 
-Tactic that, given `RingHom`s, adds the corresponding `Algebra` and (if possible)
+Tactic that, given `RingHom`s, adds the corresponding `Algebra` and \(if possible\)
 `IsScalarTower` instances, as well as `Algebra` corresponding to `RingHom` properties available
 as hypotheses.
 
@@ -739,7 +741,7 @@ add the instances `Algebra A B`, `Algebra B C`, and `Algebra.FiniteType A B`.
 
 See the `algebraize` tag for instructions on what properties can be added.
 
-The tactic also comes with a configuration option `properties`. If set to `true` (default), the
+The tactic also comes with a configuration option `properties`. If set to `true` \(default\), the
 tactic searches through the local context for `RingHom` properties that can be converted to
 `Algebra` properties. The macro `algebraize_only` calls
 `algebraize -properties`,
@@ -1078,7 +1080,7 @@ turning the goal into an equivalent goal about that type: `ℕ∞` and `ℕ+` be
 
 Every value of a registered type is destructed with the eliminator registered for it -- `⊤` or
 `↑x` for an extension such as `ℕ∞`, `n.toPNat'` together with `0 < n` for a subtype such as `ℕ+`
--- the degenerate branches are discharged, and the surviving propositions are pushed down along
+-\- the degenerate branches are discharged, and the surviving propositions are pushed down along
 the coercions. The result is then can be finished off by a decision procedure for the underlying
 type:
 
@@ -1175,6 +1177,7 @@ The behaviour of `borelize α` depends on the existing assumptions on `α`.
 
 * if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
   `borelize α` replaces the former instance by `borel α`;
+
 * otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
 
 Finally, `borelize α β γ` runs `borelize α; borelize β; borelize γ`.
@@ -1201,18 +1204,21 @@ lemma le_sqr_add (c z : ℝ) (cz : ‖c‖ ≤ ‖z‖) (z3 : 3 ≤ ‖z‖) :
 `bound` is built on top of `aesop`, and uses
 
 1. Apply lemmas registered via the `@[bound]` attribute
+
 2. Forward lemmas registered via the `@[bound_forward]` attribute
+
 3. Local hypotheses from the context
+
 4. Optionally: additional hypotheses provided as `bound [h₀, h₁]` or similar. These are added to the
    context as if by `have := hᵢ`.
 
 The functionality of `bound` overlaps with `positivity` and `gcongr`, but can jump back and forth
 between `0 ≤ x` and `x ≤ y`-type inequalities.  For example, `bound` proves
-  `0 ≤ c → b ≤ a → 0 ≤ a * c - b * c`
+`0 ≤ c → b ≤ a → 0 ≤ a * c - b * c`
 by turning the goal into `b * c ≤ a * c`, then using `mul_le_mul_of_nonneg_right`.  `bound` also
 contains lemmas for goals of the form `1 ≤ x, 1 < x, x ≤ 1, x < 1`.  Conversely, `gcongr` can prove
 inequalities for more types of relations, supports all `positivity` functionality, and is likely
-faster since it is more specialized (not built atop `aesop`).
+faster since it is more specialized \(not built atop `aesop`\).
 
 ## bv_check
 Defined in: `Lean.Parser.Tactic.bvCheck`
@@ -1288,8 +1294,10 @@ Defined in: `Mathlib.Tactic.ByCases.byCases!`
 
 `by_cases! h : p` runs the `by_cases h : p` tactic, followed by
 `push Not at h` in the second subgoal. For example,
+
 * `by_cases! h : a < b` creates one goal with hypothesis `h : a < b` and
   another with `h : b ≤ a`.
+
 * `by_cases! h : a ≠ b` creates one goal with hypothesis `h : a ≠ b` and
   another with `h : a = b`.
 
@@ -1550,13 +1558,16 @@ structured proofs.
 
 * `cases' x with n1 n2 ...` names the arguments to the constructors. This is the main difference
   with `cases` in core Lean.
+
 * `cases' e`, where `e` is an expression instead of a variable, generalizes `e` in the goal,
   and then performs induction on the resulting variable.
+
 * `cases' h : e`, where `e` is an expression instead of a variable, generalizes `e` in the goal,
   and then splits by cases on the resulting variable, adding to each goal the hypothesis
   `h : e = _` where `_` is the constructor instance.
+
 * `cases' x using r` uses `r` as the case matching rule. Here `r` should be a term whose result type
-  is of the form `C t1 t2 ...`, where `C` is a bound variable and `t1`, `t2`, ... (if present) are
+  is of the form `C t1 t2 ...`, where `C` is a bound variable and `t1`, `t2`, ... \(if present\) are
   bound variables.
 
 Example:
@@ -1594,8 +1605,10 @@ head symbol.
 
 * `cases_type I_1 ... I_n` searches for a hypothesis `h : type` where `type` has one or more of
   `I_1`, ..., `I_n` as its head symbol, and splits the main goal by cases on `h`.
+
 * `cases_type* I` repeatedly performs case splits until no more hypothesis type has `I` as its head
   symbol. This shorthand for `· repeat cases_type I`.
+
 * `cases_type! p` and `cases_type!* p` skip a hypothesis if the main goal would be replaced with two
   or more subgoals.
 
@@ -1618,8 +1631,10 @@ head symbol.
 
 * `cases_type I_1 ... I_n` searches for a hypothesis `h : type` where `type` has one or more of
   `I_1`, ..., `I_n` as its head symbol, and splits the main goal by cases on `h`.
+
 * `cases_type* I` repeatedly performs case splits until no more hypothesis type has `I` as its head
   symbol. This shorthand for `· repeat cases_type I`.
+
 * `cases_type! p` and `cases_type!* p` skip a hypothesis if the main goal would be replaced with two
   or more subgoals.
 
@@ -1643,9 +1658,11 @@ matches `p`.
 
 * `casesm p_1, ..., p_n` searches for a hypothesis `h : type` where `type` matches one or more of
   the given patterns `p_1`, ... `p_n`, and splits the main goal by cases on `h`.
+
 * `casesm* p` repeatedly performs case splits until no more hypothesis type matches `p`.
   This is a more efficient and compact version of `· repeat casesm p`.
   It is more efficient because the pattern is compiled once.
+
 * `casesm! p` and `casesm!* p` skip a hypothesis if the main goal would be replaced with two or more
   subgoals.
 
@@ -1669,9 +1686,11 @@ matches `p`.
 
 * `casesm p_1, ..., p_n` searches for a hypothesis `h : type` where `type` matches one or more of
   the given patterns `p_1`, ... `p_n`, and splits the main goal by cases on `h`.
+
 * `casesm* p` repeatedly performs case splits until no more hypothesis type matches `p`.
   This is a more efficient and compact version of `· repeat casesm p`.
   It is more efficient because the pattern is compiled once.
+
 * `casesm! p` and `casesm!* p` skip a hypothesis if the main goal would be replaced with two or more
   subgoals.
 
@@ -1822,6 +1841,7 @@ Defined in: `Mathlib.Tactic.Choose.choose`
   into context a function `a : X → Y → A`, `b : X → Y → B` and two assumptions:
   `h : ∀ (x : X) (y : Y), P x y (a x y) (b x y)` and
   `h' : ∀ (x : X) (y : Y), Q x y (a x y) (b x y)`. It also works with dependent versions.
+
 * `choose! a b h h' using hyp` does the same, except that it will remove dependency of
   the functions on propositional arguments if possible. For example if `Y` is a proposition
   and `A` and `B` are nonempty in the above example then we will instead get
@@ -1872,6 +1892,7 @@ Defined in: `Mathlib.Tactic.Choose.tacticChoose!___Using_`
   into context a function `a : X → Y → A`, `b : X → Y → B` and two assumptions:
   `h : ∀ (x : X) (y : Y), P x y (a x y) (b x y)` and
   `h' : ∀ (x : X) (y : Y), Q x y (a x y) (b x y)`. It also works with dependent versions.
+
 * `choose! a b h h' using hyp` does the same, except that it will remove dependency of
   the functions on propositional arguments if possible. For example if `Y` is a proposition
   and `A` and `B` are nonempty in the above example then we will instead get
@@ -2287,7 +2308,7 @@ Defined in: `tacticContinuity`
 `continuity` solves goals of the form `Continuous f` by applying lemmas tagged with the attribute
 `@[continuity]`. If the goal is not solved after attempting all rules, `continuity` fails.
 
-`fun_prop` is a (usually more powerful) alternative to `continuity`.
+`fun_prop` is a \(usually more powerful\) alternative to `continuity`.
 
 This tactic is extensible. Tagging lemmas with the `@[continuity]` attribute can allow `continuity`
 to solve more goals.
@@ -2300,7 +2321,7 @@ Defined in: `tacticContinuity?`
 `continuity` solves goals of the form `Continuous f` by applying lemmas tagged with the attribute
 `@[continuity]`. If the goal is not solved after attempting all rules, `continuity` fails.
 
-`fun_prop` is a (usually more powerful) alternative to `continuity`.
+`fun_prop` is a \(usually more powerful\) alternative to `continuity`.
 
 This tactic is extensible. Tagging lemmas with the `@[continuity]` attribute can allow `continuity`
 to solve more goals.
@@ -2860,12 +2881,15 @@ This tactic is implemented as a family for the `inclusion` tactic: `dyadic_inter
 * `dyadic_interval [binSplit := n]` splits each bounded interval up to `n` times, into at most
   `2^n` pieces. Higher values of `n` make the tactic slower but able to prove more.
   Default: no splitting.
+
 * `dyadic_interval [prec := n]` uses a precision of `2^-n` when constructing the approximation.
   Higher values of `n` make the tactic slower but able to prove more. Default value: 0.
+
 * `dyadic_interval [fam₁, ... famₙ]` uses the inclusion families `fam₁`, ..., `famₙ` for additional
   reasoning capabilities.
+
 * `dyadic_interval (config := cfg)` uses `cfg` as a configuration for the `inclusion` tactic.
-  (See there for further details.)
+  \(See there for further details.\)
 
 ## dyadic_interval?
 Defined in: `Inclusion.dyadicInterval?`
@@ -3180,23 +3204,24 @@ This is like `constructor` except the goals are not reordered.
 ## field
 Defined in: `Mathlib.Tactic.FieldSimp.field`
 
-`field` solves equality goals in (semi-)fields. The goal must be an equality which is _universal_,
+`field` solves equality goals in \(semi-\)fields. The goal must be an equality which is *universal*,
 in the sense that it is true in any field in which the appropriate denominators don't vanish.
-(That is, it is a consequence purely of the field axioms.)
+\(That is, it is a consequence purely of the field axioms.\)
 
-The `field` tactic is built from the tactics `field_simp` (which clears the denominators) and `ring`
-(which proves equality goals universally true in commutative (semi-)rings). If `field` fails to
+The `field` tactic is built from the tactics `field_simp` \(which clears the denominators\) and `ring`
+\(which proves equality goals universally true in commutative \(semi-\)rings\). If `field` fails to
 prove your goal, you may still be able to prove your goal by running the `field_simp` and `ring_nf`
 normalizations in some order.
 
 The tactic will try discharge proofs of nonzeroness of denominators, and skip steps if discharging
 fails. These denominators are made out of denominators appearing in the input expression, by
 repeatedly taking products or divisors. The default discharger can be non-universal, i.e. can be
-specific to the field at hand (order properties, explicit `≠ 0` hypotheses, `CharZero` if that is
-known, etc). See `Mathlib.Tactic.FieldSimp.discharge` for full details of the default discharger
+specific to the field at hand \(order properties, explicit `≠ 0` hypotheses, `CharZero` if that is
+known, etc\). See `Mathlib.Tactic.FieldSimp.discharge` for full details of the default discharger
 algorithm.
 
 * `field (disch := tac)` uses the tactic sequence `tac` to discharge nonzeroness proofs.
+
 * `field [t₁, ..., tₙ]` provides terms `t₁`, ..., `tₙ` to the discharger for nonzeroness proofs.
 
 Examples:
@@ -3341,8 +3366,8 @@ example : True := by
 ## finiteness
 Defined in: `finiteness`
 
-`finiteness` proves goals of the form `*** < ∞` and (equivalently) `*** ≠ ∞` in the extended
-nonnegative reals (`ℝ≥0∞`). If the goal cannot be proven, `finiteness` prints a warning and shows
+`finiteness` proves goals of the form `*** < ∞` and \(equivalently\) `*** ≠ ∞` in the extended
+nonnegative reals \(`ℝ≥0∞`\). If the goal cannot be proven, `finiteness` prints a warning and shows
 its intermediate progress.
 
 This tactic is based on `aesop`. It calls `assumption`, `intros`, `positivity`, and any
@@ -3351,24 +3376,28 @@ lemma or rule added to the `finiteness` ruleset, except that all `simp` rules ar
 This tactic is extensible. By adding more rules, `finiteness` can prove more goals. For example:
 
 * `@[aesop (rule_sets := [finiteness]) safe 50] lemma ...`
+
 * `add_aesop_rules safe tactic (rule_sets := [finiteness]) (by ...)`
 
-(Note that a `simp` rule cannot be added this way, since all `simp` rules are disabled.)
+\(Note that a `simp` rule cannot be added this way, since all `simp` rules are disabled.\)
 
 * `finiteness (clause)` customizes the `aesop` call using the given clause. See `aesop`
   documentation for detailed explanation. Note that `finiteness` disables `simp`, so
   `finiteness (add simp [lemma1, lemma2])` does not do anything more than a bare `finiteness`.
+
 * `finiteness [t₁, ..., tₙ]` adds the terms `t₁`, ..., `tₙ` as local hypotheses before applying
   the search rules.
+
 * `finiteness?` additionally shows the proof that `finiteness` found.
+
 * `finiteness_nonterminal` is a version of `finiteness` that does not report a warning if it fails
   to close the goal.
 
 ## finiteness?
 Defined in: `finiteness?`
 
-`finiteness` proves goals of the form `*** < ∞` and (equivalently) `*** ≠ ∞` in the extended
-nonnegative reals (`ℝ≥0∞`). If the goal cannot be proven, `finiteness` prints a warning and shows
+`finiteness` proves goals of the form `*** < ∞` and \(equivalently\) `*** ≠ ∞` in the extended
+nonnegative reals \(`ℝ≥0∞`\). If the goal cannot be proven, `finiteness` prints a warning and shows
 its intermediate progress.
 
 This tactic is based on `aesop`. It calls `assumption`, `intros`, `positivity`, and any
@@ -3377,24 +3406,28 @@ lemma or rule added to the `finiteness` ruleset, except that all `simp` rules ar
 This tactic is extensible. By adding more rules, `finiteness` can prove more goals. For example:
 
 * `@[aesop (rule_sets := [finiteness]) safe 50] lemma ...`
+
 * `add_aesop_rules safe tactic (rule_sets := [finiteness]) (by ...)`
 
-(Note that a `simp` rule cannot be added this way, since all `simp` rules are disabled.)
+\(Note that a `simp` rule cannot be added this way, since all `simp` rules are disabled.\)
 
 * `finiteness (clause)` customizes the `aesop` call using the given clause. See `aesop`
   documentation for detailed explanation. Note that `finiteness` disables `simp`, so
   `finiteness (add simp [lemma1, lemma2])` does not do anything more than a bare `finiteness`.
+
 * `finiteness [t₁, ..., tₙ]` adds the terms `t₁`, ..., `tₙ` as local hypotheses before applying
   the search rules.
+
 * `finiteness?` additionally shows the proof that `finiteness` found.
+
 * `finiteness_nonterminal` is a version of `finiteness` that does not report a warning if it fails
   to close the goal.
 
 ## finiteness_nonterminal
 Defined in: `finiteness_nonterminal`
 
-`finiteness` proves goals of the form `*** < ∞` and (equivalently) `*** ≠ ∞` in the extended
-nonnegative reals (`ℝ≥0∞`). If the goal cannot be proven, `finiteness` prints a warning and shows
+`finiteness` proves goals of the form `*** < ∞` and \(equivalently\) `*** ≠ ∞` in the extended
+nonnegative reals \(`ℝ≥0∞`\). If the goal cannot be proven, `finiteness` prints a warning and shows
 its intermediate progress.
 
 This tactic is based on `aesop`. It calls `assumption`, `intros`, `positivity`, and any
@@ -3403,16 +3436,20 @@ lemma or rule added to the `finiteness` ruleset, except that all `simp` rules ar
 This tactic is extensible. By adding more rules, `finiteness` can prove more goals. For example:
 
 * `@[aesop (rule_sets := [finiteness]) safe 50] lemma ...`
+
 * `add_aesop_rules safe tactic (rule_sets := [finiteness]) (by ...)`
 
-(Note that a `simp` rule cannot be added this way, since all `simp` rules are disabled.)
+\(Note that a `simp` rule cannot be added this way, since all `simp` rules are disabled.\)
 
 * `finiteness (clause)` customizes the `aesop` call using the given clause. See `aesop`
   documentation for detailed explanation. Note that `finiteness` disables `simp`, so
   `finiteness (add simp [lemma1, lemma2])` does not do anything more than a bare `finiteness`.
+
 * `finiteness [t₁, ..., tₙ]` adds the terms `t₁`, ..., `tₙ` as local hypotheses before applying
   the search rules.
+
 * `finiteness?` additionally shows the proof that `finiteness` found.
+
 * `finiteness_nonterminal` is a version of `finiteness` that does not report a warning if it fails
   to close the goal.
 
@@ -4489,14 +4526,18 @@ Prefer `induction` when possible, because it promotes structured proofs.
 
 * `induction' x with n1 n2 ...` names the introduced hypotheses: arguments to constructors and
   inductive hypotheses. This is the main difference with `induction` in core Lean.
+
 * `induction' e`, where `e` is an expression instead of a variable, generalizes `e` in the goal,
   and then performs induction on the resulting variable.
+
 * `induction' h : e`, where `e` is an expression instead of a variable, generalizes `e` in the goal,
   and then performs induction on the resulting variable, adding to each goal the hypothesis
   `h : e = _` where `_` is the constructor instance.
+
 * `induction' x using r` uses `r` as the principle of induction. Here `r` should be a term whose
-  result type is of the form `C t1 t2 ...`, where `C` is a bound variable and `t1`, `t2`, ... (if
-  present) are bound variables.
+  result type is of the form `C t1 t2 ...`, where `C` is a bound variable and `t1`, `t2`, ... \(if
+  present\) are bound variables.
+
 * `induction' x generalizing z1 z2 ...` generalizes over the local variables `z1`, `z2`, ... in the
   inductive hypothesis.
 
@@ -4711,7 +4752,7 @@ example : ∀ (f : Nat → Nat), AllEven f → AllEven (fun k => f (k + 1)) := b
 Defined in: `Mathlib.Tactic.introv`
 
 `introv` introduces the parameters to a dependent function according to their parameter name. If the
-first parameter is not depended on by the rest of the function type, `introv` with no (remaining)
+first parameter is not depended on by the rest of the function type, `introv` with no \(remaining\)
 arguments does nothing.
 
 * `introv h₁ h₂ ...` introduces non-depended-on parameters in between sequences of depended-on
@@ -6707,8 +6748,9 @@ If the `Subsingleton` goal cannot be closed automatically, `nontriviality` fails
 This tactic is extensible: tag a lemma with `@[nontriviality]` to use it in the `simp` set for the
 `Subsingleton` case. All `@[simp]` lemmas are automatically used too.
 
-* `nontriviality` (without the argument `α`) infers the type from the main goal,
-  if the goal is an (in)equality.
+* `nontriviality` \(without the argument `α`\) infers the type from the main goal,
+  if the goal is an \(in\)equality.
+
 * `nontriviality using h₁, h₂, ..., hₙ` uses `h₁`, ..., `hₙ` as extra arguments to `simp`
   in the `Subsingleton` case. This supports the typical `simp` argument syntax:
   `nontriviality using ← h` rewrites right-to-left with this argument;
@@ -7006,6 +7048,7 @@ If no proof is found, the tactic fails.
 In other words, this tactic is equivalent to `have hp : p := by exact?`.
 
 * `observe : p` uses the name `this` for the new hypothesis.
+
 * `observe? hp : p` will emit a trace message of the form `have hp : p := proof_term`.
   This may be particularly useful to speed up proofs.
 
@@ -7018,6 +7061,7 @@ If no proof is found, the tactic fails.
 In other words, this tactic is equivalent to `have hp : p := by exact?`.
 
 * `observe : p` uses the name `this` for the new hypothesis.
+
 * `observe? hp : p` will emit a trace message of the form `have hp : p := proof_term`.
   This may be particularly useful to speed up proofs.
 
@@ -7030,6 +7074,7 @@ If no proof is found, the tactic fails.
 In other words, this tactic is equivalent to `have hp : p := by exact?`.
 
 * `observe : p` uses the name `this` for the new hypothesis.
+
 * `observe? hp : p` will emit a trace message of the form `have hp : p := proof_term`.
   This may be particularly useful to speed up proofs.
 
@@ -7115,28 +7160,34 @@ This tactic fails if it cannot prove the main goal.
 
 * `order [e₁, ..., eₙ]` uses the terms `e₁`, ... `eₙ` as hypotheses, in addition to the local
   context.
-* `order only [e₁, ..., eₙ]` uses only the terms `e₁`, ... `eₙ` as hypotheses (ignoring the local
-  context).
+
+* `order only [e₁, ..., eₙ]` uses only the terms `e₁`, ... `eₙ` as hypotheses \(ignoring the local
+  context\).
 
 ## peel
 Defined in: `Mathlib.Tactic.Peel.peel`
 
 Peels matching quantifiers off of a given term and the goal and introduces the relevant variables.
 
-* `peel e` peels all quantifiers (at reducible transparency),
+* `peel e` peels all quantifiers \(at reducible transparency\),
   using `this` for the name of the peeled hypothesis.
+
 * `peel e with h` is `peel e` but names the peeled hypothesis `h`.
   If `h` is `_` then uses `this` for the name of the peeled hypothesis.
-* `peel n e` peels `n` quantifiers (at default transparency).
+
+* `peel n e` peels `n` quantifiers \(at default transparency\).
+
 * `peel n e with x y z ... h` peels `n` quantifiers, names the peeled hypothesis `h`,
   and uses `x`, `y`, `z`, and so on to name the introduced variables; these names may be `_`.
   If `h` is `_` then uses `this` for the name of the peeled hypothesis.
   The length of the list of variables does not need to equal `n`.
+
 * `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
 
 There are also variants that apply to an iff in the goal:
 
 * `peel n` peels `n` quantifiers in an iff.
+
 * `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
 
 Given `p q : ℕ → Prop`, `h : ∀ x, p x`, and a goal `⊢ : ∀ x, q x`, the tactic `peel h with x h'`
@@ -7151,7 +7202,7 @@ h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
 ⊢ ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) ≤ ε
 ```
 
-(which differ only in `<`/`≤`), applying `peel h with ε hε N n hn h_peel` will yield a tactic state:
+\(which differ only in `<`/`≤`\), applying `peel h with ε hε N n hn h_peel` will yield a tactic state:
 
 ```
 h : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n ≥ N, 1 / (n + 1 : ℝ) < ε
@@ -7162,9 +7213,10 @@ hn : N ≤ n
 h_peel : 1 / (n + 1 : ℝ) < ε
 ⊢ 1 / (n + 1 : ℝ) ≤ ε
 ```
+
 and the goal can be closed with `exact h_peel.le`.
 Note that in this example, `h` and the goal are logically equivalent statements, but `peel`
-_cannot_ be immediately applied to show that the goal implies `h`.
+*cannot* be immediately applied to show that the goal implies `h`.
 
 In addition, `peel` supports goals of the form `(∀ x, p x) ↔ ∀ x, q x`, or likewise for any
 other quantifier. In this case, there is no hypothesis or term to supply, but otherwise the syntax
@@ -7643,11 +7695,12 @@ This is often useful since `ℚ` has well-behaved subtraction and division.
 propositions, and the `push_cast` tactic to simplify the `ℚ`-valued expressions.
 
 `qify` is in some sense dual to the `lift` tactic. `lift (q : ℚ) to ℤ` will change the type of a
-rational number `q` (in the supertype) to `ℤ` (the subtype), given a proof that `q.den = 1`;
+rational number `q` \(in the supertype\) to `ℤ` \(the subtype\), given a proof that `q.den = 1`;
 propositions concerning `q` will still be over `ℚ`. `qify` changes propositions about `ℕ` or `ℤ`
-(the subtype) to propositions about `ℚ` (the supertype), without changing the type of any variable.
+\(the subtype\) to propositions about `ℚ` \(the supertype\), without changing the type of any variable.
 
 * `qify at l1 l2 ...` rewrites at the given locations.
+
 * `qify [h₁, ..., hₙ]` uses the expressions `h₁`, ..., `hₙ` as extra lemmas for simplification.
   This is especially useful in the presence of nat subtraction or of division: passing arguments of
   type `· ≤ ·` or `· ∣ ·` will allow `push_cast` to do more work.
@@ -8015,7 +8068,7 @@ Extensions:
 ## restrict_tac
 Defined in: `TopCat.Presheaf.restrict_tac`
 
-`restrict_tac` solves relations among subsets (copied from `aesop cat`)
+`restrict_tac` solves relations among subsets \(copied from `aesop cat`\)
 
 ## restrict_tac?
 Defined in: `TopCat.Presheaf.restrict_tac?`
@@ -8109,12 +8162,13 @@ goal or context already involves real numbers.
 casts into propositions, and the `push_cast` tactic to simplify the `ℝ`-valued expressions.
 
 `rify` is in some sense dual to the `lift` tactic. `lift (r : ℝ) to ℚ` will change the type of a
-real number `r` (in the supertype) to `ℚ` (the subtype), given a proof that `r` is rational;
+real number `r` \(in the supertype\) to `ℚ` \(the subtype\), given a proof that `r` is rational;
 propositions concerning `r` will still be over `ℝ`. `rify` changes propositions about `ℕ`, `ℤ`, `ℚ`
-or `ℝ≥0` (the subtype) to propositions about `ℝ` (the supertype), without changing the type of any
+or `ℝ≥0` \(the subtype\) to propositions about `ℝ` \(the supertype\), without changing the type of any
 variable.
 
 * `rify at l1 l2 ...` rewrites at the given locations.
+
 * `rify [h₁, ..., hₙ]` uses the expressions `h₁`, ..., `hₙ` as extra lemmas for simplification.
   This is especially useful in the presence of nat subtraction or of division: passing arguments of
   type `· ≤ ·` or `· ∣ ·` will allow `push_cast` to do more work.
@@ -8158,14 +8212,15 @@ example {p q : Prop} (h : q) : p ∨ q := by
 ## ring
 Defined in: `Mathlib.Tactic.RingNF.ring`
 
-`ring` solves equations in _commutative_ (semi)rings, allowing for variables in the
-exponent. If the goal is not appropriate for `ring` (e.g. not an equality) `ring_nf` will be
+`ring` solves equations in *commutative* \(semi\)rings, allowing for variables in the
+exponent. If the goal is not appropriate for `ring` \(e.g. not an equality\) `ring_nf` will be
 suggested. See also `ring1`, which fails if the goal is not an equality.
 
 * `ring!` will use a more aggressive reducibility setting to determine equality of atoms.
 
 Examples:
-```lean
+
+```
 example (n : ℕ) (m : ℤ) : 2^(n+1) * m = 2 * 2^n * m := by ring
 example (a b : ℤ) (n : ℕ) : (a + b)^(n + 2) = (a^2 + b^2 + a * b + b * a) * (a + b)^n := by ring
 example (x y : ℕ) : x + id y = y + id x := by ring!
@@ -8175,14 +8230,15 @@ example (x : ℕ) (h : x * 2 > 5): x + x > 5 := by ring; assumption -- suggests 
 ## ring!
 Defined in: `Mathlib.Tactic.RingNF.tacticRing!`
 
-`ring` solves equations in _commutative_ (semi)rings, allowing for variables in the
-exponent. If the goal is not appropriate for `ring` (e.g. not an equality) `ring_nf` will be
+`ring` solves equations in *commutative* \(semi\)rings, allowing for variables in the
+exponent. If the goal is not appropriate for `ring` \(e.g. not an equality\) `ring_nf` will be
 suggested. See also `ring1`, which fails if the goal is not an equality.
 
 * `ring!` will use a more aggressive reducibility setting to determine equality of atoms.
 
 Examples:
-```lean
+
+```
 example (n : ℕ) (m : ℤ) : 2^(n+1) * m = 2 * 2^n * m := by ring
 example (a b : ℤ) (n : ℕ) : (a + b)^(n + 2) = (a^2 + b^2 + a * b + b * a) * (a + b)^n := by ring
 example (x y : ℕ) : x + id y = y + id x := by ring!
@@ -8202,6 +8258,7 @@ This version of `ring` fails if the target is not an equality.
 Extensions:
 
  * * `ring1_nf` additionally uses `ring_nf` to simplify in atoms.
+
    * `ring1_nf!` will use a more aggressive reducibility setting
      to determine equality of atoms.
 
@@ -8218,6 +8275,7 @@ This version of `ring` fails if the target is not an equality.
 Extensions:
 
  * * `ring1_nf` additionally uses `ring_nf` to simplify in atoms.
+
    * `ring1_nf!` will use a more aggressive reducibility setting
      to determine equality of atoms.
 
@@ -8234,6 +8292,7 @@ This version of `ring` fails if the target is not an equality.
 Extensions:
 
  * * `ring1_nf` additionally uses `ring_nf` to simplify in atoms.
+
    * `ring1_nf!` will use a more aggressive reducibility setting
      to determine equality of atoms.
 
@@ -8250,25 +8309,31 @@ This version of `ring` fails if the target is not an equality.
 Extensions:
 
  * * `ring1_nf` additionally uses `ring_nf` to simplify in atoms.
+
    * `ring1_nf!` will use a more aggressive reducibility setting
      to determine equality of atoms.
 
 ## ring_nf
 Defined in: `Mathlib.Tactic.RingNF.ringNF`
 
-`ring_nf` simplifies expressions in the language of commutative (semi)rings,
+`ring_nf` simplifies expressions in the language of commutative \(semi\)rings,
 which rewrites all ring expressions into a normal form, allowing variables in the exponents.
 
 `ring_nf` works as both a tactic and a conv tactic.
 
 See also the `ring` tactic for solving a goal which is an equation in the language
-of commutative (semi)rings.
+of commutative \(semi\)rings.
 
 * `ring_nf!` will use a more aggressive reducibility setting to identify atoms.
-* `ring_nf (config := cfg)` allows for additional configuration (see `RingNF.Config`):
-  * `red`: the reducibility setting (overridden by `!`)
-  * `zetaDelta`: if true, local let variables can be unfolded (overridden by `!`)
+
+* `ring_nf (config := cfg)` allows for additional configuration \(see `RingNF.Config`\):
+
+  * `red`: the reducibility setting \(overridden by `!`\)
+
+  * `zetaDelta`: if true, local let variables can be unfolded \(overridden by `!`\)
+
   * `recursive`: if true, `ring_nf` will also recurse into atoms
+
 * `ring_nf at l1 l2 ...` can be used to rewrite at the given locations.
 
 Examples:
@@ -8280,19 +8345,24 @@ This can be used non-terminally to normalize ring expressions in the goal such a
 ## ring_nf!
 Defined in: `Mathlib.Tactic.RingNF.tacticRing_nf!__`
 
-`ring_nf` simplifies expressions in the language of commutative (semi)rings,
+`ring_nf` simplifies expressions in the language of commutative \(semi\)rings,
 which rewrites all ring expressions into a normal form, allowing variables in the exponents.
 
 `ring_nf` works as both a tactic and a conv tactic.
 
 See also the `ring` tactic for solving a goal which is an equation in the language
-of commutative (semi)rings.
+of commutative \(semi\)rings.
 
 * `ring_nf!` will use a more aggressive reducibility setting to identify atoms.
-* `ring_nf (config := cfg)` allows for additional configuration (see `RingNF.Config`):
-  * `red`: the reducibility setting (overridden by `!`)
-  * `zetaDelta`: if true, local let variables can be unfolded (overridden by `!`)
+
+* `ring_nf (config := cfg)` allows for additional configuration \(see `RingNF.Config`\):
+
+  * `red`: the reducibility setting \(overridden by `!`\)
+
+  * `zetaDelta`: if true, local let variables can be unfolded \(overridden by `!`\)
+
   * `recursive`: if true, `ring_nf` will also recurse into atoms
+
 * `ring_nf at l1 l2 ...` can be used to rewrite at the given locations.
 
 Examples:
@@ -8370,7 +8440,7 @@ Clicking on one of the rewrite suggestions will paste the relevant rewrite tacti
 The rewrite suggestions are grouped and sorted by the pattern that the rewrite lemmas match with.
 Rewrites that don't change the goal and rewrites that create the same goal as another rewrite
 are filtered out, as well as rewrites that have new metavariables in the replacement expression.
-To see all suggestions, click on the filter button (▼) in the top right.
+To see all suggestions, click on the filter button \(▼\) in the top right.
 
 ## rw_mod_cast
 Defined in: `Lean.Parser.Tactic.tacticRw_mod_cast___`
@@ -8692,9 +8762,11 @@ variables as it introduces them and uses the new variables to simplify later arg
 and the goal.
 
 * `simp_intro x y z` introduces variables named `x y z`
+
 * `simp_intro x y z ..` introduces variables named `x y z` and then keeps introducing `_` binders
+
 * `simp_intro (config := cfg) (discharger := tac) x y .. only [h₁, h₂]`:
-  `simp_intro` takes the same options as `simp` (see `simp`)
+  `simp_intro` takes the same options as `simp` \(see `simp`\)
 
   ```
   example : x + 0 = y → x = z := by
@@ -9082,7 +9154,8 @@ condition does not contain another if-then-else expression.
   Note that names are not reused across splits: on a goal of the form
   `⊢ (if p then 1 else 2) + (if q then 3 else 4)`, use `split_ifs with hp hq hq` to name all
   the hypotheses.
-* `split_ifs at l` splits the if-then-else expressions at location(s) `l`.
+
+* `split_ifs at l` splits the if-then-else expressions at location\(s\) `l`.
 
 ## squeeze_scope
 Defined in: `Batteries.Tactic.squeezeScope`
@@ -9120,16 +9193,19 @@ and less messy than commenting the remainder of the proof.
 Defined in: `Mathlib.Tactic.subsingletonStx`
 
 `subsingleton` proves the main goal of the form `∀ a ... b, x = y` or `∀ a ... b, x ≍ y` using the
-fact that the type(s) of `x` and `y` are _subsingletons_ (a type with exactly zero or one elements).
+fact that the type\(s\) of `x` and `y` are *subsingletons* \(a type with exactly zero or one elements\).
 If `subsingleton` cannot close the goal, it fails.
 
 Techniques the `subsingleton` tactic can apply:
 
 * proof irrelevance
-* heterogeneous proof irrelevance (via `proof_irrel_heq`)
-* using `Subsingleton` (via `Subsingleton.elim`)
+
+* heterogeneous proof irrelevance \(via `proof_irrel_heq`\)
+
+* using `Subsingleton` \(via `Subsingleton.elim`\)
+
 * proving instances of the type `BEq α` are equal if they are both lawful
-  (via `lawful_beq_subsingleton`)
+  \(via `lawful_beq_subsingleton`\)
 
 In addition:
 
@@ -9428,7 +9504,7 @@ example : TFAE [P, Q] := by
 ## toFinite_tac
 Defined in: `Set.tacticToFinite_tac`
 
-A tactic (for use in default params) that applies `Set.toFinite` to synthesize a `Set.Finite`
+A tactic \(for use in default params\) that applies `Set.toFinite` to synthesize a `Set.Finite`
 term.
 
 ## to_encard_tac
@@ -9972,21 +10048,25 @@ Defined in: `Mathlib.Tactic.wlog`
 
 `wlog h : P` adds an assumption `h : P` to the main goal, and adds a side goal that
 requires showing that the case `h : ¬ P` can be reduced to the case where `P` holds
-(typically by symmetry). The side goal will be at the top of the stack. In this side goal,
+\(typically by symmetry\). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
 
 * `h : ¬ P`: the assumption that `P` does not hold
+
 * `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
 
 In addition:
 
 * `wlog h : P with H` gives the name `H` to the statement that `P` proves the goal.
+
 * `wlog h : P generalizing x y ...` reverts certain parts of the context before creating the new
   goal. In this way, the wlog-claim `this` can be applied to `x` and `y` in different orders
-  (exploiting symmetry, which is the typical use case).
+  \(exploiting symmetry, which is the typical use case\).
+
 * `wlog! h : P` also calls `push Not` at the generated hypothesis `h`.
   `wlog! h : P ∧ Q` will transform `¬ (P ∧ Q)` to `P → ¬ Q`
+
 * `wlog! +distrib h : P` also calls `push +distrib Not` at the generated hypothesis `h`.
   `wlog! +distrib h : P ∧ Q` will transform `¬ (P ∧ Q)` to `¬P ∨ ¬Q`.
 
@@ -9995,21 +10075,25 @@ Defined in: `Mathlib.Tactic.wlog!`
 
 `wlog h : P` adds an assumption `h : P` to the main goal, and adds a side goal that
 requires showing that the case `h : ¬ P` can be reduced to the case where `P` holds
-(typically by symmetry). The side goal will be at the top of the stack. In this side goal,
+\(typically by symmetry\). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
 
 * `h : ¬ P`: the assumption that `P` does not hold
+
 * `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
 
 In addition:
 
 * `wlog h : P with H` gives the name `H` to the statement that `P` proves the goal.
+
 * `wlog h : P generalizing x y ...` reverts certain parts of the context before creating the new
   goal. In this way, the wlog-claim `this` can be applied to `x` and `y` in different orders
-  (exploiting symmetry, which is the typical use case).
+  \(exploiting symmetry, which is the typical use case\).
+
 * `wlog! h : P` also calls `push Not` at the generated hypothesis `h`.
   `wlog! h : P ∧ Q` will transform `¬ (P ∧ Q)` to `P → ¬ Q`
+
 * `wlog! +distrib h : P` also calls `push +distrib Not` at the generated hypothesis `h`.
   `wlog! +distrib h : P ∧ Q` will transform `¬ (P ∧ Q)` to `¬P ∨ ¬Q`.
 
@@ -10023,11 +10107,12 @@ This is often useful since `ℤ` has well-behaved subtraction.
 `push_cast` tactic to simplify the `ℤ`-valued expressions.
 
 `zify` is in some sense dual to the `lift` tactic. `lift (z : Int) to Nat` will change the type of
-an integer `z` (in the supertype) to `Nat` (the subtype), given a proof that `z ≥ 0`; propositions
-concerning `z` will still be over `Int`. `zify` changes propositions about `Nat` (the subtype) to
-propositions about `Int` (the supertype), without changing the type of any variable.
+an integer `z` \(in the supertype\) to `Nat` \(the subtype\), given a proof that `z ≥ 0`; propositions
+concerning `z` will still be over `Int`. `zify` changes propositions about `Nat` \(the subtype\) to
+propositions about `Int` \(the supertype\), without changing the type of any variable.
 
 * `zify at l1 l2 ...` rewrites at the given locations.
+
 * `zify [h₁, ..., hₙ]` uses the expressions `h₁`, ..., `hₙ` as extra lemmas for simplification.
   This is especially useful in the presence of nat subtraction or of division: passing arguments of
   type `· ≤ ·` will allow `push_cast` to do more work.

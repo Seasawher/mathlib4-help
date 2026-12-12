@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `c61cf71fac680970b165e18363185f4153f8ee0b`
+Mathlib version: `af91b10639455980660a841248276e69b23846b7`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -92,7 +92,7 @@ Clears all variables from the current `#do` context.
 Defined in: `Mathlib.Tactic.ClickSuggestions.«command#click_suggestions»`
 
 `#click_suggestions` enables a widget in the infoview that gives tactic suggestions for
-the (most recently) selected expression in the tactic state.
+the \(most recently\) selected expression in the tactic state.
 To select an expression, use `shift`+click in VS Code, and `ctrl`+click or `gK` in Neovim.
 Each suggestion starts with a button for pasting the tactic into the editor
 at the position of the cursor.
@@ -100,8 +100,8 @@ at the position of the cursor.
 Theorems are searched for the `apply`, `apply at`, `rw` and `grw` tactics.
 These suggestions are grouped and sorted by the pattern that the lemmas match with.
 Rewrites that don't change the goal and rewrites that create the same goal as another rewrite
-are filtered out, as well as suggestions that create new goal(s) with metavariables in them.
-To see all suggestions, click on the filter button (▼) in the top right.
+are filtered out, as well as suggestions that create new goal\(s\) with metavariables in them.
+To see all suggestions, click on the filter button \(▼\) in the top right.
 
 ## \#conv
 Defined in: `Mathlib.Tactic.Conv.convCmd`
@@ -120,14 +120,14 @@ There are also shorthand commands for several common conv tactics:
 Defined in: `Mathlib.CountHeartbeats.«command#count_heartbeatsApproximatelyIn__»`
 
 `#count_heartbeats in cmd` counts the heartbeats used in the enclosed command `cmd`.
-Use `#count_heartbeats` to count the heartbeats in _all_ the following declarations.
+Use `#count_heartbeats` to count the heartbeats in *all* the following declarations.
 
 This is most useful for setting sufficient but reasonable limits via `set_option maxHeartbeats`
 for long-running declarations.
 
 If you do so, please resist the temptation to set the limit as low as possible.
 As the `simp` set and other features of the library evolve,
-other contributors will find that their (likely unrelated) changes
+other contributors will find that their \(likely unrelated\) changes
 have pushed the declaration over the limit.
 `count_heartbeats in` will automatically suggest a `set_option maxHeartbeats` via "Try this:"
 using the least number of the form `2^k * 200000` that suffices.
@@ -175,8 +175,8 @@ displays the info message `Min: 7 Max: 8 StdDev: 14%`.
 Defined in: `Mathlib.Tactic.DefEqAbuse.defeqAbuseCmd`
 
 > **WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking
-changes to transparency handling. Its syntax may change at any time, and it may not behave as
-expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
+> changes to transparency handling. Its syntax may change at any time, and it may not behave as
+> expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
 
 `#defeq_abuse in cmd` runs `cmd` with `backward.isDefEq.respectTransparency` both `true` and
 `false`. If the command succeeds with `false` but fails with `true`, it identifies the specific
@@ -1395,7 +1395,9 @@ reveal that `Classical.axiomOfChoice` depends on the `Classical.choice` axiom.)
 Defined in: `Mathlib.PrintSorries.«command#printSorriesIn_»`
 
 * `#print sorries` prints all sorries that the current module depends on.
+
 * `#print sorries id1 id2 ... idn` prints all sorries that the provided declarations depend on.
+
 * `#print sorries in CMD` prints all the sorries in declarations added by the command.
 
 Displayed sorries are hoverable and support "go to definition".
@@ -1434,7 +1436,9 @@ theorem bar' : 1 = 1 ∨ 1 ≠ 1 := foo
 Defined in: `Mathlib.PrintSorries.printSorriesStx`
 
 * `#print sorries` prints all sorries that the current module depends on.
+
 * `#print sorries id1 id2 ... idn` prints all sorries that the provided declarations depend on.
+
 * `#print sorries in CMD` prints all the sorries in declarations added by the command.
 
 Displayed sorries are hoverable and support "go to definition".
@@ -2528,7 +2532,7 @@ This is most useful in the context of debugging and minimizing an example of a s
 By guarding the number of heartbeats used in the slow declaration,
 an error message will be generated if a minimization step makes the slow behaviour go away.
 
-The default number of minimal heartbeats is the value of `maxHeartbeats` (typically 200000).
+The default number of minimal heartbeats is the value of `maxHeartbeats` \(typically 200000\).
 Alternatively, you can specify a number of heartbeats to guard against,
 using the syntax `guard_min_heartbeats n in cmd`.
 
@@ -2742,7 +2746,7 @@ have a corresponding translated declaration.
 Defined in: `Mathlib.Tactic.ToDual.commandInsert_to_dual_translation__`
 
 `insert_to_dual_translation name dualName` inserts the translation `name ↔ dualName`
-into the `to_dual` dictionary. This is useful for translating namespaces that don't (yet)
+into the `to_dual` dictionary. This is useful for translating namespaces that don't \(yet\)
 have a corresponding translated declaration.
 
 ## instance_wanted
@@ -2817,7 +2821,7 @@ A macro for producing SAT proofs from CNF / LRAT files.
 These files are commonly used in the SAT community for writing proofs.
 
 The input to the `lrat_proof` command is the name of the theorem to define,
-and the statement (written in CNF format) and the proof (in LRAT format).
+and the statement \(written in CNF format\) and the proof \(in LRAT format\).
 For example:
 
 ```
@@ -2833,7 +2837,9 @@ foo : ∀ (a a_1 : Prop), (¬a ∧ ¬a_1 ∨ a ∧ ¬a_1) ∨ ¬a ∧ a_1 ∨ a 
 ```
 
 * You can see the theorem statement by hovering over the word `foo`.
+
 * You can use the `example` keyword in place of `foo` to avoid generating a theorem.
+
 * You can use the `include_str` macro in place of the two strings
   to load CNF / LRAT files from disk.
 
@@ -3481,7 +3487,7 @@ where `e` can be an arbitrary expression.
 To see the expected type of `e` and/or provide a tactic proof, use `to_dual_for src := by ...`
 
 TODO: this currently doesn't accept the `(dont_translate := ...)`/`(relevant_arg := ...)` syntax.
-  This can be added if necessary.
+This can be added if necessary.
 
 ## to_dual_insert_cast
 Defined in: `Mathlib.Tactic.ToDual.«commandTo_dual_insert_cast_:=_»`

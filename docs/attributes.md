@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `c61cf71fac680970b165e18363185f4153f8ee0b`
+Mathlib version: `af91b10639455980660a841248276e69b23846b7`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -105,43 +105,51 @@ Mathlib version: `c61cf71fac680970b165e18363185f4153f8ee0b`
  Tag that lets the `algebraize` tactic know which `Algebra` property corresponds to this `RingHom`
 property.
 A user attribute that is used to tag `RingHom` properties that can be converted to `Algebra`
-properties. Using an (optional) parameter, it will also generate a `Name` of a declaration which
+properties. Using an \(optional\) parameter, it will also generate a `Name` of a declaration which
 will help the `algebraize` tactic access the corresponding `Algebra` property.
 
 There are two cases for what declaration corresponding to this `Name` can be.
 
-1. An inductive type (i.e. the `Algebra` property itself), in this case it is assumed that the
+1. An inductive type \(i.e. the `Algebra` property itself\), in this case it is assumed that the
    `RingHom` and the `Algebra` property are definitionally the same, and the tactic will construct
    the `Algebra` property by giving the `RingHom` property as a term.
-2. A lemma (or constructor) proving the `Algebra` property from the `RingHom` property. In this case
+
+2. A lemma \(or constructor\) proving the `Algebra` property from the `RingHom` property. In this case
    it is assumed that the `RingHom` property is the final argument, and that no other explicit
    argument is needed. The tactic then constructs the `Algebra` property by applying the lemma or
    constructor.
 
 Finally, if no argument is provided to the `algebraize` attribute, it is assumed that the tagged
 declaration has name `RingHom.Property` and that the corresponding `Algebra` property has name
-`Algebra.Property`. The attribute then returns `Algebra.Property` (so assume case 1 above).
+`Algebra.Property`. The attribute then returns `Algebra.Property` \(so assume case 1 above\).
 
 ## aliasIn
  create alias in another namespace
 Adds an alias of this declaration in a different namespace.
 Example:
-```lean
+
+```
 @[alias_in Foo.Bar] def A.B.C.d := ...
 ```
+
 behaves like
+
 ```
 alias A.Foo.Bar.d := A.B.C.d
 ```
+
 You can see the name of the alias by mousing over the name argument of `alias_in`.
 
 We replace the rightmost/innermost namespaces, but always leave the final part of the name intact.
 By default, `alias_in` assumes that we want to replace the same number of namespaces from the
 original name as given in the new namespace. You can override this by adding a number at the end
+
 ```
 @[alias_in Foo.Bar 3] def A.B.C.d := ...
 ```
+
 behaves like
+
 ```
 alias Foo.Bar.d := A.B.C.d
 ```
@@ -239,28 +247,36 @@ Register a lemma as an `apply` rule for the `bound` tactic.
 A lemma is appropriate for `bound` if it proves an inequality using structurally simpler
 inequalities, "recursing" on the structure of the expressions involved, assuming positivity or
 nonnegativity where useful. Examples include
-1. `gcongr`-like inequalities over `<` and `≤` such as `f x ≤ f y` where `f` is monotone (note that
-   `gcongr` supports other relations).
+
+1. `gcongr`-like inequalities over `<` and `≤` such as `f x ≤ f y` where `f` is monotone \(note that
+   `gcongr` supports other relations\).
+
 2. `mul_le_mul` which proves `a * b ≤ c * d` from `a ≤ c ∧ b ≤ d ∧ 0 ≤ b ∧ 0 ≤ c`
+
 3. Positivity or nonnegativity inequalities such as `sub_nonneg`: `a ≤ b → 0 ≤ b - a`
+
 4. Inequalities involving `1` such as `one_le_div` or `Real.one_le_exp`
+
 5. Disjunctions where the natural recursion branches, such as `a ^ n ≤ a ^ m` when the inequality
    for `n,m` depends on whether `1 ≤ a ∨ a ≤ 1`.
 
 Each `@[bound]` lemma is assigned a score based on the number and complexity of its hypotheses,
 and the `aesop` implementation chooses lemmas with lower scores first:
+
 1. Inequality hypotheses involving `0` add 1 to the score.
+
 2. General inequalities add `10`.
+
 3. Disjunctions `a ∨ b` add `100` plus the sum of the scores of `a` and `b`.
 
 The functionality of `bound` overlaps with `positivity` and `gcongr`, but can jump back and forth
 between `0 ≤ x` and `x ≤ y`-type inequalities.  For example, `bound` proves
-  `0 ≤ c → b ≤ a → 0 ≤ a * c - b * c`
+`0 ≤ c → b ≤ a → 0 ≤ a * c - b * c`
 by turning the goal into `b * c ≤ a * c`, then using `mul_le_mul_of_nonneg_right`.  `bound` also
 uses specialized lemmas for goals of the form `1 ≤ x, 1 < x, x ≤ 1, x < 1`.
 
 See also `@[bound_forward]` which marks a lemma as a forward rule for `bound`: these lemmas are
-applied to hypotheses to extract inequalities (e.g. `HasPowerSeriesOnBall.r_pos`).
+applied to hypotheses to extract inequalities \(e.g. `HasPowerSeriesOnBall.r_pos`\).
 
 ## builtin_attr_parser
  Builtin parser
@@ -532,29 +548,19 @@ example (x : Three) (p : Three → Prop) : p x := by
 `@[induction_eliminator]` works similarly for the `induction` tactic.
 
 ## cat_nf
- The `cat_nf` simp set records normal forms in category theory.
-
-Definitional unfolding theorems for functors, natural transformations and other categorical
-structures usually belong to this simp set.
-
-The standard practices for normalizing expressions in category theory are
-- Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
-- Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
-- Functor-like behaviors are applied. For instance, functorial projections are applied,
-  which means that eg `φ.app x ≫ ψ.app x` is the normal form of `(φ ≫ ψ).app x`.
-
-To keep this simp set confluent and predictable, please do not tag commutative diagrams with
-`cat_nf`: instances of `NatTrans.naturality` should not be tagged. Similarly,
-`CommaMorphism.w` should not be tagged.
+ 
 The `cat_nf` simp set records normal forms in category theory.
 
 Definitional unfolding theorems for functors, natural transformations and other categorical
 structures usually belong to this simp set.
 
 The standard practices for normalizing expressions in category theory are
-- Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
-- Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
-- Functor-like behaviors are applied. For instance, functorial projections are applied,
+
+* Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
+
+* Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
+
+* Functor-like behaviors are applied. For instance, functorial projections are applied,
   which means that eg `φ.app x ≫ ψ.app x` is the normal form of `(φ ≫ ψ).app x`.
 
 To keep this simp set confluent and predictable, please do not tag commutative diagrams with
@@ -1752,7 +1758,7 @@ Marks a definition to never be specialized during code generation.
 
 ## notation_class
  An attribute specifying that this is a notation class. Used by @[simps].
-`@[notation_class]` attribute. Note: this is _not_ a `NameMapAttribute` because we key on the
+`@[notation_class]` attribute. Note: this is *not* a `NameMapAttribute` because we key on the
 argument of the attribute, not the declaration name.
 
 ## oeisTag
