@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "8c740df8d725e8bfa3274974892f27f0d4e6b6cf",
+   "rev": "6111d4cc08ee82f5ff37ea57ea1340cbbdfad446",
    "name": "mathlib",
    "manifestFile": "lake-manifest.json",
    "inputRev": "master",

@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `8c740df8d725e8bfa3274974892f27f0d4e6b6cf`
+Mathlib version: `6111d4cc08ee82f5ff37ea57ea1340cbbdfad446`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -5227,9 +5227,9 @@ performed.
 ## linear_combination
 Defined in: `Mathlib.Tactic.LinearCombination.linearCombination`
 
-The `linear_combination` tactic attempts to prove an (in)equality goal by exhibiting it as a
-specified linear combination of (in)equality hypotheses, or other (in)equality proof terms, modulo
-(A) moving terms between the LHS and RHS of the (in)equalities, and (B) a normalization tactic
+The `linear_combination` tactic attempts to prove an \(in\)equality goal by exhibiting it as a
+specified linear combination of \(in\)equality hypotheses, or other \(in\)equality proof terms, modulo
+\(A\) moving terms between the LHS and RHS of the \(in\)equalities, and \(B\) a normalization tactic
 which by default is ring-normalization.
 
 Example usage:
@@ -5265,40 +5265,43 @@ example (x y : ℤ) (h1 : x * y + 2 * x = 1) (h2 : x = y) :
   -- leaves goal `⊢ x * y + x * 2 - 1 = 0`
 ```
 
-The input `e` in `linear_combination e` is a linear combination of proofs of (in)equalities,
+The input `e` in `linear_combination e` is a linear combination of proofs of \(in\)equalities,
 given as a sum/difference of coefficients multiplied by expressions.
-The coefficients may be arbitrary expressions (with nonnegativity constraints in the case of
-inequalities).
-The expressions can be arbitrary proof terms proving (in)equalities;
+The coefficients may be arbitrary expressions \(with nonnegativity constraints in the case of
+inequalities\).
+The expressions can be arbitrary proof terms proving \(in\)equalities;
 most commonly they are hypothesis names `h1`, `h2`, ....
 
-The left and right sides of all the (in)equalities should have the same type `α`, and the
+The left and right sides of all the \(in\)equalities should have the same type `α`, and the
 coefficients should also have type `α`.  For full functionality `α` should be a commutative ring --
-strictly speaking, a commutative semiring with "cancellative" addition (in the semiring case,
-negation and subtraction will be handled "formally" as if operating in the enveloping ring). If a
-nonstandard normalization is used (for example `abel` or `skip`), the tactic will work over types
+strictly speaking, a commutative semiring with "cancellative" addition \(in the semiring case,
+negation and subtraction will be handled "formally" as if operating in the enveloping ring\). If a
+nonstandard normalization is used \(for example `abel` or `skip`\), the tactic will work over types
 `α` with less algebraic structure: for equalities, the minimum is instances of
 `[Add α] [IsRightCancelAdd α]` together with instances of whatever operations are used in the tactic
 call.
 
 The variant `linear_combination (norm := tac) e` specifies explicitly the "normalization tactic"
-`tac` to be run on the subgoal(s) after constructing the linear combination.
+`tac` to be run on the subgoal\(s\) after constructing the linear combination.
 
-* The default normalization tactic is `ring1` (for equalities) or `Mathlib.Tactic.Ring.prove{LE,LT}`
-  (for inequalities). These are finishing tactics: they close the goal or fail.
+* The default normalization tactic is `ring1` \(for equalities\) or `Mathlib.Tactic.Ring.prove{LE,LT}`
+  \(for inequalities\). These are finishing tactics: they close the goal or fail.
+
 * When working in algebraic categories other than commutative rings -- for example fields, abelian
   groups, modules -- it is sometimes useful to use normalization tactics adapted to those categories
-  (`field_simp`, `abel`, `module`).
+  \(`field_simp`, `abel`, `module`\).
+
 * To skip normalization entirely, use `skip` as the normalization tactic.
-* The `linear_combination` tactic creates a linear combination by adding the provided (in)equalities
+
+* The `linear_combination` tactic creates a linear combination by adding the provided \(in\)equalities
   together from left to right, so if `tac` is not invariant under commutation of additive
   expressions, then the order of the input hypotheses can matter.
 
 The variant `linear_combination (exp := n) e` will take the goal to the `n`th power before
 subtracting the combination `e`. In other words, if the goal is `t1 = t2`,
 `linear_combination (exp := n) e` will change the goal to `(t1 - t2)^n = 0` before proceeding as
-above.  This variant is implemented only for linear combinations of equalities (i.e., not for
-inequalities).
+above.  This variant is implemented only for linear combinations of equalities \(i.e., not for
+inequalities\).
 
 ## map_tacs
 Defined in: `Batteries.Tactic.«tacticMap_tacs[_;]»`
@@ -8153,8 +8156,8 @@ Defined in: `CategoryTheory.rfl_cat`
 `rfl_cat` is a macro for `intros; rfl` which is attempted in `aesop_cat` before
 doing the more expensive `aesop` tactic.
 
-This gives a speedup because `simp` (called by `aesop`) can be very slow.
-https://github.com/leanprover-community/mathlib4/pull/25475 contains measurements from June 2025.
+This gives a speedup because `simp` \(called by `aesop`\) can be very slow.
+[https://github.com/leanprover-community/mathlib4/pull/25475](https://github.com/leanprover-community/mathlib4/pull/25475) contains measurements from June 2025.
 
 Implementation notes:
 
@@ -8163,7 +8166,8 @@ Implementation notes:
   e.g. if the goal is `2 = 1 + 1`, the `rfl` tactic will give a proof of type `2 = 2`.
   Starting a proof with `refine id ?_` is a trick to make sure that the proof has exactly
   the expected type, in this case `2 = 1 + 1`. See also
-  https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/changing.20a.20proof.20can.20break.20a.20later.20proof
+  [https://leanprover.zulipchat.com/\#narrow/channel/270676-lean4/topic/changing.20a.20proof.20can.20break.20a.20later.20proof](https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/changing.20a.20proof.20can.20break.20a.20later.20proof)
+
 * `apply_rfl`:
   `rfl` is a macro that attempts both `eq_refl` and `apply_rfl`. Since `apply_rfl`
   subsumes `eq_refl`, we can use `apply_rfl` instead. This fails twice as fast as `rfl`.
@@ -8265,12 +8269,13 @@ example (x : ℕ) (h : x * 2 > 5): x + x > 5 := by ring; assumption -- suggests 
 ## ring1
 Defined in: `Mathlib.Tactic.Ring.ring1`
 
-`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
+`ring1` solves the goal when it is an equality in *commutative* \(semi\)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
 
 * `ring1!` uses a more aggressive reducibility setting to determine equality of atoms.
+
 
 Extensions:
 
@@ -8282,12 +8287,13 @@ Extensions:
 ## ring1!
 Defined in: `Mathlib.Tactic.Ring.tacticRing1!`
 
-`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
+`ring1` solves the goal when it is an equality in *commutative* \(semi\)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
 
 * `ring1!` uses a more aggressive reducibility setting to determine equality of atoms.
+
 
 Extensions:
 
@@ -8299,12 +8305,13 @@ Extensions:
 ## ring1_nf
 Defined in: `Mathlib.Tactic.RingNF.ring1NF`
 
-`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
+`ring1` solves the goal when it is an equality in *commutative* \(semi\)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
 
 * `ring1!` uses a more aggressive reducibility setting to determine equality of atoms.
+
 
 Extensions:
 
@@ -8316,12 +8323,13 @@ Extensions:
 ## ring1_nf!
 Defined in: `Mathlib.Tactic.RingNF.tacticRing1_nf!_`
 
-`ring1` solves the goal when it is an equality in _commutative_ (semi)rings,
+`ring1` solves the goal when it is an equality in *commutative* \(semi\)rings,
 allowing variables in the exponent.
 
 This version of `ring` fails if the target is not an equality.
 
 * `ring1!` uses a more aggressive reducibility setting to determine equality of atoms.
+
 
 Extensions:
 
@@ -10001,7 +10009,7 @@ the keyword is slated for removal. Alternatives after `invariants?` elaborate li
 ## volume_tac
 Defined in: `MeasureTheory.tacticVolume_tac`
 
-The tactic `exact volume`, to be used in optional (`autoParam`) arguments.
+The tactic `exact volume`, to be used in optional \(`autoParam`\) arguments.
 
 ## whisker_simps
 Defined in: `Mathlib.Tactic.BicategoryCoherence.whisker_simps`
