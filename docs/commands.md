@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `d9b52be35d67acc443d5524b8c8766ce6c777716`
+Mathlib version: `ebe2be42f06099fe690bac4785355728c030ba37`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -2858,18 +2858,22 @@ Defined in: `Mathlib.Tactic.MkIff.mkIffOfInductiveProp`
 The new rule `r` has the shape `∀ ps is, i as ↔ ⋁_j, ∃ cs, is = cs`, where
 
 * `ps` are the type parameters,
+
 * `is` are the indices,
+
 * `j` ranges over all possible constructors,
+
 * the `cs` are the parameters for each of the constructors, and
+
 * the equalities `is = cs` are the instantiations for
   each constructor for each of the indices to the inductive type `i`.
 
-In each case, we remove constructor parameters (i.e. `cs`) when the corresponding equality would
+In each case, we remove constructor parameters \(i.e. `cs`\) when the corresponding equality would
 be just `c = i` for some index `i`.
 
 For example, `mk_iff_of_inductive_prop` on `List.Chain` produces:
 
-```lean
+```
 ∀ { α : Type*} (R : α → α → Prop) (a : α) (l : List α),
   Chain R a l ↔ l = [] ∨ ∃ (b : α) (l' : List α), R a b ∧ Chain R b l ∧ l = b :: l'
 ```

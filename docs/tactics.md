@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `d9b52be35d67acc443d5524b8c8766ce6c777716`
+Mathlib version: `ebe2be42f06099fe690bac4785355728c030ba37`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -3256,24 +3256,26 @@ example {a b : ℚ} (H : b + a ≠ 0) : a / (a + b) + b / (b + a) = 1 := by
 ## field_simp
 Defined in: `Mathlib.Tactic.FieldSimp.fieldSimp`
 
-`field_simp` normalizes expressions in (semi-)fields (i.e., does not require additive inverses)
+`field_simp` normalizes expressions in \(semi-\)fields \(i.e., does not require additive inverses\)
 by rewriting them to a common denominator, i.e. to reduce them to expressions of the form `n / d`
 where neither `n` nor `d` contains any division symbol. The `field_simp` tactic will also clear
-denominators in field _(in)equalities_, by cross-multiplying.
+denominators in field *\(in\)equalities*, by cross-multiplying.
 
-A very common pattern is `field_simp; ring` (clear denominators, then the resulting goal is
-solvable by the axioms of a commutative ring). The finishing tactic `field` is a shorthand for this
+A very common pattern is `field_simp; ring` \(clear denominators, then the resulting goal is
+solvable by the axioms of a commutative ring\). The finishing tactic `field` is a shorthand for this
 pattern.
 
 The tactic will try discharge proofs of nonzeroness of denominators, and skip steps if discharging
 fails. These denominators are made out of denominators appearing in the input expression,
 by repeatedly taking products or divisors. The default discharger can be non-universal, i.e. can be
-specific to the field at hand (order properties, explicit `≠ 0` hypotheses, `CharZero` if that is
-known, etc). See `field_simp_discharge` for full details of the default discharger algorithm.
+specific to the field at hand \(order properties, explicit `≠ 0` hypotheses, `CharZero` if that is
+known, etc\). See `field_simp_discharge` for full details of the default discharger algorithm.
 
 * `field_simp at l1 l2 ...` can be used to normalize at the given locations.
+
 * `field_simp (disch := tac)` uses the tactic sequence `tac` to discharge nonzeroness/positivity
   proofs.
+
 * `field_simp [t₁, ..., tₙ]` provides terms `t₁`, ..., `tₙ` to the discharger for
   nonzeroness/positivity proofs.
 
