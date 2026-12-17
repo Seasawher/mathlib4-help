@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `ebe2be42f06099fe690bac4785355728c030ba37`
+Mathlib version: `44f637c4c4a342a4cfab093181a93c50b4a66a52`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -276,19 +276,26 @@ such as `by _` to make it syntactically correct and show the current goal.
 ## abel
 Defined in: `Mathlib.Tactic.Abel.abel`
 
-`abel` solves equations in the language of _additive_, commutative monoids and groups.
+`abel` solves equations in the language of *additive*, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
 * `abel1` fails if the target is not an equality that is provable by the axioms of
   commutative monoids/groups.
+
 * `abel_nf` rewrites all group expressions into a normal form.
+
   * `abel_nf at h` rewrites in a hypothesis.
+
   * `abel_nf (config := cfg)` allows for additional configuration:
-    * `red`: the reducibility setting (overridden by `!`).
-    * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
+
+    * `red`: the reducibility setting \(overridden by `!`\).
+
+    * `zetaDelta`: if true, local `let` variables can be unfolded \(overridden by `!`\).
+
     * `contextual`: if true, implication hypotheses are added to the local context of the
       discharger.
+
 * `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
 
 The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
@@ -306,19 +313,26 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel!
 Defined in: `Mathlib.Tactic.Abel.tacticAbel!`
 
-`abel` solves equations in the language of _additive_, commutative monoids and groups.
+`abel` solves equations in the language of *additive*, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
 * `abel1` fails if the target is not an equality that is provable by the axioms of
   commutative monoids/groups.
+
 * `abel_nf` rewrites all group expressions into a normal form.
+
   * `abel_nf at h` rewrites in a hypothesis.
+
   * `abel_nf (config := cfg)` allows for additional configuration:
-    * `red`: the reducibility setting (overridden by `!`).
-    * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
+
+    * `red`: the reducibility setting \(overridden by `!`\).
+
+    * `zetaDelta`: if true, local `let` variables can be unfolded \(overridden by `!`\).
+
     * `contextual`: if true, implication hypotheses are added to the local context of the
       discharger.
+
 * `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
 
 The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
@@ -336,19 +350,26 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel1
 Defined in: `Mathlib.Tactic.Abel.abel1`
 
-`abel` solves equations in the language of _additive_, commutative monoids and groups.
+`abel` solves equations in the language of *additive*, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
 * `abel1` fails if the target is not an equality that is provable by the axioms of
   commutative monoids/groups.
+
 * `abel_nf` rewrites all group expressions into a normal form.
+
   * `abel_nf at h` rewrites in a hypothesis.
+
   * `abel_nf (config := cfg)` allows for additional configuration:
-    * `red`: the reducibility setting (overridden by `!`).
-    * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
+
+    * `red`: the reducibility setting \(overridden by `!`\).
+
+    * `zetaDelta`: if true, local `let` variables can be unfolded \(overridden by `!`\).
+
     * `contextual`: if true, implication hypotheses are added to the local context of the
       discharger.
+
 * `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
 
 The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
@@ -366,19 +387,26 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel1!
 Defined in: `Mathlib.Tactic.Abel.abel1!`
 
-`abel` solves equations in the language of _additive_, commutative monoids and groups.
+`abel` solves equations in the language of *additive*, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
 * `abel1` fails if the target is not an equality that is provable by the axioms of
   commutative monoids/groups.
+
 * `abel_nf` rewrites all group expressions into a normal form.
+
   * `abel_nf at h` rewrites in a hypothesis.
+
   * `abel_nf (config := cfg)` allows for additional configuration:
-    * `red`: the reducibility setting (overridden by `!`).
-    * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
+
+    * `red`: the reducibility setting \(overridden by `!`\).
+
+    * `zetaDelta`: if true, local `let` variables can be unfolded \(overridden by `!`\).
+
     * `contextual`: if true, implication hypotheses are added to the local context of the
       discharger.
+
 * `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
 
 The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
@@ -396,19 +424,26 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel_nf
 Defined in: `Mathlib.Tactic.Abel.abelNF`
 
-`abel` solves equations in the language of _additive_, commutative monoids and groups.
+`abel` solves equations in the language of *additive*, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
 * `abel1` fails if the target is not an equality that is provable by the axioms of
   commutative monoids/groups.
+
 * `abel_nf` rewrites all group expressions into a normal form.
+
   * `abel_nf at h` rewrites in a hypothesis.
+
   * `abel_nf (config := cfg)` allows for additional configuration:
-    * `red`: the reducibility setting (overridden by `!`).
-    * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
+
+    * `red`: the reducibility setting \(overridden by `!`\).
+
+    * `zetaDelta`: if true, local `let` variables can be unfolded \(overridden by `!`\).
+
     * `contextual`: if true, implication hypotheses are added to the local context of the
       discharger.
+
 * `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
 
 The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
@@ -426,19 +461,26 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 ## abel_nf!
 Defined in: `Mathlib.Tactic.Abel.tacticAbel_nf!__`
 
-`abel` solves equations in the language of _additive_, commutative monoids and groups.
+`abel` solves equations in the language of *additive*, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
 * `abel1` fails if the target is not an equality that is provable by the axioms of
   commutative monoids/groups.
+
 * `abel_nf` rewrites all group expressions into a normal form.
+
   * `abel_nf at h` rewrites in a hypothesis.
+
   * `abel_nf (config := cfg)` allows for additional configuration:
-    * `red`: the reducibility setting (overridden by `!`).
-    * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
+
+    * `red`: the reducibility setting \(overridden by `!`\).
+
+    * `zetaDelta`: if true, local `let` variables can be unfolded \(overridden by `!`\).
+
     * `contextual`: if true, implication hypotheses are added to the local context of the
       discharger.
+
 * `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
 
 The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
@@ -467,21 +509,23 @@ Defined in: `Mathlib.Tactic.acChange`
 goals are created like `congr!` would.
 In other words, `ac_change t` is like `convert_to t` followed by `ac_refl`.
 
-Like `refine e`, any holes (`?_` or `?x`) in `t` that are not solved by unification are converted
+Like `refine e`, any holes \(`?_` or `?x`\) in `t` that are not solved by unification are converted
 into new goals, using the hole's name, if any, as the goal case name.
 Like `congr!`, `convert_to` introduces variables while applying congruence rules. These can be
 pattern-matched, like `rintro` would, using the `with` keyword.
 
 * `ac_change! t` uses default transparency, rather than reducible, when solving side goals.
+
 * `ac_change t using n`, where `n` is a positive numeral, controls the depth with which congruence
   is applied. For example, if the main goal is `⊢ Prime ((a * b + 1) + c)`,
   then `ac_change Prime ((1 + a * b) + c) using 2` solves the side goals, and
-  `ac_change Prime ((1 + a * b) + c) using 3` (or more) results in two (impossible) goals
+  `ac_change Prime ((1 + a * b) + c) using 3` \(or more\) results in two \(impossible\) goals
   `⊢ 1 = a * b` and `⊢ a * b = 1`.
   The default value for `n` is 1.
 
 Example:
-```lean
+
+```
 example (a b c d e f g N : ℕ) : (a + b) + (c + d) + (e + f) + g ≤ N := by
   ac_change a + d + e + f + c + g + b ≤ _
   -- ⊢ a + d + e + f + c + g + b ≤ N
@@ -495,21 +539,23 @@ Defined in: `Mathlib.Tactic.acChange!`
 goals are created like `congr!` would.
 In other words, `ac_change t` is like `convert_to t` followed by `ac_refl`.
 
-Like `refine e`, any holes (`?_` or `?x`) in `t` that are not solved by unification are converted
+Like `refine e`, any holes \(`?_` or `?x`\) in `t` that are not solved by unification are converted
 into new goals, using the hole's name, if any, as the goal case name.
 Like `congr!`, `convert_to` introduces variables while applying congruence rules. These can be
 pattern-matched, like `rintro` would, using the `with` keyword.
 
 * `ac_change! t` uses default transparency, rather than reducible, when solving side goals.
+
 * `ac_change t using n`, where `n` is a positive numeral, controls the depth with which congruence
   is applied. For example, if the main goal is `⊢ Prime ((a * b + 1) + c)`,
   then `ac_change Prime ((1 + a * b) + c) using 2` solves the side goals, and
-  `ac_change Prime ((1 + a * b) + c) using 3` (or more) results in two (impossible) goals
+  `ac_change Prime ((1 + a * b) + c) using 3` \(or more\) results in two \(impossible\) goals
   `⊢ 1 = a * b` and `⊢ a * b = 1`.
   The default value for `n` is 1.
 
 Example:
-```lean
+
+```
 example (a b c d e f g N : ℕ) : (a + b) + (c + d) + (e + f) + g ≤ N := by
   ac_change a + d + e + f + c + g + b ≤ _
   -- ⊢ a + d + e + f + c + g + b ≤ N
@@ -562,7 +608,8 @@ For additive commutative groups, use the `abel` tactic instead.
 For multiplicative groups, use the `group` tactic instead.
 
 Example:
-```lean
+
+```
 example {G : Type} [AddGroup G] (a b c d : G) (h : c = (a + 2 • b) + (-(b + b) + (-a)) + d) :
     a + c + (-d) = a := by
   add_group at h -- normalizes `h` which becomes `h : c = d`
@@ -880,26 +927,33 @@ Defined in: `Mathlib.Tactic.applyFun`
 Apply a function to an equality or inequality in either a local hypothesis or the goal.
 
 * If we have `h : a = b`, then `apply_fun f at h` will replace this with `h : f a = f b`.
+
 * If we have `h : a ≤ b`, then `apply_fun f at h` will replace this with `h : f a ≤ f b`,
   and create a subsidiary goal `Monotone f`.
   `apply_fun` will automatically attempt to discharge this subsidiary goal using `mono`,
   or an explicit solution can be provided with `apply_fun f at h using P`, where `P : Monotone f`.
+
 * If we have `h : a < b`, then `apply_fun f at h` will replace this with `h : f a < f b`,
   and create a subsidiary goal `StrictMono f` and behaves as in the previous case.
+
 * If we have `h : a ≠ b`, then `apply_fun f at h` will replace this with `h : f a ≠ f b`,
   and create a subsidiary goal `Injective f` and behaves as in the previous two cases.
+
 * If the goal is `a ≠ b`, `apply_fun f` will replace this with `f a ≠ f b`.
+
 * If the goal is `a = b`, `apply_fun f` will replace this with `f a = f b`,
   and create a subsidiary goal `injective f`.
   `apply_fun` will automatically attempt to discharge this subsidiary goal using local hypotheses,
   or if `f` is actually an `Equiv`,
   or an explicit solution can be provided with `apply_fun f using P`, where `P : Injective f`.
-* If the goal is `a ≤ b` (or similarly for `a < b`), and `f` is actually an `OrderIso`,
+
+* If the goal is `a ≤ b` \(or similarly for `a < b`\), and `f` is actually an `OrderIso`,
   `apply_fun f` will replace the goal with `f a ≤ f b`.
-  If `f` is anything else (e.g. just a function, or an `Equiv`), `apply_fun` will fail.
+  If `f` is anything else \(e.g. just a function, or an `Equiv`\), `apply_fun` will fail.
 
 Typical usage is:
-```lean
+
+```
 open Function
 
 example (X Y Z : Type) (f : X → Y) (g : Y → Z) (H : Injective <| g ∘ f) :
@@ -910,7 +964,7 @@ example (X Y Z : Type) (f : X → Y) (g : Y → Z) (H : Injective <| g ∘ f) :
 ```
 
 The function `f` is handled similarly to how it would be handled by `refine` in that `f` can contain
-placeholders. Named placeholders (like `?a` or `?_`) will produce new goals.
+placeholders. Named placeholders \(like `?a` or `?_`\) will produce new goals.
 
 ## apply_gmonoid_gnpowRec_succ_tac
 Defined in: `GradedMonoid.tacticApply_gmonoid_gnpowRec_succ_tac`
@@ -939,11 +993,13 @@ used. This provides a convenient way to unfold `e`.
 
 * `apply_rewrite [← e]` applies the rewrite rule `e : p → q` in the reverse direction, replacing
   occurrences of `q` with `p`.
+
 * `apply_rewrite (config := cfg) [e₁, ..., eₙ]` uses `cfg` as configuration. See `GRewrite.Config`
   for details.
   To let `apply_rewrite` unfold more aggressively, as in `erw`, use
   `apply_rewrite (transparency := default) [e₁, ..., eₙ]`.
-* `apply_rewrite [e₁, ..., eₙ] at l` rewrites at the location(s) `l`.
+
+* `apply_rewrite [e₁, ..., eₙ] at l` rewrites at the location\(s\) `l`.
 
 ## apply_rfl
 Defined in: `Lean.Parser.Tactic.applyRfl`
@@ -987,11 +1043,13 @@ used. This provides a convenient way to unfold `e`.
 
 * `apply_rw [← e]` applies the rewrite rule `e : p → q` in the reverse direction, replacing
   occurrences of `q` with `p`.
+
 * `apply_rw (config := cfg) [e₁, ..., eₙ]` uses `cfg` as configuration. See `GRewrite.Config`
   for details.
   To let `apply_rw` unfold more aggressively, as in `erw`, use
   `apply_rw (transparency := default) [e₁, ..., eₙ]`.
-* `apply_rw [e₁, ..., eₙ] at l` rewrites at the location(s) `l`.
+
+* `apply_rw [e₁, ..., eₙ] at l` rewrites at the location\(s\) `l`.
 
 ## arith_mult
 Defined in: `ArithmeticFunction.arith_mult`
@@ -1030,16 +1088,16 @@ because the proof term is not duplicated.
 ## assume
 Defined in: `assume`
 
-`assume e` introduces a new (unnamed) hypothesis of type `e`.
+`assume e` introduces a new \(unnamed\) hypothesis of type `e`.
 It is equivalent to `intro (_ : e)`.
 
 The argument `e` is required to be a proposition, definitionally equal to the hypothesis
-(or domain of a dependent function) in the goal. The introduced hypothesis will have
+\(or domain of a dependent function\) in the goal. The introduced hypothesis will have
 the exact form the user wrote.
 
 Example:
 
-```lean
+```
 example {α} (f : α → α) (h : Function.Injective f) : ∀ x y, f x = f y → x = y := by
   intro x y
   assume f x = f y
@@ -1128,7 +1186,8 @@ reflexivity, while `dsimp` requires the proof to hold at `.instances` transparen
 This tactic is a temporary workaround.
 `bdsimp` also rewrites in depended-on positions, which means the result can fail to typecheck at
 the expected `.instances` transparency level. For example:
-```lean
+
+```
 @[expose] def two := 2
 @[defeq] lemma two_eq : two = 2 := by rfl
 instance : NeZero two := inferInstanceAs (NeZero 2)
@@ -1167,7 +1226,8 @@ Defined in: `Mathlib.Tactic.Bicategory.tacticBicategory_coherence`
 
 Close the goal of the form `η.hom = θ.hom`, where `η` and `θ` are 2-isomorphisms made up only of
 associators, unitors, and identities.
-```lean
+
+```
 example {B : Type} [Bicategory B] {a : B} :
   (λ_ (𝟙 a)).hom = (ρ_ (𝟙 a)).hom := by
   bicategory_coherence
@@ -1337,7 +1397,8 @@ If the name `h` is not explicitly provided, then `this` will be used as name.
 This tactic uses classical reasoning.
 It is a variant on the tactic `by_contra`.
 Examples:
-```lean
+
+```
 example : 1 < 2 := by
   by_contra! h
   -- h : 2 ≤ 1 ⊢ False
@@ -1396,8 +1457,8 @@ Defined in: `Mathlib.Tactic.cancelDenoms`
 `cancel_denoms` attempts to remove numerals from the denominators of fractions.
 It works on propositions that are field-valued inequalities.
 
-```lean
-variable [LinearOrderedField α] (a b c : α)
+```
+variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α] (a b c : α)
 
 example (h : a / 5 + b / 4 < c) : 4*a + 5*b < 20*c := by
   cancel_denoms at h
@@ -1414,8 +1475,8 @@ Defined in: `Mathlib.Tactic.tacticCancel_denoms_`
 `cancel_denoms` attempts to remove numerals from the denominators of fractions.
 It works on propositions that are field-valued inequalities.
 
-```lean
-variable [LinearOrderedField α] (a b c : α)
+```
+variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α] (a b c : α)
 
 example (h : a / 5 + b / 4 < c) : 4*a + 5*b < 20*c := by
   cancel_denoms at h
@@ -1783,7 +1844,8 @@ that uses the resulting unified term.
 If `term` is not present, `change?` suggests the current goal itself. This is useful after tactics
 which transform the goal while maintaining definitional equality, such as `dsimp`; those preceding
 tactic calls can then be deleted.
-```lean
+
+```
 example : (fun x : Nat => x) 0 = 1 := by
   change? 0 = _  -- `Try this: change 0 = 1`
 ```
@@ -1954,7 +2016,7 @@ scope of the tactic.
 ## clean
 Defined in: `Mathlib.Tactic.tacticClean_`
 
-(Deprecated) `clean t` is a macro for `exact clean% t`.
+\(Deprecated\) `clean t` is a macro for `exact clean% t`.
 
 ## clean_wf
 Defined in: `tacticClean_wf`
@@ -2043,16 +2105,16 @@ Defined in: `Mathlib.Tactic.Coherence.coherence`
 
 Use the coherence theorem for monoidal categories to solve equations in a monoidal equation,
 where the two sides only differ by replacing strings of monoidal structural morphisms
-(that is, associators, unitors, and identities)
+\(that is, associators, unitors, and identities\)
 with different strings of structural morphisms with the same source and target.
 
 That is, `coherence` can handle goals of the form
 `a ≫ f ≫ b ≫ g ≫ c = a' ≫ f ≫ b' ≫ g ≫ c'`
 where `a = a'`, `b = b'`, and `c = c'` can be proved using `pure_coherence`.
 
-(If you have very large equations on which `coherence` is unexpectedly failing,
+\(If you have very large equations on which `coherence` is unexpectedly failing,
 you may need to increase the typeclass search depth,
-using e.g. `set_option synthInstance.maxSize 500`.)
+using e.g. `set_option synthInstance.maxSize 500`.\)
 
 ## compactness
 Defined in: `compactnessTac`
@@ -2101,11 +2163,16 @@ introducing the arguments and trying the following approaches in order:
 Defined in: `Mathlib.Tactic.ComputeDegree.computeDegree`
 
 `compute_degree` is a tactic to solve goals of the form
-*  `natDegree f = d`,
-*  `degree f = d`,
-*  `natDegree f ≤ d` (or `<`),
-*  `degree f ≤ d` (or `<`),
-*  `coeff f d = r`, if `d` is the degree of `f`.
+
+* `natDegree f = d`,
+
+* `degree f = d`,
+
+* `natDegree f ≤ d` \(or `<`\),
+
+* `degree f ≤ d` \(or `<`\),
+
+* `coeff f d = r`, if `d` is the degree of `f`.
 
 The tactic may leave goals of the form `d' = d`, `d' ≤ d`, `d' < d`, or `r ≠ 0`, where `d'` in `ℕ`
 or `WithBot ℕ` is the tactic's guess of the degree, and `r` is the coefficient's guess of the
@@ -2120,11 +2187,16 @@ Then it uses `norm_num` on all the remaining goals and tries `assumption`.
 Defined in: `Mathlib.Tactic.ComputeDegree.tacticCompute_degree!`
 
 `compute_degree` is a tactic to solve goals of the form
-*  `natDegree f = d`,
-*  `degree f = d`,
-*  `natDegree f ≤ d` (or `<`),
-*  `degree f ≤ d` (or `<`),
-*  `coeff f d = r`, if `d` is the degree of `f`.
+
+* `natDegree f = d`,
+
+* `degree f = d`,
+
+* `natDegree f ≤ d` \(or `<`\),
+
+* `degree f ≤ d` \(or `<`\),
+
+* `coeff f d = r`, if `d` is the degree of `f`.
 
 The tactic may leave goals of the form `d' = d`, `d' ≤ d`, `d' < d`, or `r ≠ 0`, where `d'` in `ℕ`
 or `WithBot ℕ` is the tactic's guess of the degree, and `r` is the coefficient's guess of the
@@ -2217,20 +2289,22 @@ Defined in: `Congr!.congr!`
 goal of the form `⊢ f a1 a2 ... = f b1 b2 ...`, `congr!` will make new goals `⊢ a1 = b1`,
 `⊢ a2 = b2`, ...
 
-`congr!` is a more powerful version of the `congr` tactic that uses congruence lemmas (tagged with
-`@[congr]`), reflexivity rules (tagged with `@[refl]`) and proof discharging strategies. The full
+`congr!` is a more powerful version of the `congr` tactic that uses congruence lemmas \(tagged with
+`@[congr]`\), reflexivity rules \(tagged with `@[refl]`\) and proof discharging strategies. The full
 list of congruence proof strategies is documented in the module `Mathlib.Tactic.CongrExclamation`.
 The `congr!` tactic is used by the `convert` and `convert_to` tactics.
 
 * `congr! n`, where `n` is a positive numeral, controls the depth with which congruence is
   applied. For example, if the main goal is `n + n + 1 = 2 * n + 1`, then `congr! 1` results in one
-  goal, `⊢ n + n = 2 * n`, and `congr! 2` (or more) results in two (impossible) goals
+  goal, `⊢ n + n = 2 * n`, and `congr! 2` \(or more\) results in two \(impossible\) goals
   `⊢ HAdd.hAdd = HMul.hMul` and `⊢ n = 2`.
   By default, the depth is unlimited.
+
 * `congr! with x ⟨y₁, y₂⟩ (z₁ | z₂)` names or pattern-matches the variables introduced by
   congruence rules, like `rintro x ⟨y₁, y₂⟩ (z₁ | z₂)` would.
+
 * `congr! (config := cfg)` uses the configuration options in `cfg` to control the congruence
-  rules (see `Congr!.Config`).
+  rules \(see `Congr!.Config`\).
 
 ## congrm
 Defined in: `Mathlib.Tactic.congrM`
@@ -2244,7 +2318,8 @@ in `lhs` and `rhs` are equal.
 If the placeholders have names, such as `?m`, then the new goals are given tags with those names.
 
 Examples:
-```lean
+
+```
 example {a b c d : ℕ} :
     Nat.pred a.succ * (d + (c + a.pred)) = Nat.pred b.succ * (b + (c + d.pred)) := by
   congrm Nat.pred (Nat.succ ?h1) * (?h2 + ?h3)
@@ -2373,18 +2448,23 @@ turns it into `⊢ ¬ P ↔ ¬ Q`.
 
 * `contrapose h` on a goal of the form `h : P ⊢ Q` turns the goal into `h : ¬ Q ⊢ ¬ P`. This is
   equivalent to `revert h; contrapose; intro h`.
+
 * `contrapose h with new_h` uses the name `new_h` for the introduced hypothesis. This is equivalent
   to `revert h; contrapose; intro new_h`.
+
 * `contrapose!`, `contrapose! h` and `contrapose! h with new_h` push negation deeper into the goal
-  after contraposing (but before introducing the new hypothesis). See the `push Not` tactic for more
+  after contraposing \(but before introducing the new hypothesis\). See the `push Not` tactic for more
   details on the pushing algorithm.
+
 * `contrapose! (config := cfg)` controls the options for negation pushing. All options for
   `Mathlib.Tactic.Push.Config` are supported:
+
   * `contrapose! +distrib` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`.
 
 Examples:
-```lean4
-variables (P Q R : Prop)
+
+```
+variable (P Q R : Prop)
 
 example (H : ¬ Q → ¬ P) : P → Q := by
   contrapose
@@ -2416,18 +2496,23 @@ turns it into `⊢ ¬ P ↔ ¬ Q`.
 
 * `contrapose h` on a goal of the form `h : P ⊢ Q` turns the goal into `h : ¬ Q ⊢ ¬ P`. This is
   equivalent to `revert h; contrapose; intro h`.
+
 * `contrapose h with new_h` uses the name `new_h` for the introduced hypothesis. This is equivalent
   to `revert h; contrapose; intro new_h`.
+
 * `contrapose!`, `contrapose! h` and `contrapose! h with new_h` push negation deeper into the goal
-  after contraposing (but before introducing the new hypothesis). See the `push Not` tactic for more
+  after contraposing \(but before introducing the new hypothesis\). See the `push Not` tactic for more
   details on the pushing algorithm.
+
 * `contrapose! (config := cfg)` controls the options for negation pushing. All options for
   `Mathlib.Tactic.Push.Config` are supported:
+
   * `contrapose! +distrib` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`.
 
 Examples:
-```lean4
-variables (P Q R : Prop)
+
+```
+variable (P Q R : Prop)
 
 example (H : ¬ Q → ¬ P) : P → Q := by
   contrapose
@@ -2483,8 +2568,9 @@ In general, for an `n`-ary operator as the target, it traverses into the second 
 It is a synonym for `conv => arg -2; cs`.
 
 * `conv_lhs at h => cs` runs `cs` on the left hand side of hypothesis `h`.
-* `conv_lhs in pat => cs` first looks for a subexpression matching `pat` (see also the `pattern`
-  conv tactic) and then traverses into the left hand side of this subexpression.
+
+* `conv_lhs in pat => cs` first looks for a subexpression matching `pat` \(see also the `pattern`
+  conv tactic\) and then traverses into the left hand side of this subexpression.
   This syntax also supports the `occs` clause for the pattern.
 
 ## conv_rhs
@@ -2496,8 +2582,9 @@ In general, for an `n`-ary operator as the target, it traverses into the last ar
 It is a synonym for `conv => arg -1; cs`.
 
 * `conv_rhs at h => cs` runs `cs` on the right hand side of hypothesis `h`.
-* `conv_rhs in pat => cs` first looks for a subexpression matching `pat` (see the `pattern`
-  conv tactic) and then traverses into the right hand side of this subexpression.
+
+* `conv_rhs in pat => cs` first looks for a subexpression matching `pat` \(see the `pattern`
+  conv tactic\) and then traverses into the right hand side of this subexpression.
   This syntax also supports the `occs` clause for the pattern.
 
 ## convert
@@ -2505,7 +2592,7 @@ Defined in: `Mathlib.Tactic.convert`
 
 `convert e`, where the term `e` is inferred to have type `t`, replaces the main goal `⊢ t'` with new
 goals for proving the equality `t' = t` using congruence. The goals are created like `congr!` would.
-Like `refine e`, any holes (`?_` or `?x`) in `e` that are not solved by unification are converted
+Like `refine e`, any holes \(`?_` or `?x`\) in `e` that are not solved by unification are converted
 into new goals, using the hole's name, if any, as the goal case name.
 Like `congr!`, `convert` introduces variables while applying congruence rules. These can be
 pattern-matched, like `rintro` would, using the `with` keyword.
@@ -2515,20 +2602,24 @@ In other words, `convert_to t` works like `convert (?_ : t)`. Both tactics use t
 
 * `convert! e` uses default transparency, rather than reducible, when solving side goals, and
   it tries to apply congruence even if the two expressions do not have the same head constant.
-* `convert ← e` creates equality goals in the opposite direction (with the goal type on the right).
+
+* `convert ← e` creates equality goals in the opposite direction \(with the goal type on the right\).
+
 * `convert e using n`, where `n` is a numeral, controls the depth with which congruence is
   applied. For example, if the main goal is `⊢ Prime (n + n + 1)` and `e : Prime (2 * n + 1)`, then
-  `convert e using 2` results in one goal, `⊢ n + n = 2 * n`, and `convert e using 3` (or more)
-  results in two (impossible) goals `⊢ HAdd.hAdd = HMul.hMul` and `⊢ n = 2`.
+  `convert e using 2` results in one goal, `⊢ n + n = 2 * n`, and `convert e using 3` \(or more\)
+  results in two \(impossible\) goals `⊢ HAdd.hAdd = HMul.hMul` and `⊢ n = 2`.
   By default, the depth is unlimited.
+
 * `convert e with x ⟨y₁, y₂⟩ (z₁ | z₂)` names or pattern-matches the variables introduced by
   congruence rules, like `rintro x ⟨y₁, y₂⟩ (z₁ | z₂)` would.
+
 * `convert (config := cfg) e` uses the configuration options in `cfg` to control the congruence
-  rules (see `Congr!.Config`).
+  rules \(see `Congr!.Config`\).
 
 Examples:
 
-```lean
+```
 example {n : ℕ} (e : Prime (2 * n + 1)) :
     Prime (n + n + 1) := by
   convert e
@@ -2558,7 +2649,7 @@ Defined in: `Mathlib.Tactic.convert!`
 
 `convert e`, where the term `e` is inferred to have type `t`, replaces the main goal `⊢ t'` with new
 goals for proving the equality `t' = t` using congruence. The goals are created like `congr!` would.
-Like `refine e`, any holes (`?_` or `?x`) in `e` that are not solved by unification are converted
+Like `refine e`, any holes \(`?_` or `?x`\) in `e` that are not solved by unification are converted
 into new goals, using the hole's name, if any, as the goal case name.
 Like `congr!`, `convert` introduces variables while applying congruence rules. These can be
 pattern-matched, like `rintro` would, using the `with` keyword.
@@ -2568,20 +2659,24 @@ In other words, `convert_to t` works like `convert (?_ : t)`. Both tactics use t
 
 * `convert! e` uses default transparency, rather than reducible, when solving side goals, and
   it tries to apply congruence even if the two expressions do not have the same head constant.
-* `convert ← e` creates equality goals in the opposite direction (with the goal type on the right).
+
+* `convert ← e` creates equality goals in the opposite direction \(with the goal type on the right\).
+
 * `convert e using n`, where `n` is a numeral, controls the depth with which congruence is
   applied. For example, if the main goal is `⊢ Prime (n + n + 1)` and `e : Prime (2 * n + 1)`, then
-  `convert e using 2` results in one goal, `⊢ n + n = 2 * n`, and `convert e using 3` (or more)
-  results in two (impossible) goals `⊢ HAdd.hAdd = HMul.hMul` and `⊢ n = 2`.
+  `convert e using 2` results in one goal, `⊢ n + n = 2 * n`, and `convert e using 3` \(or more\)
+  results in two \(impossible\) goals `⊢ HAdd.hAdd = HMul.hMul` and `⊢ n = 2`.
   By default, the depth is unlimited.
+
 * `convert e with x ⟨y₁, y₂⟩ (z₁ | z₂)` names or pattern-matches the variables introduced by
   congruence rules, like `rintro x ⟨y₁, y₂⟩ (z₁ | z₂)` would.
+
 * `convert (config := cfg) e` uses the configuration options in `cfg` to control the congruence
-  rules (see `Congr!.Config`).
+  rules \(see `Congr!.Config`\).
 
 Examples:
 
-```lean
+```
 example {n : ℕ} (e : Prime (2 * n + 1)) :
     Prime (n + n + 1) := by
   convert e
@@ -2612,7 +2707,7 @@ Defined in: `Mathlib.Tactic.convertTo`
 `convert_to t` on a goal `⊢ t'` changes the goal to `⊢ t` and adds new goals for proving the
 equality `t' = t` using congruence. The goals are created like `congr!` would.
 Any remaining congruence goals come before the main goal.
-Like `refine e`, any holes (`?_` or `?x`) in `t` that are not solved by unification are converted
+Like `refine e`, any holes \(`?_` or `?x`\) in `t` that are not solved by unification are converted
 into new goals, using the hole's name, if any, as the goal case name.
 Like `congr!`, `convert_to` introduces variables while applying congruence rules. These can be
 pattern-matched, like `rintro` would, using the `with` keyword.
@@ -2621,20 +2716,25 @@ pattern-matched, like `rintro` would, using the `with` keyword.
 `convert e` works like `convert_to t; refine e`. Both tactics use the same options.
 
 * `convert_to! t` uses default transparency, rather than reducible, when solving side goals.
+
 * `convert_to ty at h` changes the type of the local hypothesis `h` to `ty`. If later local
   hypotheses or the goal depend on `h`, then `convert_to t at h` may leave a copy of `h`.
-* `convert_to ← t` creates equality goals in the opposite direction (with the original goal type on
-  the right).
+
+* `convert_to ← t` creates equality goals in the opposite direction \(with the original goal type on
+  the right\).
+
 * `convert_to t using n`, where `n` is a positive numeral, controls the depth with which congruence
   is applied. For example, if the main goal is `⊢ Prime (n + n + 1)`,
   then `convert_to Prime (2 * n + 1) using 2` results in one goal, `⊢ n + n = 2 * n`, and
-  `convert_to Prime (2 * n + 1) using 3` (or more) results in two (impossible) goals
+  `convert_to Prime (2 * n + 1) using 3` \(or more\) results in two \(impossible\) goals
   `⊢ HAdd.hAdd = HMul.hMul` and `⊢ n = 2`.
   The default value for `n` is 1.
+
 * `convert_to t with x ⟨y₁, y₂⟩ (z₁ | z₂)` names or pattern-matches the variables introduced by
   congruence rules, like `rintro x ⟨y₁, y₂⟩ (z₁ | z₂)` would.
+
 * `convert_to (config := cfg) t` uses the configuration options in `cfg` to control the congruence
-  rules (see `Congr!.Config`).
+  rules \(see `Congr!.Config`\).
 
 ## convert_to!
 Defined in: `Mathlib.Tactic.convert_to!`
@@ -2642,7 +2742,7 @@ Defined in: `Mathlib.Tactic.convert_to!`
 `convert_to t` on a goal `⊢ t'` changes the goal to `⊢ t` and adds new goals for proving the
 equality `t' = t` using congruence. The goals are created like `congr!` would.
 Any remaining congruence goals come before the main goal.
-Like `refine e`, any holes (`?_` or `?x`) in `t` that are not solved by unification are converted
+Like `refine e`, any holes \(`?_` or `?x`\) in `t` that are not solved by unification are converted
 into new goals, using the hole's name, if any, as the goal case name.
 Like `congr!`, `convert_to` introduces variables while applying congruence rules. These can be
 pattern-matched, like `rintro` would, using the `with` keyword.
@@ -2651,20 +2751,25 @@ pattern-matched, like `rintro` would, using the `with` keyword.
 `convert e` works like `convert_to t; refine e`. Both tactics use the same options.
 
 * `convert_to! t` uses default transparency, rather than reducible, when solving side goals.
+
 * `convert_to ty at h` changes the type of the local hypothesis `h` to `ty`. If later local
   hypotheses or the goal depend on `h`, then `convert_to t at h` may leave a copy of `h`.
-* `convert_to ← t` creates equality goals in the opposite direction (with the original goal type on
-  the right).
+
+* `convert_to ← t` creates equality goals in the opposite direction \(with the original goal type on
+  the right\).
+
 * `convert_to t using n`, where `n` is a positive numeral, controls the depth with which congruence
   is applied. For example, if the main goal is `⊢ Prime (n + n + 1)`,
   then `convert_to Prime (2 * n + 1) using 2` results in one goal, `⊢ n + n = 2 * n`, and
-  `convert_to Prime (2 * n + 1) using 3` (or more) results in two (impossible) goals
+  `convert_to Prime (2 * n + 1) using 3` \(or more\) results in two \(impossible\) goals
   `⊢ HAdd.hAdd = HMul.hMul` and `⊢ n = 2`.
   The default value for `n` is 1.
+
 * `convert_to t with x ⟨y₁, y₂⟩ (z₁ | z₂)` names or pattern-matches the variables introduced by
   congruence rules, like `rintro x ⟨y₁, y₂⟩ (z₁ | z₂)` would.
+
 * `convert_to (config := cfg) t` uses the configuration options in `cfg` to control the congruence
-  rules (see `Congr!.Config`).
+  rules \(see `Congr!.Config`\).
 
 ## cutsat
 Defined in: `Lean.Parser.Tactic.cutsat`
@@ -3000,7 +3105,7 @@ Defined in: `evalCharpoly`
 `eval_charpoly` evaluates the characteristic polynomial of matrix literals over a commutative ring
 `α` with `[Algebra α ℚ] [FaithfulSMul α ℚ]`, such as `ℚ` and `ℤ`.
 
-```lean
+```
 example : Matrix.charpoly (R := ℤ) !![1, 2; 3, 4] = X ^ 2 - 5 * X - 2 := by
   eval_charpoly
 ```
@@ -3015,7 +3120,7 @@ over a commutative ring.
 
 Examples:
 
-```lean
+```
 example : Matrix.det (R := ℤ) !![1, 2; 3, 4] = -2 := by
   eval_det
 
@@ -3085,7 +3190,7 @@ See also `exists`: `exists e₁, e₂, ⋯` is equivalent to `existsi e₁, e₂
 
 Examples:
 
-```lean
+```
 example : ∃ x : Nat, x = x := by
   existsi 42
   rfl
@@ -3138,8 +3243,8 @@ Defined in: `Mathlib.Tactic.ExtractGoal.extractGoal`
 `extract_goal` formats the current goal as a stand-alone theorem or definition after
 cleaning up the local context of irrelevant variables.
 
-A variable is _relevant_ if (1) it occurs in the target type, (2) there is a relevant variable
-that depends on it, or (3) the type of the variable is a proposition that depends on a
+A variable is *relevant* if \(1\) it occurs in the target type, \(2\) there is a relevant variable
+that depends on it, or \(3\) the type of the variable is a proposition that depends on a
 relevant variable.
 If the target is `False`, then for convenience `extract_goal` includes all variables.
 
@@ -3150,8 +3255,10 @@ The tactic responds to pretty printing options.
 For example, `set_option pp.all true in extract_goal` gives the `pp.all` form.
 
 * `extract_goal *` formats the current goal without cleaning up the local context.
+
 * `extract_goal a b c ...` formats the current goal after removing everything that the given
   variables `a`, `b`, `c`, ... do not depend on.
+
 * `extract_goal ... using name` uses the name `name` for the theorem or definition rather than
   the autogenerated name.
 
@@ -3573,18 +3680,20 @@ documentation for `Mathlib/Tactic/FunProp.lean` for a detailed explanation.
 * `fun_prop (disch := tac)` uses `tac` to solve potential side goals. Setting this option is
   required to solve `ContinuousAt/On/Within` goals. Assumptions from the local context are
   automatically discharged.
-* `fun_prop [c, ...]` will unfold the constant(s) `c`, ... before decomposing `f`.
+
+* `fun_prop [c, ...]` will unfold the constant\(s\) `c`, ... before decomposing `f`.
+
 * `fun_prop (config := cfg)` sets advanced configuration options using `cfg : FunProp.Config`
-  (see `FunProp.Config` for details).
+  \(see `FunProp.Config` for details\).
   These options can be combined: `fun_prop (config := cfg) (disch := tac) [c]`
 
 Examples:
 
-```lean
+```
 example : Continuous (fun x : ℝ ↦ x * sin x) := by fun_prop
 ```
 
-```lean
+```
 -- Solving `ContinuousAt`/`Within`/`On` goals might require using dischargers:
 example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x : ℝ ↦ 1/x) y := by
   fun_prop
@@ -3612,9 +3721,9 @@ Patterns can be used like in the `intro` tactic. Example, given a goal
 Defined in: `Mathlib.Tactic.GCongr.gcongr`
 
 `gcongr` applies "generalized congruence" rules to recursively reduce a goal of form
-`⊢ R (f a₁ ... aₙ) (f b₁ ... bₙ)` to (possibly multiple) goal(s) `⊢ Rᵢ aᵢ bᵢ`, keeping only the
-distinct pairs `aᵢ ≠ bᵢ`, where `Rᵢ` is a possibly different relation (depending on the
-precise rule). The relations `R`, `Rᵢ` can be any two-argument relation, including `· → ·`.
+`⊢ R (f a₁ ... aₙ) (f b₁ ... bₙ)` to \(possibly multiple\) goal\(s\) `⊢ Rᵢ aᵢ bᵢ`, keeping only the
+distinct pairs `aᵢ ≠ bᵢ`, where `Rᵢ` is a possibly different relation \(depending on the
+precise rule\). The relations `R`, `Rᵢ` can be any two-argument relation, including `· → ·`.
 
 This tactic is extensible: to add a "generalized congruence" rule, tag a theorem with the attribute
 `@[gcongr]`.
@@ -3623,12 +3732,14 @@ If a "generalized congruence" lemma has a side goal, `gcongr` will try to discha
 `gcongr_discharger`, which is an extensible tactic based on `positivity`. Side goals not discharged
 in this way are left for the user.
 
-* `gcongr with x y ... z` names the variables that are introduced by descending into binders (for
-  example sums or suprema).
+* `gcongr with x y ... z` names the variables that are introduced by descending into binders \(for
+  example sums or suprema\).
+
 * `gcongr n`, where `n` is a natural number literal, limits the depth of the recursive applications.
   This is useful if `gcongr` is too aggressive in breaking down the goal.
+
 * `gcongr t`, where `t` is a term with `?_` holes, performs congruence up to the holes in `t`.
-  In other words, `gcongr f ?_` turns a goal `⊢ R (f x) (f y)` into `⊢ R x y` (but no further).
+  In other words, `gcongr f ?_` turns a goal `⊢ R (f x) (f y)` into `⊢ R x y` \(but no further\).
   This is useful if `gcongr` is too aggressive in breaking down the goal.
 
 Examples:
@@ -3676,7 +3787,7 @@ Defined in: `Mathlib.Tactic.GCongr.tacticGcongr_discharger`
 `gcongr_discharger` is used by `gcongr` to discharge side goals.
 
 This is an extensible tactic using [`macro_rules`](https://lean-lang.org/doc/reference/4.37.0/find/?domain=Verso.Genre.Manual.section&name=tactic-macro-extension).
-By default it calls `positivity` (after importing the `positivity` tactic).
+By default it calls `positivity` \(after importing the `positivity` tactic\).
 Example: ``macro_rules | `(tactic| gcongr_discharger) => `(tactic| positivity)``.
 
 ## gconvert
@@ -3697,8 +3808,10 @@ introduce the relevant variables.
 generalized versions of `congr`/`congr!` and `rw`.
 
 * `gconvert e with x y ... z` names the variables that are introduced.
+
 * `gconvert e using n` where `n` is a natural number literal, limits the depth of `gcongr`.
   This is useful if `gcongr` is too aggressive in breaking down the goal.
+
 * `gconvert e using t`, where `t` is a term with `?_` holes, makes `gcongr` perform congruence
   up to the holes in `t`.
   This is useful if `gcongr` is too aggressive in breaking down the goal.
@@ -3801,12 +3914,17 @@ Defined in: `WittVector.Tactic.ghostCalc`
 
 `ghost_calc` is a tactic for proving identities between polynomial functions.
 Typically, when faced with a goal like
-```lean
+
+```
 ∀ (x y : 𝕎 R), verschiebung (x * frobenius y) = verschiebung x * y
 ```
+
 you can
+
 1. call `ghost_calc`
+
 2. do a small amount of manual work -- maybe nothing, maybe `rintro`, etc
+
 3. call `ghost_simp`
 
 and this will close the goal.
@@ -3821,7 +3939,7 @@ In the unary case, use `ghost_calc _` or `ghost_calc x`.
 `ghost_calc` is a light wrapper around type class inference.
 All it does is apply the appropriate extensionality lemma and try to infer the resulting goals.
 This is subtle and Lean's elaborator doesn't like it because of the HO unification involved,
-so it is easier (and prettier) to put it in a tactic script.
+so it is easier \(and prettier\) to put it in a tactic script.
 
 ## ghost_fun_tac
 Defined in: `WittVector.«tacticGhost_fun_tac_,_»`
@@ -3836,8 +3954,8 @@ A macro for a common simplification when rewriting with ghost component equation
 ## grewrite
 Defined in: `Mathlib.Tactic.GRewrite.grewriteSeq`
 
-`grewrite [e₁, ..., eₙ]` uses each expression `eᵢ : Rᵢ aᵢ bᵢ` (where `Rᵢ` is any two-argument
-relation) as a generalized rewrite rule on the main goal, replacing occurrences of `aᵢ` with `bᵢ`.
+`grewrite [e₁, ..., eₙ]` uses each expression `eᵢ : Rᵢ aᵢ bᵢ` \(where `Rᵢ` is any two-argument
+relation\) as a generalized rewrite rule on the main goal, replacing occurrences of `aᵢ` with `bᵢ`.
 Use `grewrite [← eᵢ]` to rewrite in the other direction, replacing occurrences of `bᵢ` with `aᵢ`.
 
 If an expression `e` is a defined constant, then the equational theorems associated with `e` are
@@ -3852,19 +3970,23 @@ To rewrite inside a transitive relation, you can also give it an `IsTrans` insta
 Rewriting with a strict inequality `a < b` may change a constant in the goal,
 such as changing `<` to `≤`. If this is not possible, then `a < b` is treated the same as `a ≤ b`.
 
-`grw` is like `grewrite` but tries to close the goal afterwards by "cheap" (reducible) `rfl`.
+`grw` is like `grewrite` but tries to close the goal afterwards by "cheap" \(reducible\) `rfl`.
 To rewrite only in the `n`-th position, use `nth_grewrite n`.
 `apply_rewrite [e₁, ..., eₙ]` is a shorthand for `grewrite +implicationHyp [e₁, ..., eₙ]`: it
 interprets `· → ·` as a relation instead of adding the hypothesis as a side condition.
 
 * `grewrite [← e]` applies the rewrite rule `e : R a b` in the reverse direction, replacing
   occurrences of `b` with `a`.
+
 * `grewrite (config := cfg) [e₁, ..., eₙ]` uses `cfg` as configuration. See `GRewrite.Config` for
   details.
+
   * To let `grewrite` unfold more aggressively, as in `erw`, use
     `grewrite (transparency := default) [e₁, ..., eₙ]`.
-  * `grewrite +implicationHyp [e₁, ..., eₙ]` interprets `· → ·` as a relation (see `apply_rewrite`).
-* `grewrite [e₁, ..., eₙ] at l` rewrites at the location(s) `l`.
+
+  * `grewrite +implicationHyp [e₁, ..., eₙ]` interprets `· → ·` as a relation \(see `apply_rewrite`\).
+
+* `grewrite [e₁, ..., eₙ] at l` rewrites at the location\(s\) `l`.
 
 ## grind
 Defined in: `Lean.Parser.Tactic.grind`
@@ -4203,7 +4325,8 @@ For additive commutative groups, use the `abel` tactic instead.
 * `group at l1 l2 ...` normalizes at the given locations.
 
 Example:
-```lean
+
+```
 example {G : Type} [Group G] (a b c d : G) (h : c = (a*b^2)*((b*b)⁻¹*a⁻¹)*d) : a*c*d⁻¹ = a := by
   group at h -- normalizes `h` which becomes `h : c = d`
   rw [h]     -- the goal is now `a*d*d⁻¹ = a`
@@ -4213,9 +4336,9 @@ example {G : Type} [Group G] (a b c d : G) (h : c = (a*b^2)*((b*b)⁻¹*a⁻¹)*
 ## grw
 Defined in: `Mathlib.Tactic.GRewrite.grwSeq`
 
-`grw [e₁, ..., eₙ]` uses each expression `eᵢ : Rᵢ aᵢ bᵢ` (where `Rᵢ` is any two-argument
-relation) as a generalized rewrite rule on the main goal, replacing occurrences of `aᵢ` with `bᵢ`,
-then tries to close the main goal by "cheap" (reducible) `rfl`.
+`grw [e₁, ..., eₙ]` uses each expression `eᵢ : Rᵢ aᵢ bᵢ` \(where `Rᵢ` is any two-argument
+relation\) as a generalized rewrite rule on the main goal, replacing occurrences of `aᵢ` with `bᵢ`,
+then tries to close the main goal by "cheap" \(reducible\) `rfl`.
 Use `grw [← eᵢ]` to rewrite in the other direction, replacing occurrences of `bᵢ` with `aᵢ`.
 
 If an expression `e` is a defined constant, then the equational theorems associated with `e` are
@@ -4237,16 +4360,20 @@ To rewrite only in the `n`-th position, use `nth_grw n`.
 
 * `grw [← e]` applies the rewrite rule `e : R a b` in the reverse direction, replacing occurrences
   of `b` with `a`.
+
 * `grw (config := cfg) [e₁, ..., eₙ]` uses `cfg` as configuration. See `GRewrite.Config` for
   details.
+
   * To let `grw` unfold more aggressively, as in `erw`, use
     `grw (transparency := default) [e₁, ..., eₙ]`.
-  * `grw +implicationHyp [e₁, ..., eₙ]` interprets `· → ·` as a relation (see `apply_rw`).
-* `grw [e₁, ..., eₙ] at l` rewrites at the location(s) `l`.
+
+  * `grw +implicationHyp [e₁, ..., eₙ]` interprets `· → ·` as a relation \(see `apply_rw`\).
+
+* `grw [e₁, ..., eₙ] at l` rewrites at the location\(s\) `l`.
 
 Examples:
 
-```lean
+```
 variable {a b c d n : ℤ}
 
 example (h₁ : a < b) (h₂ : b ≤ c) : a + d ≤ c + d := by
@@ -4475,7 +4602,7 @@ The original goal is closed as if `sorry` was used.
 Defined in: `Inclusion.inclusion`
 
 `inclusion [fam₁, fam₂, ...]` is a low-level tactic for proving the main goal by reasoning
-about the set inclusion operator `∈` using the _inclusion families_ `fam₁`, `fam₂`, ...
+about the set inclusion operator `∈` using the *inclusion families* `fam₁`, `fam₂`, ...
 The goal `⊢ P` is first transformed into `⊢ P ∈ {True}` and then each family defines forward-
 and backward reasoning rules to replace the goal with a form suitable for checking by computation
 in the kernel, in other words, something that can be solved `by decide`.
@@ -4490,12 +4617,15 @@ is recommended to be included by default.
 
 * `inclusion [fam₁, x := e]` sets the parameter named `x` to the value of the term `e`.
   All the families in an `inclusion` call can access this parameter.
+
 * `inclusion (config := cfg) [fam₁, ...]` uses `cfg : InclusionConfig` as configuration options.
   In particular:
+
   * `inclusion +native [fam₁, ...]` only uses evaluation, rather than kernel computation, to perform
     the final proof check. Warning: this adds the Lean compiler to the trusted codebase.
+
   * `inclusion +kernel [fam₁, ...]` only uses the kernel to perform the final proof check and skips
-    the (usually faster) evaluation-based check beforehand.
+    the \(usually faster\) evaluation-based check beforehand.
 
 ## inclusion?
 Defined in: `Inclusion.inclusion?`
@@ -4817,20 +4947,24 @@ in the form `(hf : f.IsBounded (≥) := by isBoundedDefault)`.
 Defined in: `Mathlib.Tactic.ITauto.itauto`
 
 `itauto` solves the main goal when it is a tautology of intuitionistic propositional logic.
-Unlike `grind` and `tauto!` this tactic never uses the law of excluded middle (without the `!`
-option), and the proof search is tailored for this use case. `itauto` is complete for intuitionistic
+Unlike `grind` and `tauto!` this tactic never uses the law of excluded middle \(without the `!`
+option\), and the proof search is tailored for this use case. `itauto` is complete for intuitionistic
 propositional logic: it will solve any goal that is provable in this logic.
 
 * `itauto [a, b]` will additionally attempt case analysis on `a` and `b` assuming that it can derive
   `Decidable a` and `Decidable b`.
+
 * `itauto *` will case on all decidable propositions that it can find among the atomic propositions.
+
 * `itauto!` will work as a classical SAT solver, but the algorithm is not very good in this
   situation.
+
 * `itauto! *` will case on all propositional atoms. *Warning:* This can blow up the proof search, so
   it should be used sparingly.
 
 Example:
-```lean
+
+```
 example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 ```
 
@@ -4838,20 +4972,24 @@ example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 Defined in: `Mathlib.Tactic.ITauto.itauto!`
 
 `itauto` solves the main goal when it is a tautology of intuitionistic propositional logic.
-Unlike `grind` and `tauto!` this tactic never uses the law of excluded middle (without the `!`
-option), and the proof search is tailored for this use case. `itauto` is complete for intuitionistic
+Unlike `grind` and `tauto!` this tactic never uses the law of excluded middle \(without the `!`
+option\), and the proof search is tailored for this use case. `itauto` is complete for intuitionistic
 propositional logic: it will solve any goal that is provable in this logic.
 
 * `itauto [a, b]` will additionally attempt case analysis on `a` and `b` assuming that it can derive
   `Decidable a` and `Decidable b`.
+
 * `itauto *` will case on all decidable propositions that it can find among the atomic propositions.
+
 * `itauto!` will work as a classical SAT solver, but the algorithm is not very good in this
   situation.
+
 * `itauto! *` will case on all propositional atoms. *Warning:* This can blow up the proof search, so
   it should be used sparingly.
 
 Example:
-```lean
+
+```
 example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 ```
 
@@ -5079,13 +5217,13 @@ Defined in: `Mathlib.Tactic.Coherence.liftable_prefixes`
 Internal tactic used in `coherence`.
 
 Rewrites an equation `f = g` as `f₀ ≫ f₁ = g₀ ≫ g₁`,
-where `f₀` and `g₀` are maximal prefixes of `f` and `g` (possibly after reassociating)
-which are "liftable" (i.e. expressible as compositions of unitors and associators).
+where `f₀` and `g₀` are maximal prefixes of `f` and `g` \(possibly after reassociating\)
+which are "liftable" \(i.e. expressible as compositions of unitors and associators\).
 
 ## linarith
 Defined in: `Mathlib.Tactic.linarith`
 
-`linarith` attempts to find a contradiction between hypotheses that are linear (in)equalities.
+`linarith` attempts to find a contradiction between hypotheses that are linear \(in\)equalities.
 Equivalently, it can prove a linear inequality by assuming its negation and proving `False`.
 
 In theory, `linarith` should prove any goal that is true in the theory of linear arithmetic over
@@ -5094,7 +5232,8 @@ this tactic is not complete for these theories and will not prove every true goa
 goals over arbitrary types that instantiate `CommRing`, `LinearOrder` and `IsStrictOrderedRing`.
 
 An example:
-```lean
+
+```
 example (x y z : ℚ) (h1 : 2*x < 3*y) (h2 : -4*x + 2*z < 0)
         (h3 : 12*y - 4* z < 0) : False := by
   linarith
@@ -5102,18 +5241,20 @@ example (x y z : ℚ) (h1 : 2*x < 3*y) (h2 : -4*x + 2*z < 0)
 
 `linarith` will use all appropriate hypotheses and the negation of the goal, if applicable.
 Disequality hypotheses require case splitting and are not normally considered
-(see the `splitNe` option below).
+\(see the `splitNe` option below\).
 
 `linarith [t1, t2, t3]` will additionally use proof terms `t1, t2, t3`.
 
-`linarith only [h1, h2, h3, t1, t2, t3]` will use only the goal (if relevant), local hypotheses
+`linarith only [h1, h2, h3, t1, t2, t3]` will use only the goal \(if relevant\), local hypotheses
 `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 `linarith!` will use a stronger reducibility setting to try to identify atoms. For example,
-```lean
+
+```
 example (x : ℚ) : id x ≥ x := by
   linarith
 ```
+
 will fail, because `linarith` will not identify `x` and `id x`. `linarith!` will.
 This can sometimes be expensive.
 
@@ -5123,19 +5264,25 @@ optional arguments:
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.
+
 * `transparency` controls how hard `linarith` will try to match atoms to each other. By default
   it will only unfold `reducible` definitions.
+
 * If `splitHypotheses` is true, `linarith` will split conjunctions in the context into separate
   hypotheses.
+
 * If `splitNe` is `true`, `linarith` will case split on disequality hypotheses.
   For a given `x ≠ y` hypothesis, `linarith` is run with both `x < y` and `x > y`,
   and so this runs linarith exponentially many times with respect to the number of
-  disequality hypotheses. (`false` by default.)
+  disequality hypotheses. \(`false` by default.\)
+
 * If `exfalso` is `false`, `linarith` will fail when the goal is neither an inequality nor `False`.
-  (`true` by default.)
+  \(`true` by default.\)
+
 * If `minimize` is `false`, `linarith?` will report all hypotheses appearing in its initial
-  proof without attempting to drop redundancies. (`true` by default.)
-* `restrict_type` (not yet implemented in mathlib4)
+  proof without attempting to drop redundancies. \(`true` by default.\)
+
+* `restrict_type` \(not yet implemented in mathlib4\)
   will only use hypotheses that are inequalities over `tp`. This is useful
   if you have e.g. both integer- and rational-valued inequalities in the local context, which can
   sometimes confuse the tactic.
@@ -5148,7 +5295,7 @@ routine.
 ## linarith!
 Defined in: `Mathlib.Tactic.tacticLinarith!_`
 
-`linarith` attempts to find a contradiction between hypotheses that are linear (in)equalities.
+`linarith` attempts to find a contradiction between hypotheses that are linear \(in\)equalities.
 Equivalently, it can prove a linear inequality by assuming its negation and proving `False`.
 
 In theory, `linarith` should prove any goal that is true in the theory of linear arithmetic over
@@ -5157,7 +5304,8 @@ this tactic is not complete for these theories and will not prove every true goa
 goals over arbitrary types that instantiate `CommRing`, `LinearOrder` and `IsStrictOrderedRing`.
 
 An example:
-```lean
+
+```
 example (x y z : ℚ) (h1 : 2*x < 3*y) (h2 : -4*x + 2*z < 0)
         (h3 : 12*y - 4* z < 0) : False := by
   linarith
@@ -5165,18 +5313,20 @@ example (x y z : ℚ) (h1 : 2*x < 3*y) (h2 : -4*x + 2*z < 0)
 
 `linarith` will use all appropriate hypotheses and the negation of the goal, if applicable.
 Disequality hypotheses require case splitting and are not normally considered
-(see the `splitNe` option below).
+\(see the `splitNe` option below\).
 
 `linarith [t1, t2, t3]` will additionally use proof terms `t1, t2, t3`.
 
-`linarith only [h1, h2, h3, t1, t2, t3]` will use only the goal (if relevant), local hypotheses
+`linarith only [h1, h2, h3, t1, t2, t3]` will use only the goal \(if relevant\), local hypotheses
 `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 `linarith!` will use a stronger reducibility setting to try to identify atoms. For example,
-```lean
+
+```
 example (x : ℚ) : id x ≥ x := by
   linarith
 ```
+
 will fail, because `linarith` will not identify `x` and `id x`. `linarith!` will.
 This can sometimes be expensive.
 
@@ -5186,19 +5336,25 @@ optional arguments:
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.
+
 * `transparency` controls how hard `linarith` will try to match atoms to each other. By default
   it will only unfold `reducible` definitions.
+
 * If `splitHypotheses` is true, `linarith` will split conjunctions in the context into separate
   hypotheses.
+
 * If `splitNe` is `true`, `linarith` will case split on disequality hypotheses.
   For a given `x ≠ y` hypothesis, `linarith` is run with both `x < y` and `x > y`,
   and so this runs linarith exponentially many times with respect to the number of
-  disequality hypotheses. (`false` by default.)
+  disequality hypotheses. \(`false` by default.\)
+
 * If `exfalso` is `false`, `linarith` will fail when the goal is neither an inequality nor `False`.
-  (`true` by default.)
+  \(`true` by default.\)
+
 * If `minimize` is `false`, `linarith?` will report all hypotheses appearing in its initial
-  proof without attempting to drop redundancies. (`true` by default.)
-* `restrict_type` (not yet implemented in mathlib4)
+  proof without attempting to drop redundancies. \(`true` by default.\)
+
+* `restrict_type` \(not yet implemented in mathlib4\)
   will only use hypotheses that are inequalities over `tp`. This is useful
   if you have e.g. both integer- and rational-valued inequalities in the local context, which can
   sometimes confuse the tactic.
@@ -5359,22 +5515,22 @@ Defined in: `Mathlib.Tactic.Module.tacticMatch_scalars`
 
 Given a goal parseable as a linear combination `⊢ a • x + ... + b • y = c • x + ... + d • y`,
 `match_scalars` splits up the goal into equalities of the scalars for each respective atom. This
-means the example goal above is replaced by goals `⊢ a = c` (from `x`), ..., `⊢ b = d` (from `y`).
+means the example goal above is replaced by goals `⊢ a = c` \(from `x`\), ..., `⊢ b = d` \(from `y`\).
 
 The `module` tactic is equivalent to `match_scalars <;> ring1`.
 
 `match_scalars` can parse into expressions made of the operators `+`, `-`, `•` and the numeral `0`.
-Any other subexpressions (including variables) are treated as atoms.
+Any other subexpressions \(including variables\) are treated as atoms.
 If the goal is an equality in the type `M`, then `match_scalars` requires an `AddCommMonoid M`
 instance. If the goal contains a scalar multiplication `(a : R) • (x : M)`, this requires a
 `Semiring R` and `Module R M` instance. If any of the instances are missing, `match_scalars` fails.
 
 The scalar type for the goals produced by the `match_scalars` tactic is the largest scalar type
 encountered; for example, if `ℕ`, `ℚ` and a characteristic-zero field `K` all occur as scalars, then
-the goals produced are equalities in `K` with the appropriate casts (from `ℕ`, `ℤ`, `ℚ`) and
-`algebraMap`s (otherwise) inserted. Inserted casts are simplified by lemmas tagged `@[push_cast]`.
-If the set of scalar types encountered is not totally ordered (in the sense that for all rings `R`,
-`S` encountered, it holds that either `Algebra R S` or `Algebra S R`), then `match_scalars` fails.
+the goals produced are equalities in `K` with the appropriate casts \(from `ℕ`, `ℤ`, `ℚ`\) and
+`algebraMap`s \(otherwise\) inserted. Inserted casts are simplified by lemmas tagged `@[push_cast]`.
+If the set of scalar types encountered is not totally ordered \(in the sense that for all rings `R`,
+`S` encountered, it holds that either `Algebra R S` or `Algebra S R`\), then `match_scalars` fails.
 
 Examples:
 
@@ -5849,8 +6005,8 @@ Defined in: `Mathlib.Tactic.Module.tacticModule`
 
 Given a goal parseable as a linear combination `⊢ a • x + ... + b • y = c • x + ... + d • y`,
 `module` proves the equalities of the scalars for each respective atom, by ring normalization.
-This means the example goal above is solved if `ring` can prove `⊢ a = c` (from `x`), ..., `⊢ b = d`
-(from `y`).
+This means the example goal above is solved if `ring` can prove `⊢ a = c` \(from `x`\), ..., `⊢ b = d`
+\(from `y`\).
 
 `module` is equivalent to `match_scalars <;> ring1`. If `ring1` fails to prove one of the
 equalities, you can instead use `match_scalars` followed by specialized proofs for each scalar.
@@ -5884,16 +6040,17 @@ the goal is an equality and the two sides have the same normal form, `module_nf`
 Otherwise the rewritten goal is left open, and `module_nf` can be used non-terminally.
 
 Like `match_scalars` and `module`, linear combinations are parsed from `+`, `-`, `•` and `0`, other
-subexpressions (including variables) are atoms, and the scalars are interpreted in the largest
-scalar ring encountered, and subtraction requires a ring (see `match_scalars` for the requirements
-on scalar types).
+subexpressions \(including variables\) are atoms, and the scalars are interpreted in the largest
+scalar ring encountered, and subtraction requires a ring \(see `match_scalars` for the requirements
+on scalar types\).
 
-* `module_nf at loc` rewrites at the location(s) `loc`.
+* `module_nf at loc` rewrites at the location\(s\) `loc`.
+
 * `module_nf with R` uses `R` as the common ring of scalars.
 
 Examples:
 
-```lean
+```
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (a + b) • x := by
   module_nf
@@ -5931,7 +6088,8 @@ The variant `monicity!` starts like `monicity`, but calls `compute_degree!` on t
 Defined in: `Mathlib.Tactic.Monotonicity.mono`
 
 `mono` applies monotonicity rules and local hypotheses repetitively.  For example,
-```lean
+
+```
 example (x y z k : ℤ)
     (h : 3 ≤ (4 : ℤ))
     (h' : z ≤ y) :
@@ -5956,7 +6114,8 @@ Defined in: `Mathlib.Tactic.Monoidal.tacticMonoidal_coherence`
 
 Close the goal of the form `η = θ`, where `η` and `θ` are 2-isomorphisms made up only of
 associators, unitors, and identities.
-```lean
+
+```
 example {C : Type} [Category* C] [MonoidalCategory C] :
   (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by
   monoidal_coherence
@@ -5977,18 +6136,21 @@ Defined in: `Mathlib.MoveAdd.tacticMove_add_`
 
 `move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
 Here the constant `op` refers to a binary associative commutative operation, and `a` is any term
-(potentially with underscores).
+\(potentially with underscores\).
 
 If `a` contains underscores, they are filled in by unification with the first matching occurrence.
 Subterms with different values for the underscores are not matched, unless you repeat `a`.
 
-Currently, `move_oper` supports the operators `HAdd.hAdd` (`· + ·`), `HMul.hMul` (`· * ·`),
-`And` (`· ∧ ·`), `Or` (`· ∨ ·`), `Max.max` and `Min.min`. To support more operations, add them to
+Currently, `move_oper` supports the operators `HAdd.hAdd` \(`· + ·`\), `HMul.hMul` \(`· * ·`\),
+`And` \(`· ∧ ·`\), `Or` \(`· ∨ ·`\), `Max.max` and `Min.min`. To support more operations, add them to
 `Mathlib.MoveAdd.moveOperSimpCtx`.
 
 * `move_add [...]` uses addition as the operation: it abbreviates `move_oper HAdd.add [...]`.
+
 * `move_mul [...]` uses multiplication as the operation: it abbreviates `move_oper HMul.mul [...]`.
+
 * `move_oper op [← a]` moves the atoms matching `a` to the far left hand side instead of the right.
+
 * `move_oper op [a, b, ← c, ← d, ...]` moves multiple atoms simultaneously, in the order indicated
   by the arguments: `c` will appear to the left of `d` and `a` will appear to the left of `b`.
 
@@ -5997,18 +6159,21 @@ Defined in: `Mathlib.MoveAdd.tacticMove_mul_`
 
 `move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
 Here the constant `op` refers to a binary associative commutative operation, and `a` is any term
-(potentially with underscores).
+\(potentially with underscores\).
 
 If `a` contains underscores, they are filled in by unification with the first matching occurrence.
 Subterms with different values for the underscores are not matched, unless you repeat `a`.
 
-Currently, `move_oper` supports the operators `HAdd.hAdd` (`· + ·`), `HMul.hMul` (`· * ·`),
-`And` (`· ∧ ·`), `Or` (`· ∨ ·`), `Max.max` and `Min.min`. To support more operations, add them to
+Currently, `move_oper` supports the operators `HAdd.hAdd` \(`· + ·`\), `HMul.hMul` \(`· * ·`\),
+`And` \(`· ∧ ·`\), `Or` \(`· ∨ ·`\), `Max.max` and `Min.min`. To support more operations, add them to
 `Mathlib.MoveAdd.moveOperSimpCtx`.
 
 * `move_add [...]` uses addition as the operation: it abbreviates `move_oper HAdd.add [...]`.
+
 * `move_mul [...]` uses multiplication as the operation: it abbreviates `move_oper HMul.mul [...]`.
+
 * `move_oper op [← a]` moves the atoms matching `a` to the far left hand side instead of the right.
+
 * `move_oper op [a, b, ← c, ← d, ...]` moves multiple atoms simultaneously, in the order indicated
   by the arguments: `c` will appear to the left of `d` and `a` will appear to the left of `b`.
 
@@ -6017,18 +6182,21 @@ Defined in: `Mathlib.MoveAdd.moveOperTac`
 
 `move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
 Here the constant `op` refers to a binary associative commutative operation, and `a` is any term
-(potentially with underscores).
+\(potentially with underscores\).
 
 If `a` contains underscores, they are filled in by unification with the first matching occurrence.
 Subterms with different values for the underscores are not matched, unless you repeat `a`.
 
-Currently, `move_oper` supports the operators `HAdd.hAdd` (`· + ·`), `HMul.hMul` (`· * ·`),
-`And` (`· ∧ ·`), `Or` (`· ∨ ·`), `Max.max` and `Min.min`. To support more operations, add them to
+Currently, `move_oper` supports the operators `HAdd.hAdd` \(`· + ·`\), `HMul.hMul` \(`· * ·`\),
+`And` \(`· ∧ ·`\), `Or` \(`· ∨ ·`\), `Max.max` and `Min.min`. To support more operations, add them to
 `Mathlib.MoveAdd.moveOperSimpCtx`.
 
 * `move_add [...]` uses addition as the operation: it abbreviates `move_oper HAdd.add [...]`.
+
 * `move_mul [...]` uses multiplication as the operation: it abbreviates `move_oper HMul.mul [...]`.
+
 * `move_oper op [← a]` moves the atoms matching `a` to the far left hand side instead of the right.
+
 * `move_oper op [a, b, ← c, ← d, ...]` moves multiple atoms simultaneously, in the order indicated
   by the arguments: `c` will appear to the left of `d` and `a` will appear to the left of `b`.
 
@@ -6690,28 +6858,30 @@ inaccessible names to the given names.
 Defined in: `Mathlib.Tactic.nlinarith`
 
 An extension of `linarith` with some preprocessing to allow it to solve some nonlinear arithmetic
-problems. (Based on Coq's `nra` tactic.) See `linarith` for the available syntax of options,
+problems. \(Based on Coq's `nra` tactic.\) See `linarith` for the available syntax of options,
 which are inherited by `nlinarith`; that is, `nlinarith!` and `nlinarith only [h1, h2]` all work as
 in `linarith`. The preprocessing is as follows:
 
 * For every subterm `a ^ 2` or `a * a` in a hypothesis or the goal,
   the assumption `0 ≤ a ^ 2` or `0 ≤ a * a` is added to the context.
+
 * For every pair of hypotheses `a1 R1 b1`, `a2 R2 b2` in the context, `R1, R2 ∈ {<, ≤, =}`,
-  the assumption `0 R' (b1 - a1) * (b2 - a2)` is added to the context (non-recursively),
+  the assumption `0 R' (b1 - a1) * (b2 - a2)` is added to the context \(non-recursively\),
   where `R ∈ {<, ≤, =}` is the appropriate comparison derived from `R1, R2`.
 
 ## nlinarith!
 Defined in: `Mathlib.Tactic.tacticNlinarith!_`
 
 An extension of `linarith` with some preprocessing to allow it to solve some nonlinear arithmetic
-problems. (Based on Coq's `nra` tactic.) See `linarith` for the available syntax of options,
+problems. \(Based on Coq's `nra` tactic.\) See `linarith` for the available syntax of options,
 which are inherited by `nlinarith`; that is, `nlinarith!` and `nlinarith only [h1, h2]` all work as
 in `linarith`. The preprocessing is as follows:
 
 * For every subterm `a ^ 2` or `a * a` in a hypothesis or the goal,
   the assumption `0 ≤ a ^ 2` or `0 ≤ a * a` is added to the context.
+
 * For every pair of hypotheses `a1 R1 b1`, `a2 R2 b2` in the context, `R1, R2 ∈ {<, ≤, =}`,
-  the assumption `0 R' (b1 - a1) * (b2 - a2)` is added to the context (non-recursively),
+  the assumption `0 R' (b1 - a1) * (b2 - a2)` is added to the context \(non-recursively\),
   where `R ∈ {<, ≤, =}` is the appropriate comparison derived from `R1, R2`.
 
 ## nofun
@@ -6729,9 +6899,9 @@ The tactic `nomatch h` is shorthand for `exact nomatch h`.
 Defined in: `Mathlib.Tactic.NoncommRing.noncomm_ring`
 
 `noncomm_ring` simplifies expressions in not-necessarily-commutative rings in the main goal
-then tries closing it by "cheap" (reducible) `rfl`.
-This tactic supports the operators `+`, `*`, `-`, `^` and `•` (for scalar multiplication by
-natural numbers or integers).
+then tries closing it by "cheap" \(reducible\) `rfl`.
+This tactic supports the operators `+`, `*`, `-`, `^` and `•` \(for scalar multiplication by
+natural numbers or integers\).
 
 If the ring is commutative, prefer the `ring` tactic instead, which is more powerful and efficient.
 The tactic is implemented as a combination of `simp only [...]` and `abel`. The precise invocation
@@ -6742,16 +6912,21 @@ maximum recursion depth.
 
 * `noncomm_ring [h]` adds the term `h` as simplification lemma, rewriting from left to right.
   Multiple arguments can be combined as `noncomm_ring [h₁, ..., hₙ]`.
+
 * `noncomm_ring [← h]` adds the term `h` as simplification lemma, rewriting from right to left.
+
 * `noncomm_ring [*]` simplifies using all hypotheses in the local context.
+
 * `noncomm_ring (config := cfg)` uses `cfg` as configuration for the simplification step.
   See `Lean.Meta.Simp.Config` for more details.
+
 * `noncomm_ring (discharger := tac)` uses the tactic sequence `tac` to discharge assumptions
   to the simplification lemmas. This only applies to user-supplied lemmas, since the default lemmas
   used by `noncomm_ring` do not require a discharger.
 
 Example:
-```lean
+
+```
 example {R : Type*} [Ring R] (a b c : R) : a * (b + c + c - b) = 2 * a * c := by
   noncomm_ring
 ```
@@ -6848,28 +7023,32 @@ Implementation of `norm_cast` (the full `norm_cast` calls `trivial` afterwards).
 Defined in: `Mathlib.Tactic.normNum`
 
 `norm_num` normalizes numerical expressions in the goal. By default, it supports the operations
-`+` `-` `*` `/` `⁻¹` `^` and `%` over types with (at least) an `AddMonoidWithOne` instance, such as
+`+` `-` `*` `/` `⁻¹` `^` and `%` over types with \(at least\) an `AddMonoidWithOne` instance, such as
 `ℕ`, `ℤ`, `ℚ`, `ℝ`, `ℂ`. In addition to evaluating numerical expressions, `norm_num` will use `simp`
 to simplify the goal. If the goal has the form `A = B`, `A ≠ B`, `A < B` or `A ≤ B`, where `A` and
 `B` are numerical expressions, `norm_num` will try to close it. It also has a relatively simple
-primality prover (available if you import `Mathlib.Tactic.NormNum.Prime`).
+primality prover \(available if you import `Mathlib.Tactic.NormNum.Prime`\).
 
 This tactic is extensible. Extensions can allow `norm_num` to evaluate more kinds of expressions, or
-to prove more kinds of propositions (such as, primality of natural numbers). See the `@[norm_num]`
+to prove more kinds of propositions \(such as, primality of natural numbers\). See the `@[norm_num]`
 attribute for further information on extending `norm_num`.
 
-* `norm_num at l` normalizes at location(s) `l`.
+* `norm_num at l` normalizes at location\(s\) `l`.
+
 * `norm_num [h1, ...]` adds the arguments `h1, ...` to the `simp` set in addition to the default
   `simp` set. All options for `simp` arguments are supported, in particular `←`, `↑` and `↓`.
+
 * `norm_num only` does not use the default `simp` set for simplification. `norm_num only [h1, ...]`
   uses only the arguments `h1, ...` in addition to the routines tagged `@[norm_num]`.
   `norm_num only` still performs post-processing steps, like `simp only`, use `norm_num1` if you
   exclusively want to normalize numerical expressions.
-* `norm_num (config := cfg)` uses `cfg` as configuration for `simp` calls (see the `simp` tactic for
-  further details).
+
+* `norm_num (config := cfg)` uses `cfg` as configuration for `simp` calls \(see the `simp` tactic for
+  further details\).
 
 Examples:
-```lean
+
+```
 example : 43 ≤ 74 + (33 : ℤ) := by norm_num
 example : ¬ (7-2)/(2*3) ≥ (1:ℝ) + 2/(3^2) := by norm_num
 ```
@@ -6880,7 +7059,7 @@ Defined in: `Mathlib.Tactic.normNum1`
 `norm_num1` normalizes numerical expressions in the goal. It is a basic version of `norm_num`
 that does not call `simp`.
 
-By default, it supports the operations `+` `-` `*` `/` `⁻¹` `^` and `%` over types with (at least)
+By default, it supports the operations `+` `-` `*` `/` `⁻¹` `^` and `%` over types with \(at least\)
 an `AddMonoidWithOne` instance, such as `ℕ`, `ℤ`, `ℚ`, `ℝ`, `ℂ`. If the goal has the form `A = B`,
 `A ≠ B`, `A < B` or `A ≤ B`, where `A` and `B` are numerical expressions, `norm_num1` will try to
 close it. It also has a relatively simple primality prover.
@@ -6889,10 +7068,11 @@ This tactic is extensible. Extensions can allow `norm_num1` to evaluate more kin
 or to prove more kinds of propositions. See the `@[norm_num]` attribute for further information on
 extending `norm_num1`.
 
-* `norm_num1 at l` normalizes at location(s) `l`.
+* `norm_num1 at l` normalizes at location\(s\) `l`.
 
 Examples:
-```lean
+
+```
 example : 43 ≤ 74 + (33 : ℤ) := by norm_num1
 example : ¬ (7-2)/(2*3) ≥ (1:ℝ) + 2/(3^2) := by norm_num1
 ```
@@ -6918,12 +7098,16 @@ replacing a goal `_ < _` by `_ ≤ _`. If this is not possible, then `a < b` is 
 
 * `nth_grewrite n₁ ... nₖ [← e]` applies the rewrite rule `e : R a b` in the reverse direction,
   replacing the `n₁, ..., nₖ`th occurrences of `b` with `a`.
+
 * `nth_grewrite (config := cfg) n₁ ... nₖ [e₁, ..., eₙ]` uses `cfg` as configuration. See
   `GRewrite.Config` for details.
+
   * To let `nth_grewrite` unfold more aggressively, as in `erw`, use
     `nth_grewrite (transparency := default) n₁ ... nₖ [e₁, ..., eₙ]`.
+
   * `nth_grewrite +implicationHyp n₁ ... nₖ [e₁, ..., eₙ]` interprets `· → ·` as a relation.
-* `nth_grewrite n₁ ... nₖ [e₁, ..., eₙ] at l` rewrites at the location(s) `l`.
+
+* `nth_grewrite n₁ ... nₖ [e₁, ..., eₙ] at l` rewrites at the location\(s\) `l`.
 
 ## nth_grw
 Defined in: `Mathlib.Tactic.GRewrite.tacticNth_grw_____`
@@ -6945,23 +7129,28 @@ replacing a goal `_ < _` by `_ ≤ _`. If this is not possible, then `a < b` is 
 
 * `nth_grw n₁ ... nₖ [← e]` applies the rewrite rule `e : R a b` in the reverse direction, replacing
   the `n₁, ..., nₖ`th occurrences of `b` with `a`.
+
 * `nth_grw (config := cfg) n₁ ... nₖ [e₁, ..., eₙ]` uses `cfg` as configuration. See
   `GRewrite.Config` for details.
+
   * To let `nth_grw` unfold more aggressively, as in `erw`, use
     `nth_grw (transparency := default) n₁ ... nₖ [e₁, ..., eₙ]`.
+
   * `nth_grw +implicationHyp n₁ ... nₖ [e₁, ..., eₙ]` interprets `· → ·` as a relation.
-* `nth_grw n₁ ... nₖ [e₁, ..., eₙ] at l` rewrites at the location(s) `l`.
+
+* `nth_grw n₁ ... nₖ [e₁, ..., eₙ] at l` rewrites at the location\(s\) `l`.
 
 ## nth_rewrite
 Defined in: `Mathlib.Tactic.tacticNth_rewrite_____`
 
-`nth_rewrite` is a variant of `rewrite` that only changes the `n₁, ..., nₖ`ᵗʰ _occurrence_ of
+`nth_rewrite` is a variant of `rewrite` that only changes the `n₁, ..., nₖ`ᵗʰ *occurrence* of
 the expression to be rewritten. `nth_rewrite n₁ ... nₖ [eq₁, eq₂,..., eqₘ]` will rewrite the
-`n₁, ..., nₖ`ᵗʰ _occurrence_ of each of the `m` equalities `eqᵢ`in that order. Occurrences are
+`n₁, ..., nₖ`ᵗʰ *occurrence* of each of the `m` equalities `eqᵢ`in that order. Occurrences are
 counted beginning with `1` in order of precedence.
 
 For example,
-```lean
+
+```
 example (h : a = 1) : a + a + a + a + a = 5 := by
   nth_rewrite 2 3 [h]
 /-
@@ -6970,22 +7159,26 @@ h: a = 1
 ⊢ a + 1 + 1 + a + a = 5
 -/
 ```
+
 Notice that the second and third occurrences of `a` from the left have been rewritten by
 `nth_rewrite`.
 
 To understand the importance of order of precedence, consider the example below
-```lean
+
+```
 example (a b c : Nat) : (a + b) + c = (b + a) + c := by
   nth_rewrite 2 [Nat.add_comm] -- ⊢ (b + a) + c = (b + a) + c
 ```
+
 Here, although the occurrence parameter is `2`, `(a + b)` is rewritten to `(b + a)`. This happens
 because in order of precedence, the first occurrence of `_ + _` is the one that adds `a + b` to `c`.
 The occurrence in `a + b` counts as the second occurrence.
 
 If a term `t` is introduced by rewriting with `eqᵢ`, then this instance of `t` will be counted as an
-_occurrence_ of `t` for all subsequent rewrites of `t` with `eqⱼ` for `j > i`. This behaviour is
+*occurrence* of `t` for all subsequent rewrites of `t` with `eqⱼ` for `j > i`. This behaviour is
 illustrated by the example below
-```lean
+
+```
 example (h : a = a + b) : a + a + a + a + a = 0 := by
   nth_rewrite 3 [h, h]
 /-
@@ -6994,27 +7187,31 @@ h: a = a + b
 ⊢ a + a + (a + b + b) + a + a = 0
 -/
 ```
+
 Here, the first `nth_rewrite` with `h` introduces an additional occurrence of `a` in the goal.
 That is, the goal state after the first rewrite looks like below
-```lean
+
+```
 /-
 a b: ℕ
 h: a = a + b
 ⊢ a + a + (a + b) + a + a = 0
 -/
 ```
-This new instance of `a` also turns out to be the third _occurrence_ of `a`.  Therefore,
+
+This new instance of `a` also turns out to be the third *occurrence* of `a`.  Therefore,
 the next `nth_rewrite` with `h` rewrites this `a`.
 
 ## nth_rw
 Defined in: `Mathlib.Tactic.tacticNth_rw_____`
 
-`nth_rw` is a variant of `rw` that only changes the `n₁, ..., nₖ`ᵗʰ _occurrence_ of the expression
+`nth_rw` is a variant of `rw` that only changes the `n₁, ..., nₖ`ᵗʰ *occurrence* of the expression
 to be rewritten. Like `rw`, and unlike `nth_rewrite`, it will try to close the goal by trying `rfl`
-afterwards. `nth_rw n₁ ... nₖ [eq₁, eq₂,..., eqₘ]` will rewrite the `n₁, ..., nₖ`ᵗʰ _occurrence_ of
+afterwards. `nth_rw n₁ ... nₖ [eq₁, eq₂,..., eqₘ]` will rewrite the `n₁, ..., nₖ`ᵗʰ *occurrence* of
 each of the `m` equalities `eqᵢ`in that order. Occurrences are counted beginning with `1` in
 order of precedence. For example,
-```lean
+
+```
 example (h : a = 1) : a + a + a + a + a = 5 := by
   nth_rw 2 3 [h]
 /-
@@ -7023,22 +7220,27 @@ h: a = 1
 ⊢ a + 1 + 1 + a + a = 5
 -/
 ```
+
 Notice that the second and third occurrences of `a` from the left have been rewritten by
 `nth_rw`.
 
 To understand the importance of order of precedence, consider the example below
-```lean
+
+```
 example (a b c : Nat) : (a + b) + c = (b + a) + c := by
   nth_rewrite 2 [Nat.add_comm] -- ⊢ (b + a) + c = (b + a) + c
+  rfl
 ```
+
 Here, although the occurrence parameter is `2`, `(a + b)` is rewritten to `(b + a)`. This happens
 because in order of precedence, the first occurrence of `_ + _` is the one that adds `a + b` to `c`.
 The occurrence in `a + b` counts as the second occurrence.
 
 If a term `t` is introduced by rewriting with `eqᵢ`, then this instance of `t` will be counted as an
-_occurrence_ of `t` for all subsequent rewrites of `t` with `eqⱼ` for `j > i`. This behaviour is
+*occurrence* of `t` for all subsequent rewrites of `t` with `eqⱼ` for `j > i`. This behaviour is
 illustrated by the example below
-```lean
+
+```
 example (h : a = a + b) : a + a + a + a + a = 0 := by
   nth_rw 3 [h, h]
 /-
@@ -7047,16 +7249,19 @@ h: a = a + b
 ⊢ a + a + (a + b + b) + a + a = 0
 -/
 ```
+
 Here, the first `nth_rw` with `h` introduces an additional occurrence of `a` in the goal. That is,
 the goal state after the first rewrite looks like below
-```lean
+
+```
 /-
 a b: ℕ
 h: a = a + b
 ⊢ a + a + (a + b) + a + a = 0
 -/
 ```
-This new instance of `a` also turns out to be the third _occurrence_ of `a`.  Therefore,
+
+This new instance of `a` also turns out to be the third *occurrence* of `a`.  Therefore,
 the next `nth_rw` with `h` rewrites this `a`.
 
 Further, `nth_rw` will close the remaining goal with `rfl` if possible.
@@ -7354,10 +7559,15 @@ subexpressions at a given location.
 Variants of `polynomial` include:
 
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
+
 * `polynomial!`: run `polynomial` at default transparency
+
 * `polynomial_nf`: normalize all subexpression of the goal
+
 * `polynomial_nf at h₁ h₂ ⊢`: normalize all subexpressions at hypotheses `h₁` `h₁` and the goal
+
 * `polynomial_nf at *`: normalize all subexpressions of all local hypotheses and the goal
+
 * `polynomial_nf!`: run `polynomial_nf` at default transparency
 
 The `polynomial` tactic can be extended to work with algebras other than `Polynomial` using the
@@ -7387,10 +7597,15 @@ subexpressions at a given location.
 Variants of `polynomial` include:
 
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
+
 * `polynomial!`: run `polynomial` at default transparency
+
 * `polynomial_nf`: normalize all subexpression of the goal
+
 * `polynomial_nf at h₁ h₂ ⊢`: normalize all subexpressions at hypotheses `h₁` `h₁` and the goal
+
 * `polynomial_nf at *`: normalize all subexpressions of all local hypotheses and the goal
+
 * `polynomial_nf!`: run `polynomial_nf` at default transparency
 
 The `polynomial` tactic can be extended to work with algebras other than `Polynomial` using the
@@ -7420,10 +7635,15 @@ subexpressions at a given location.
 Variants of `polynomial` include:
 
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
+
 * `polynomial!`: run `polynomial` at default transparency
+
 * `polynomial_nf`: normalize all subexpression of the goal
+
 * `polynomial_nf at h₁ h₂ ⊢`: normalize all subexpressions at hypotheses `h₁` `h₁` and the goal
+
 * `polynomial_nf at *`: normalize all subexpressions of all local hypotheses and the goal
+
 * `polynomial_nf!`: run `polynomial_nf` at default transparency
 
 The `polynomial` tactic can be extended to work with algebras other than `Polynomial` using the
@@ -7453,10 +7673,15 @@ subexpressions at a given location.
 Variants of `polynomial` include:
 
 * `polynomial`: normalize both sides of an equation and close the goal if they are equal
+
 * `polynomial!`: run `polynomial` at default transparency
+
 * `polynomial_nf`: normalize all subexpression of the goal
+
 * `polynomial_nf at h₁ h₂ ⊢`: normalize all subexpressions at hypotheses `h₁` `h₁` and the goal
+
 * `polynomial_nf at *`: normalize all subexpressions of all local hypotheses and the goal
+
 * `polynomial_nf!`: run `polynomial_nf` at default transparency
 
 The `polynomial` tactic can be extended to work with algebras other than `Polynomial` using the
@@ -7479,24 +7704,25 @@ Defined in: `Mathlib.Tactic.Polyrith.«tacticPolyrithOnly[_]»`
 The `polyrith` tactic is no longer supported in Mathlib,
 because it relied on a defunct external service.
 
----
-
 Attempts to prove polynomial equality goals through polynomial arithmetic
-on the hypotheses (and additional proof terms if the user specifies them).
+on the hypotheses \(and additional proof terms if the user specifies them\).
 It proves the goal by generating an appropriate call to the tactic
 `linear_combination`. If this call succeeds, the call to `linear_combination`
 is suggested to the user.
 
 * `polyrith` will use all relevant hypotheses in the local context.
+
 * `polyrith [t1, t2, t3]` will add proof terms t1, t2, t3 to the local context.
+
 * `polyrith only [h1, h2, h3, t1, t2, t3]` will use only local hypotheses
   `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 Notes:
 
 * This tactic only works with a working internet connection, since it calls Sage
-  using the SageCell web API at <https://sagecell.sagemath.org/>.
+  using the SageCell web API at [https://sagecell.sagemath.org/](https://sagecell.sagemath.org/).
   Many thanks to the Sage team and organization for allowing this use.
+
 * This tactic assumes that the user has `curl` available on path.
 
 ## positivity
@@ -7510,9 +7736,12 @@ goal or fails.
 For each subexpression `e`, `positivity` will try to:
 
 * try `@[positivity]`-tagged extensions to recursively prove `e` is positive/nonnegative/nonzero
-  based on its subexpressions (see the `positivity` attribute for more details), or
+  based on its subexpressions \(see the `positivity` attribute for more details\), or
+
 * try the `norm_num` tactic to prove `e` is positive/nonnegative/nonzero, or
+
 * try showing `e : t` is nonnegative because there is a `CanonicallyOrderedAdd t` instance, or
+
 * use a local hypothesis of the form `0 ≤ e`, `0 < e` or `e ≠ 0`.
 
 This tactic is extensible. See the `positivity` attribute documentation for more details.
@@ -7549,7 +7778,7 @@ By default the witnesses are searched for, factorizing each `p - 1` by trial div
 rho method, and `(cert := .search { factors := […] })` adds candidate prime factors to the search.
 `(cert := .witnesses […])` takes the witnesses from the user instead:
 
-```lean
+```
 example : Nat.Prime 1000003 := by
   primality (cert := .witnesses [
     -- Proves `1000003` prime, since `1000003 - 1 = 2 * 3 * 166667` and `2` is a primitive root.
@@ -7567,29 +7796,36 @@ Defined in: `Mathlib.Tactic.Push.pull`
 `pull c` rewrites the goal by pulling the constant `c` closer to the head of the expression.
 For instance, `pull _ ∈ _` rewrites `x ∈ y ∨ ¬ x ∈ z` into `x ∈ y ∪ zᶜ`.
 More precisely, the `pull` tactic repeatedly rewrites an expression by applying lemmas
-of the form `... (c ...) = c ...` (where `c` can appear 1 or more times on the left hand side).
+of the form `... (c ...) = c ...` \(where `c` can appear 1 or more times on the left hand side\).
 `pull` is the inverse tactic to `push`. To extend the `pull` tactic, you can tag a lemma
 with the `@[push]` attribute. `pull` works as both a tactic and a conv tactic.
 
 A lemma is considered a `pull` lemma if its reverse direction is a `push` lemma
 that actually moves the given constant away from the head. For example
 
-- `not_or : ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q` is a `pull` lemma, but `not_not : ¬ ¬ p ↔ p` is not.
-- `log_mul : log (x * y) = log x + log y` is a `pull` lemma, but `log_abs : log |x| = log x` is not.
-- `Pi.mul_def : f * g = fun (i : ι) => f i * g i` and `Pi.one_def : 1 = fun (x : ι) => 1` are both
+* `not_or : ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q` is a `pull` lemma, but `not_not : ¬ ¬ p ↔ p` is not.
+
+* `log_mul : log (x * y) = log x + log y` is a `pull` lemma, but `log_abs : log |x| = log x` is not.
+
+* `Pi.mul_def : f * g = fun (i : ι) => f i * g i` and `Pi.one_def : 1 = fun (x : ι) => 1` are both
   `pull` lemmas for `fun`, because every `push fun _ ↦ _` lemma is also considered a `pull` lemma.
 
 TODO: define a `@[pull]` attribute for tagging `pull` lemmas that are not `push` lemmas.
 
 * `pull _ ~ _` pulls the operator or relation `~`.
+
 * `pull c at l1 l2 ...` rewrites at the given locations.
+
 * `pull c at *` rewrites at all hypotheses and the goal.
+
 * `pull (disch := tac) c` uses the tactic `tac` to discharge any hypotheses for `@[push]` lemmas.
 
 Examples:
 
 * `pull _ ∈ _` rewrites `x ∈ y ∨ ¬ x ∈ z` into `x ∈ y ∪ zᶜ`.
+
 * `pull (disch := positivity) Real.log` rewrites `log a + 2 * log b` into `log (a * b ^ 2)`.
+
 * `pull fun _ ↦ _` rewrites `f ^ 2 + 5` into `fun x => f x ^ 2 + 5` where `f` is a function.
 
 ## pure_coherence
@@ -7597,7 +7833,8 @@ Defined in: `Mathlib.Tactic.Coherence.pure_coherence`
 
 `pure_coherence` uses the coherence theorem for monoidal categories to prove the goal.
 It can prove any equality made up only of associators, unitors, and identities.
-```lean
+
+```
 example {C : Type} [Category* C] [MonoidalCategory C] :
   (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by
   pure_coherence
@@ -7619,27 +7856,35 @@ Defined in: `Mathlib.Tactic.Push.pushStx`
 `push c` rewrites the goal by pushing the constant `c` deeper into an expression.
 For instance, `push _ ∈ _` rewrites `x ∈ {y} ∪ zᶜ` into `x = y ∨ ¬ x ∈ z`.
 More precisely, the `push` tactic repeatedly rewrites an expression by applying lemmas
-of the form `c ... = ... (c ...)` (where `c` can appear 0 or more times on the right hand side).
+of the form `c ... = ... (c ...)` \(where `c` can appear 0 or more times on the right hand side\).
 To extend the `push` tactic, you can tag a lemma of this form with the `@[push]` attribute.
 
 To instead move a constant closer to the head of the expression, use the `pull` tactic.
 
 `push` works as both a tactic and a conv tactic.
 
-* `push _ ~ _` pushes the (binary) operator `~`, `push ~ _` pushes the (unary) operator `~`.
+* `push _ ~ _` pushes the \(binary\) operator `~`, `push ~ _` pushes the \(unary\) operator `~`.
+
 * `push c at l1 l2 ...` rewrites at the given locations.
+
 * `push c at *` rewrites at all hypotheses and the goal.
-* `push +distrib Not` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` (without `+distrib`, it rewrites it
-  into `p → ¬ q` instead).
+
+* `push +distrib Not` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` \(without `+distrib`, it rewrites it
+  into `p → ¬ q` instead\).
+
 * `push (disch := tac) c` uses the tactic `tac` to discharge any hypotheses for `@[push]` lemmas.
 
 Examples:
 
 * `push Not` is the same as `push ¬ _`, and it rewrites `¬ ∀ ε > 0, ∃ δ > 0, δ < ε` into
   `∃ ε > 0, ∀ δ > 0, ε ≤ δ`. Notably, this preserves the binder names.
+
 * `push _ ∈ _` rewrites `x ∈ {y} ∪ zᶜ` into `x = y ∨ ¬ x ∈ z`.
+
 * `push (disch := positivity) Real.log` rewrites `log (a * b ^ 2)` into `log a + 2 * log b`.
+
 * `push fun _ ↦ _` rewrites `fun x => f x ^ 2 + 5` into `f ^ 2 + 5`
+
 * `push ∀ _, _` rewrites `∀ a, p a ∧ q a` into `(∀ a, p a) ∧ (∀ a, q a)`.
 
 ## push_cast
@@ -7682,8 +7927,8 @@ Defined in: `Mathlib.Tactic.Push.push_neg`
 
 `push_neg` rewrites the goal by pushing negations deeper into an expression.
 For instance, the goal `¬ ∀ x, ∃ y, x ≤ y` will be transformed by `push_neg` into
-`∃ x, ∀ y, y < x`. Binder names are preserved (contrary to what would happen with `simp`
-using the relevant lemmas). `push_neg` works as both a tactic and a conv tactic.
+`∃ x, ∀ y, y < x`. Binder names are preserved \(contrary to what would happen with `simp`
+using the relevant lemmas\). `push_neg` works as both a tactic and a conv tactic.
 
 `push_neg` is a special case of the more general `push` tactic, namely `push Not`.
 The `push` tactic can be extended using the `@[push]` attribute. `push` has special-casing
@@ -7693,13 +7938,15 @@ Tactics that introduce a negation usually have a version that automatically call
 that negation. These include `by_cases!`, `contrapose!` and `by_contra!`.
 
 * `push_neg at l1 l2 ...` rewrites at the given locations.
+
 * `push_neg at *` rewrites at each hypothesis and the goal.
-* `push_neg +distrib` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` (by default, the tactic rewrites it
-  into `p → ¬ q` instead).
+
+* `push_neg +distrib` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` \(by default, the tactic rewrites it
+  into `p → ¬ q` instead\).
 
 Example:
 
-```lean
+```
 example (h : ¬ ∀ ε > 0, ∃ δ > 0, ∀ x, |x - x₀| ≤ δ → |f x - y₀| ≤ ε) :
     ∃ ε > 0, ∀ δ > 0, ∃ x, |x - x₀| ≤ δ ∧ ε < |f x - y₀| := by
   push_neg at h
@@ -7954,14 +8201,16 @@ You can use `rename' a => b, b => a` to swap two variables.
 Defined in: `Mathlib.Tactic.«tacticRename_bvar_→__»`
 
 * `rename_bvar old → new` renames all bound variables named `old` to `new` in the target.
+
 * `rename_bvar old → new at h` does the same in hypothesis `h`.
 
-```lean
+```
 example (P : ℕ → ℕ → Prop) (h : ∀ n, ∃ m, P n m) : ∀ l, ∃ m, P l m := by
   rename_bvar n → q at h -- h is now ∀ (q : ℕ), ∃ (m : ℕ), P q m,
   rename_bvar m → n -- target is now ∀ (l : ℕ), ∃ (n : ℕ), P k n,
   exact h -- Lean does not care about those bound variable names
 ```
+
 Note: name clashes are resolved automatically.
 
 ## rename_i
@@ -8551,7 +8800,7 @@ the local context and replaces `t` with `a` everywhere it can.
 
 `set! a := t with h` does not do any replacing.
 
-```lean
+```
 example (x : Nat) (h : x + x - x = 3) : x + x - x = 3 := by
   set y := x with ← h2
   sorry
@@ -8574,7 +8823,7 @@ the local context and replaces `t` with `a` everywhere it can.
 
 `set! a := t with h` does not do any replacing.
 
-```lean
+```
 example (x : Nat) (h : x + x - x = 3) : x + x - x = 3 := by
   set y := x with ← h2
   sorry
@@ -8596,17 +8845,19 @@ but it sets the option only within the tactics `tacs`.
 ## setm
 Defined in: `Mathlib.Tactic.SetM.setM`
 
-`setm patt` matches `patt`, a term containing named holes (like `?a`) to the goal, and creates
+`setm patt` matches `patt`, a term containing named holes \(like `?a`\) to the goal, and creates
 named local declarations for the matched holes with their assigned expressions as values. Moreover,
 it will replace the matches with their new names. This tactic can be used to give a name to a
 complicated subexpression appearing in the goal or a hypothesis.
 
 * `setm patt using h` matches `patt` with the local hypothesis named `h` instead of the main goal.
-* `setm patt at loc` also rewrites by the newly-introduced local declarations at the location(s)
+
+* `setm patt at loc` also rewrites by the newly-introduced local declarations at the location\(s\)
   `loc`.
 
 Examples:
-```lean
+
+```
 example : ∃ n, n = 2 ^ 10 - 1 := by
   setm ∃ _, _ = ?a
   /-
@@ -8617,7 +8868,8 @@ example : ∃ n, n = 2 ^ 10 - 1 := by
 ```
 
 `using h` matches against `h` instead of the goal:
-```lean
+
+```
 example (h : 1 + 2 = 3) : ∃ n, n = 2 := by
   setm _ + ?a = _ using h
   /-
@@ -8629,7 +8881,8 @@ example (h : 1 + 2 = 3) : ∃ n, n = 2 := by
 ```
 
 `at h₂` rewrites `h₂` so that it uses `a`:
-```lean
+
+```
 example (h₁ : 1 + 2 = 3) (h₂ : 2 + 2 = 4) : ∃ n, n = 2 := by
   setm _ + ?a = _ using h₁ at h₂
   /-
@@ -8812,17 +9065,20 @@ rules and also under binders like `∀ x, ...`, `∃ x, ...` and `fun x ↦...`.
 See the module docstring for more explanation of the differences between this tactic, `simp`
 and `rw`.
 
-- `simp_rw [lemma_1, ..., lemma_n]` will rewrite the goal by applying the
+* `simp_rw [lemma_1, ..., lemma_n]` will rewrite the goal by applying the
   lemmas in that order. A lemma preceded by `←` is applied in the reverse direction.
   Lemmas passed to `simp_rw` must be expressions that are valid arguments to `simp`.
-- `simp_rw [lemma_1, ..., lemma_n] at h₁ ... hₙ` will rewrite the given hypotheses.
-- `simp_rw [...] at *` rewrites in the whole context: all hypotheses and the goal.
-- `simp_rw (config := cfg)` uses `cfg` as additional configuration options for `simp`.
-  See the reference manual chapter [Configuring Simplification][config-simp].
+
+* `simp_rw [lemma_1, ..., lemma_n] at h₁ ... hₙ` will rewrite the given hypotheses.
+
+* `simp_rw [...] at *` rewrites in the whole context: all hypotheses and the goal.
+
+* `simp_rw (config := cfg)` uses `cfg` as additional configuration options for `simp`.
+  See the reference manual chapter [Configuring Simplification](https://lean-lang.org/doc/reference/latest/The-Simplifier/Configuring-Simplification).
 
 Examples:
 
-```lean
+```
 example {a : ℕ}
     (h1 : ∀ a b : ℕ, a - 1 ≤ b ↔ a ≤ b + 1)
     (h2 : ∀ a b : ℕ, a ≤ b ↔ ∀ c, c < a → c < b) :
@@ -8834,8 +9090,6 @@ example (a b c d : ℕ) (h : a = c + d) : b + a = b + c + d := by
   -- with `c + d`.
   simp_rw +arith [h]
 ```
-
-[config-simp]: https://lean-lang.org/doc/reference/latest/The-Simplifier/Configuring-Simplification
 
 ## simp_wf
 Defined in: `tacticSimp_wf`
@@ -9323,7 +9577,7 @@ Defined in: `Mathlib.Tactic.«tacticSwap_var__,,»`
 A `swap_rule` is of the form `x y` or `x ↔ y`, and "applying it" means swapping the variable name
 `x` by `y` and vice-versa on all hypotheses and the goal.
 
-```lean
+```
 example {P Q : Prop} (q : P) (p : Q) : P ∧ Q := by
   swap_var p ↔ q
   exact ⟨p, q⟩
@@ -9381,7 +9635,8 @@ In other words, this tactic proves propositional tautologies, expressed in the l
 This is a finishing tactic: it either closes the goal or raises an error.
 
 Examples:
-```lean
+
+```
 example {α} (A B C D : Set α) (h1 : A ⊆ B) (h2 : C ⊆ D) : C \ B ⊆ D \ A := by
   tauto_set
 
@@ -9398,7 +9653,8 @@ of hypotheses of the form `Pᵢ → Pⱼ` or `Pᵢ ↔ Pⱼ` have been introduce
 `tfae_have` can be used to conveniently introduce these hypotheses; see `tfae_have`.
 
 Example:
-```lean4
+
+```
 example : TFAE [P, Q, R] := by
   tfae_have 1 → 2 := sorry /- proof of P → Q -/
   tfae_have 2 → 1 := sorry /- proof of Q → P -/
@@ -9411,7 +9667,7 @@ Defined in: `Mathlib.Tactic.TFAE.tfaeHave`
 
 `tfae_have i → j := t`, where the goal is `TFAE [P₁, P₂, ...]` introduces a hypothesis
 `tfae_i_to_j : Pᵢ → Pⱼ` and proof `t` to the local context. Note that `i` and `j` are
-natural number literals (beginning at 1) used as indices to specify the propositions
+natural number literals \(beginning at 1\) used as indices to specify the propositions
 `P₁, P₂, ...` that appear in the goal.
 
 Once sufficient hypotheses have been introduced by `tfae_have`, `tfae_finish` can be used to close
@@ -9421,22 +9677,28 @@ All features of `have` are supported by `tfae_have`, including naming, matching,
 destructuring, and goal creation.
 
 * `tfae_have i ← j := t` adds a hypothesis in the reverse direction, of type `Pⱼ → Pᵢ`.
+
 * `tfae_have i ↔ j := t` adds a hypothesis in the both directions, of type `Pᵢ ↔ Pⱼ`.
+
 * `tfae_have hij : i → j := t` names the introduced hypothesis `hij` instead of `tfae_i_to_j`.
+
 * `tfae_have i j | p₁ => t₁ | ...` matches on the assumption `p : Pᵢ`.
+
 * `tfae_have ⟨hij, hji⟩ : i ↔ j := t` destructures the bi-implication into `hij : Pᵢ → Pⱼ`
   and `hji : Pⱼ → Pⱼ`.
+
 * `tfae_have i → j := t ?a` creates a new goal for `?a`.
 
 Examples:
-```lean4
+
+```
 example (h : P → R) : TFAE [P, Q, R] := by
   tfae_have 1 → 3 := h
   -- The resulting context now includes `tfae_1_to_3 : P → R`.
   sorry
 ```
 
-```lean4
+```
 -- An example of `tfae_have` and `tfae_finish`:
 example : TFAE [P, Q, R] := by
   tfae_have 1 → 2 := sorry /- proof of P → Q -/
@@ -9445,7 +9707,7 @@ example : TFAE [P, Q, R] := by
   tfae_finish
 ```
 
-```lean4
+```
 -- All features of `have` are supported by `tfae_have`:
 example : TFAE [P, Q] := by
   -- assert `tfae_1_to_2 : P → Q`:
@@ -9472,7 +9734,7 @@ Defined in: `Mathlib.Tactic.TFAE.tfaeHave'`
 
 `tfae_have i → j := t`, where the goal is `TFAE [P₁, P₂, ...]` introduces a hypothesis
 `tfae_i_to_j : Pᵢ → Pⱼ` and proof `t` to the local context. Note that `i` and `j` are
-natural number literals (beginning at 1) used as indices to specify the propositions
+natural number literals \(beginning at 1\) used as indices to specify the propositions
 `P₁, P₂, ...` that appear in the goal.
 
 Once sufficient hypotheses have been introduced by `tfae_have`, `tfae_finish` can be used to close
@@ -9482,22 +9744,28 @@ All features of `have` are supported by `tfae_have`, including naming, matching,
 destructuring, and goal creation.
 
 * `tfae_have i ← j := t` adds a hypothesis in the reverse direction, of type `Pⱼ → Pᵢ`.
+
 * `tfae_have i ↔ j := t` adds a hypothesis in the both directions, of type `Pᵢ ↔ Pⱼ`.
+
 * `tfae_have hij : i → j := t` names the introduced hypothesis `hij` instead of `tfae_i_to_j`.
+
 * `tfae_have i j | p₁ => t₁ | ...` matches on the assumption `p : Pᵢ`.
+
 * `tfae_have ⟨hij, hji⟩ : i ↔ j := t` destructures the bi-implication into `hij : Pᵢ → Pⱼ`
   and `hji : Pⱼ → Pⱼ`.
+
 * `tfae_have i → j := t ?a` creates a new goal for `?a`.
 
 Examples:
-```lean4
+
+```
 example (h : P → R) : TFAE [P, Q, R] := by
   tfae_have 1 → 3 := h
   -- The resulting context now includes `tfae_1_to_3 : P → R`.
   sorry
 ```
 
-```lean4
+```
 -- An example of `tfae_have` and `tfae_finish`:
 example : TFAE [P, Q, R] := by
   tfae_have 1 → 2 := sorry /- proof of P → Q -/
@@ -9506,7 +9774,7 @@ example : TFAE [P, Q, R] := by
   tfae_finish
 ```
 
-```lean4
+```
 -- All features of `have` are supported by `tfae_have`:
 example : TFAE [P, Q] := by
   -- assert `tfae_1_to_2 : P → Q`:
@@ -9685,24 +9953,25 @@ as witnesses, creates goals for all the remaining witnesses, and tries to discha
 automatically.
 
 `use` is similar to `exists` or `existsi`, but unlike `exists` it is equivalent to applying the
-tactic `refine ⟨e₁, e₂, ⋯, ?_, ⋯, ?_⟩` with any number of placeholders (rather than just one) and
-then trying to close goals associated to the placeholders with a configurable discharger (rather
-than just `try trivial`).
+tactic `refine ⟨e₁, e₂, ⋯, ?_, ⋯, ?_⟩` with any number of placeholders \(rather than just one\) and
+then trying to close goals associated to the placeholders with a configurable discharger \(rather
+than just `try trivial`\).
 
 * `use! e₁, e₂, ⋯` applies constructors everywhere rather than just for goals that correspond to the
   last argument of a constructor. This gives the effect that nested constructors are being flattened
   out, with the supplied values being used along the leaves and nodes of the tree of constructors.
+
 * `use (discharger := tac) e₁, e₂, ...` calls `tac` as a discharger, on all remaining `Prop`-valued
   goals. If this option is omitted, `use` calls `try with_reducible use_discharger` as default
   discharger.
   To turn off the discharger and keep all goals, use `(discharger := skip)`.
   To allow "heavy refls", use `(discharger := try use_discharger)`.
-  If `tac` fails on the new goal, `use (discharger := tac)` fails (hint: you might want to use
-  `(discharger := try tac)` instead).
+  If `tac` fails on the new goal, `use (discharger := tac)` fails \(hint: you might want to use
+  `(discharger := try tac)` instead\).
 
 Examples:
 
-```lean
+```
 example : ∃ x : Nat, x = x := by use 42
 
 example : ∃ x : Nat, ∃ y : Nat, x = y := by use 42, 42
@@ -9734,24 +10003,25 @@ as witnesses, creates goals for all the remaining witnesses, and tries to discha
 automatically.
 
 `use` is similar to `exists` or `existsi`, but unlike `exists` it is equivalent to applying the
-tactic `refine ⟨e₁, e₂, ⋯, ?_, ⋯, ?_⟩` with any number of placeholders (rather than just one) and
-then trying to close goals associated to the placeholders with a configurable discharger (rather
-than just `try trivial`).
+tactic `refine ⟨e₁, e₂, ⋯, ?_, ⋯, ?_⟩` with any number of placeholders \(rather than just one\) and
+then trying to close goals associated to the placeholders with a configurable discharger \(rather
+than just `try trivial`\).
 
 * `use! e₁, e₂, ⋯` applies constructors everywhere rather than just for goals that correspond to the
   last argument of a constructor. This gives the effect that nested constructors are being flattened
   out, with the supplied values being used along the leaves and nodes of the tree of constructors.
+
 * `use (discharger := tac) e₁, e₂, ...` calls `tac` as a discharger, on all remaining `Prop`-valued
   goals. If this option is omitted, `use` calls `try with_reducible use_discharger` as default
   discharger.
   To turn off the discharger and keep all goals, use `(discharger := skip)`.
   To allow "heavy refls", use `(discharger := try use_discharger)`.
-  If `tac` fails on the new goal, `use (discharger := tac)` fails (hint: you might want to use
-  `(discharger := try tac)` instead).
+  If `tac` fails on the new goal, `use (discharger := tac)` fails \(hint: you might want to use
+  `(discharger := try tac)` instead\).
 
 Examples:
 
-```lean
+```
 example : ∃ x : Nat, x = x := by use 42
 
 example : ∃ x : Nat, ∃ y : Nat, x = y := by use 42, 42
@@ -9783,9 +10053,13 @@ Defined in: `Mathlib.Tactic.tacticUse_discharger`
 This is an extensible tactic using `macro_rules`. By default it can:
 
 * rewrite a goal `∃ _ : p, q` into `p ∧ q` if `p` is in Prop;
+
 * solve the goal `p ∧ q` by creating subgoals `p` and `q`;
+
 * apply `rfl`;
+
 * solve a goal by applying an assumption;
+
 * solve the goal `True`.
 
 ## use_finite_instance
