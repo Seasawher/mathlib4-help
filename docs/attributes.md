@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `44f637c4c4a342a4cfab093181a93c50b4a66a52`
+Mathlib version: `36f4f7dac47c036a8e9019f2784114768389b5f1`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -309,6 +309,9 @@ directly.
 ## builtin_command_parser
  Builtin parser
 
+## builtin_conditional_fmt
+ (builtin) Register an Fmt conditional formatter for a syntax node kind.
+
 ## builtin_deferred_doc_check
  Registers a builtin `DeferredCheckHandler` for deferred docstring checks whose data has the named type.
 
@@ -381,6 +384,14 @@ the Lean source code.
 ## builtin_env_linter
  Use this declaration as a linting test in `lake builtin-lint`
 
+## builtin_fmt
+ (builtin) Register an Fmt formatter for a syntax node kind.
+
+## builtin_fmt_sticky_term
+ (builtin) Marks a function of type `Lean.Fmt.StickyTermFn` that determines whether a term propagates the stickiness of its right-hand side in applications.
+Adds the `@[{builtin_}fmt_sticky_term]` attribute, which is applied to declarations of type
+`StickyTermFn` for use in the formatting of applications.
+
 ## builtin_formatter
  (builtin) Register a formatter for a parser.
 Registers a formatter for a parser.
@@ -407,6 +418,9 @@ other inductive type commands. This attribute is mostly used internally for `ind
 `structure`.
 
 An inductive type elaborator should have type `Lean.Elab.Command.InductiveElabDescr`.
+
+## builtin_infix_fmt
+ (builtin) Register an Fmt infix operation formatter for a syntax node kind.
 
 ## builtin_init
  initialization procedure for global references
@@ -444,6 +458,9 @@ for parenthesizing syntax of kind `k`.
 
 ## builtin_prio_parser
  Builtin parser
+
+## builtin_quantifier_fmt
+ (builtin) Register an Fmt quantifier formatter for a syntax node kind.
 
 ## builtin_quot_precheck
  (builtin) Register a double backtick syntax quotation pre-check.
@@ -698,6 +715,13 @@ directly.
 ## command_parser
  parser
 
+## comment_collector
+ Registers a function of type `Lean.Fmt.CommentCollector` that determines the syntax ranges that the comments of the syntax nodes it is responsible for are associated with.
+Adds the `@[comment_collector]` attribute, which is applied to declarations of type
+`Lean.Fmt.CommentCollector` to make them determine the syntax ranges that the comments of the
+syntax nodes they are responsible for are associated with. Its optional argument is the collector's
+priority, which defaults to `1000`; see `addBuiltinCommentCollector`.
+
 ## compactness
  The `[compactness]` attribute is used to annotate declarations.When applied to an equational theorem, `[compactness =]`, `[compactness =_]`, or `[compactness _=_]`will mark the theorem for use in heuristic instantiations by the `compactness` tactic,
       using respectively the left-hand side, the right-hand side, or both sides of the theorem.When applied to a function, `[compactness =]` automatically annotates the equational theorems associated with that function.When applied to a theorem `[compactness ←]` will instantiate the theorem whenever it encounters the conclusion of the theorem
@@ -751,6 +775,9 @@ with
   | .nil => 0
   | .cons _ l => l.length + 1
 ```
+
+## conditional_fmt
+ Register an Fmt conditional formatter for a syntax node kind.
 
 ## congr
  congruence theorem
@@ -1047,6 +1074,21 @@ A simp set for the `fin_omega` wrapper around `omega`.
  simproc set for fin_omega_proc
 Simplification procedure
 
+## fmt
+ Register an Fmt formatter for a syntax node kind.
+
+## fmt_provider
+ Registers a function of type `Lean.Fmt.FmtProvider` that determines the formatters of the syntax node kinds it is responsible for.
+Adds the `@[fmt_provider]` attribute, which is applied to declarations of type
+`Lean.Fmt.FmtProvider` to make them determine the formatters of the syntax node kinds they are
+responsible for. Its optional argument is the provider's priority, which defaults to `1000`; see
+`addBuiltinFmtProvider` for the priorities used by core.
+
+## fmt_sticky_term
+ Marks a function of type `Lean.Fmt.StickyTermFn` that determines whether a term propagates the stickiness of its right-hand side in applications.
+Adds the `@[{builtin_}fmt_sticky_term]` attribute, which is applied to declarations of type
+`StickyTermFn` for use in the formatting of applications.
+
 ## formatter
  Register a formatter for a parser.
 Registers a formatter for a parser.
@@ -1272,6 +1314,9 @@ other inductive type commands. This attribute is mostly used internally for `ind
 `structure`.
 
 An inductive type elaborator should have type `Lean.Elab.Command.InductiveElabDescr`.
+
+## infix_fmt
+ Register an Fmt infix operation formatter for a syntax node kind.
 
 ## inherit_doc
  inherit documentation from a specified declaration
@@ -1831,6 +1876,9 @@ which gives a well-behaved division.
  simproc set for qify_simps_proc
 Simplification procedure
 
+## quantifier_fmt
+ Register an Fmt quantifier formatter for a syntax node kind.
+
 ## quot_precheck
  Register a double backtick syntax quotation pre-check.
 Registers a double backtick syntax quotation pre-check.
@@ -2123,6 +2171,11 @@ Notice that `VectorSpace` is not a class; the `variable?` command allows non-cla
 
 ## vcgen_simp
  simp theorems used by vcgen
+
+## wait_for_cancel_once
+ test helper: spawn a task that waits for its cancellation
+Like `wait_for_cancel_once_async` but as an attribute, i.e. run after elaboration of the definition
+body.
 
 ## weak_specialize
  mark type for weak specialization: instances are only specialized when another argument already triggers specialization

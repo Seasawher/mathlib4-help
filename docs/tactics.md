@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `44f637c4c4a342a4cfab093181a93c50b4a66a52`
+Mathlib version: `36f4f7dac47c036a8e9019f2784114768389b5f1`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -1326,7 +1326,8 @@ the `bv.ac_nf` option.
 `bv_decide types [T₁, ..., Tₙ]` restricts the analysis of structures and enum inductives to
 `T₁, ..., Tₙ`, treating all other ones as opaque variables.
 
-Note: `bv_decide` trusts the correctness of the code generator and adds a axioms asserting its result.
+Note: `bv_decide` trusts the correctness of the code generator and adds axioms asserting its
+result. Proofs using it are rejected by `lake comparator` and `lake check`.
 
 Note: include `import Std.Tactic.BVDecide`
 
@@ -2797,8 +2798,8 @@ example : False ∨ True := by
 Defined in: `Lean.Parser.Tactic.decide`
 
 `decide` attempts to prove the main goal (with target type `p`) by synthesizing an instance of `Decidable p`
-and then reducing that instance to evaluate the truth value of `p`.
-If it reduces to `isTrue h`, then `h` is a proof of `p` that closes the goal.
+and then reducing `decide p`, the `Bool` stored in that instance, to evaluate the truth value of `p`.
+If it reduces to `true`, then `of_decide_eq_true` turns this into a proof of `p` that closes the goal.
 
 The target is not allowed to contain local variables or metavariables.
 If there are local variables, you can first try using the `revert` tactic with these local variables to move them into the target,
@@ -2812,15 +2813,20 @@ Options:
 - `decide +kernel` uses kernel for reduction instead of the elaborator.
   It has two key properties: (1) since it uses the kernel, it ignores transparency and can unfold everything,
   and (2) it reduces the `Decidable` instance only once instead of twice.
-- `decide +native` uses the native code compiler (`#eval`) to evaluate the `Decidable` instance,
-  admitting the result via an axiom.
-  This can be significantly more efficient than using reduction, but it is at the cost of increasing the size
-  of the trusted code base.
-  Namely, it depends on the correctness of the Lean compiler and all definitions with an `@[implemented_by]` attribute.
+- `decide +native` evaluates the `Decidable` instance like `#eval` does,
+  using compiled code that follows `@[implemented_by]` and `@[extern]` implementations,
+  and asserts the result as a new axiom.
+  This axiom shows up in `#print axioms` for the proof and everything depending on it,
+  and makes `lake comparator` and `lake check` fail on them.
+  Declarations using it are rejected unless the option `trustEvalAsAxioms` is set.
+  This can be significantly more efficient than using reduction, at the cost of trusting
+  the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved,
+  including those introduced by `unsafe` terms.
   Like with `+kernel`, the `Decidable` instance is evaluated only once.
 
 Limitation: In the default mode or `+kernel` mode, since `decide` uses reduction to evaluate the term,
-`Decidable` instances defined by well-founded recursion might not work because evaluating them requires reducing proofs.
+`Decidable` instances that rely on well-founded recursion might not work: such definitions are irreducible
+by default, and evaluating them requires reducing proofs of well-foundedness.
 Reduction can also get stuck on `Decidable` instances with `Eq.rec` terms.
 These can appear in instances defined using tactics (such as `rw` and `simp`).
 To avoid this, create such instances using definitions such as `decidable_of_iff` instead.
@@ -2836,7 +2842,7 @@ Trying to prove a false proposition:
 ```lean
 example : 1 ≠ 1 := by decide
 /-
-tactic 'decide' proved that the proposition
+Tactic `decide` proved that the proposition
   1 ≠ 1
 is false
 -/
@@ -2849,11 +2855,12 @@ opaque unknownProp : Prop
 open scoped Classical in
 example : unknownProp := by decide
 /-
-tactic 'decide' failed for proposition
-  unknownProp
-since its 'Decidable' instance reduced to
+Tactic `decide` failed to reduce
+  @decide unknownProp (Classical.propDecidable unknownProp)
+to `true` or `false`.
+
+After unfolding the instance `Classical.propDecidable`, reduction got stuck at
   Classical.choice ⋯
-rather than to the 'isTrue' constructor.
 -/
 ```
 
@@ -3786,7 +3793,7 @@ Defined in: `Mathlib.Tactic.GCongr.tacticGcongr_discharger`
 
 `gcongr_discharger` is used by `gcongr` to discharge side goals.
 
-This is an extensible tactic using [`macro_rules`](https://lean-lang.org/doc/reference/4.37.0/find/?domain=Verso.Genre.Manual.section&name=tactic-macro-extension).
+This is an extensible tactic using [`macro_rules`](https://lean-lang.org/doc/reference/4.38.0-rc1/find/?domain=Verso.Genre.Manual.section&name=tactic-macro-extension).
 By default it calls `positivity` \(after importing the `positivity` tactic\).
 Example: ``macro_rules | `(tactic| gcongr_discharger) => `(tactic| positivity)``.
 
@@ -3999,7 +4006,7 @@ These engines work together to handle equality reasoning, apply known theorems,
 propagate new facts, perform case analysis, and run specialized solvers
 for domains like linear arithmetic and commutative rings.
 
-See [the reference manual's chapter on `grind`](https://lean-lang.org/doc/reference/4.37.0/find/?domain=Verso.Genre.Manual.section&name=grind-tactic) for more information.
+See [the reference manual's chapter on `grind`](https://lean-lang.org/doc/reference/4.38.0-rc1/find/?domain=Verso.Genre.Manual.section&name=grind-tactic) for more information.
 
 `grind` is *not* designed for goals whose search space explodes combinatorially,
 think large pigeonhole instances, graph‑coloring reductions, high‑order N‑queens boards,
@@ -5279,8 +5286,8 @@ optional arguments:
 * If `exfalso` is `false`, `linarith` will fail when the goal is neither an inequality nor `False`.
   \(`true` by default.\)
 
-* If `minimize` is `false`, `linarith?` will report all hypotheses appearing in its initial
-  proof without attempting to drop redundancies. \(`true` by default.\)
+* If `minimize` is `false`, `linarith?` will report all hypotheses that the certificate was
+  derived from, without attempting to drop redundancies. \(`true` by default.\)
 
 * `restrict_type` \(not yet implemented in mathlib4\)
   will only use hypotheses that are inequalities over `tp`. This is useful
@@ -5351,8 +5358,8 @@ optional arguments:
 * If `exfalso` is `false`, `linarith` will fail when the goal is neither an inequality nor `False`.
   \(`true` by default.\)
 
-* If `minimize` is `false`, `linarith?` will report all hypotheses appearing in its initial
-  proof without attempting to drop redundancies. \(`true` by default.\)
+* If `minimize` is `false`, `linarith?` will report all hypotheses that the certificate was
+  derived from, without attempting to drop redundancies. \(`true` by default.\)
 
 * `restrict_type` \(not yet implemented in mathlib4\)
   will only use hypotheses that are inequalities over `tp`. This is useful
@@ -5373,6 +5380,9 @@ final proof.  Use `linarith?!` for the higher-reducibility variant and set the
 `minimize` flag in the configuration to control whether greedy minimization is
 performed.
 
+The suggestion can only name hypotheses, so if a term argument such as `mul_pos h₁ h₂`
+is needed \(or is kept because `minimize := false`\), `linarith?` reports an error instead.
+
 ## linarith?!
 Defined in: `Mathlib.Tactic.tacticLinarith?!_`
 
@@ -5381,6 +5391,9 @@ the form `linarith only [...]` listing a minimized set of hypotheses used in the
 final proof.  Use `linarith?!` for the higher-reducibility variant and set the
 `minimize` flag in the configuration to control whether greedy minimization is
 performed.
+
+The suggestion can only name hypotheses, so if a term argument such as `mul_pos h₁ h₂`
+is needed \(or is kept because `minimize := false`\), `linarith?` reports an error instead.
 
 ## linear_combination
 Defined in: `Mathlib.Tactic.LinearCombination.linearCombination`
@@ -6835,15 +6848,21 @@ Defined in: `Lean.Parser.Tactic.nativeDecide`
 
 `native_decide` is a synonym for `decide +native`.
 It will attempt to prove a goal of type `p` by synthesizing an instance
-of `Decidable p` and then evaluating it to `isTrue ..`. Unlike `decide`, this
-uses `#eval` to evaluate the decidability instance.
+of `Decidable p` and then evaluating `decide p` to `true`. Unlike `decide`, this
+evaluates the instance like `#eval` does, using compiled code that follows
+`@[implemented_by]` and `@[extern]` implementations, and asserts the result as a new axiom.
+This axiom shows up in `#print axioms` for the proof and everything depending on it,
+and makes `lake comparator` and `lake check` fail on them.
+Declarations using it are rejected unless the option `trustEvalAsAxioms` is set.
 
-This should be used with care because it adds the entire lean compiler to the trusted
-part, and a new axiom will show up in `#print axioms` for theorems using
-this method or anything that transitively depends on them. Nevertheless, because it is
-compiled, this can be significantly more efficient than using `decide`, and for very
-large computations this is one way to run external programs and trust the result.
+This should be used with care because it trusts the Lean compiler and all
+`@[implemented_by]` and `@[extern]` implementations involved, including those introduced by
+`unsafe` terms, in addition to the kernel.
+Nevertheless, because it is compiled, this can be significantly more efficient than using
+`decide`, and for very large computations this is one way to run external programs and trust
+the result.
 ```lean
+set_option trustEvalAsAxioms true in
 example : (List.range 1000).length = 1000 := by native_decide
 ```
 
@@ -7621,6 +7640,19 @@ example {P : ℚ[X] → Prop} (h : P (X ^ 2 + X + C 4⁻¹)) : P ((X + C 2⁻¹)
   polynomial_nf at h ⊢
   exact h
 ```
+
+## polynomial_irred
+Defined in: `Mathlib.Tactic.PolynomialIrred.polynomialIrred`
+
+`polynomial_irred` proves a goal `Irreducible f` for an explicit polynomial `f : ℤ[X]`.
+
+```
+example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by polynomial_irred
+example : Irreducible (X ^ 20 - X - 1 : ℤ[X]) := by polynomial_irred (cert := .rabin 229)
+```
+
+The polynomial must be built from `X`, `C`, numerals, `+`, `-`, `*` and `^`, where `norm_num` can
+evaluate each exponent and each argument of `C` to a number.
 
 ## polynomial_nf
 Defined in: `Mathlib.Tactic.Polynomial.polynomialNF`
@@ -8905,6 +8937,13 @@ Defined in: `Lean.Parser.Tactic.show`
 
 `show t` finds the first goal whose target unifies with `t`. It makes that the main goal,
 performs the unification, and replaces the target with the unified version of `t`.
+
+## show_raw_term
+Defined in: `Lean.Parser.Tactic.showRawTerm`
+
+`show_raw_term tac` runs `tac` and suggests replacing it by `exact raw⟦ … ⟧` with the resulting
+proof term as a raw term (see `raw⟦ … ⟧`), or by `refine raw⟦ … ⟧` with the remaining goals as
+typed holes.
 
 ## show_term
 Defined in: `Lean.Parser.Tactic.showTerm`
@@ -10286,6 +10325,13 @@ the keyword is slated for removal. Alternatives after `invariants?` elaborate li
 Defined in: `MeasureTheory.tacticVolume_tac`
 
 The tactic `exact volume`, to be used in optional \(`autoParam`\) arguments.
+
+## wait_for_unblock_async
+Defined in: `Lean.Server.Test.Cancel.tacticWait_for_unblock_async`
+
+Spawns a `logSnapshotTask` that waits for `unblock` to be called, which is expected to happen in a
+subsequent document version that does not invalidate this tactic. Complains if cancellation token
+was set before unblocking, i.e. if the tactic was invalidated after all.
 
 ## whisker_simps
 Defined in: `Mathlib.Tactic.BicategoryCoherence.whisker_simps`
