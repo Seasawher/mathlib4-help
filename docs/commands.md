@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `44f637c4c4a342a4cfab093181a93c50b4a66a52`
+Mathlib version: `36f4f7dac47c036a8e9019f2784114768389b5f1`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -134,6 +134,7 @@ other contributors will find that their \(likely unrelated\) changes
 have pushed the declaration over the limit.
 `count_heartbeats in` will automatically suggest a `set_option maxHeartbeats` via "Try this:"
 using the least number of the form `2^k * 200000` that suffices.
+No suggestion is made under `set_option maxHeartbeats 0`, which means there is no limit.
 
 Note that the internal heartbeat counter accessible via `IO.getNumHeartbeats`
 has granularity 1000 times finer than the limits set by `set_option maxHeartbeats`.
@@ -344,6 +345,8 @@ Importing the `Lean.Elab.Command` module provides full capabilities.
 Due to unsoundness, `#eval` refuses to evaluate expressions that depend on `sorry`, even indirectly,
 since the presence of `sorry` can lead to runtime instability and crashes.
 This check can be overridden with the `#eval! e` command.
+The check covers the declarations of the current module and the compiled code of imported
+declarations, but not the proofs of imported declarations.
 
 Options:
 * If `eval.pp` is true (default: true) then tries to use `ToExpr` instances to make use of the
@@ -371,6 +374,8 @@ Importing the `Lean.Elab.Command` module provides full capabilities.
 Due to unsoundness, `#eval` refuses to evaluate expressions that depend on `sorry`, even indirectly,
 since the presence of `sorry` can lead to runtime instability and crashes.
 This check can be overridden with the `#eval! e` command.
+The check covers the declarations of the current module and the compiled code of imported
+declarations, but not the proofs of imported declarations.
 
 Options:
 * If `eval.pp` is true (default: true) then tries to use `ToExpr` instances to make use of the
@@ -1398,7 +1403,7 @@ Defined in: `Lean.Parser.Command.printSig`
 Defined in: `Lean.Parser.Command.printAxioms`
 
 Prints the axioms used by a declaration, directly or indirectly.
-Please consult [the reference manual](https://lean-lang.org/doc/reference/4.37.0/find/?domain=Verso.Genre.Manual.section&name=validating-proofs) to understand the significance of the output.
+Please consult [the reference manual](https://lean-lang.org/doc/reference/4.38.0-rc1/find/?domain=Verso.Genre.Manual.section&name=validating-proofs) to understand the significance of the output.
 
 ## \#print
 Defined in: `Lean.Parser.Command.printTacTags`
@@ -1427,6 +1432,12 @@ The command `#print opaques Classical.choice` shows that `Classical.choice` is i
 definition: it is an axiom. However, `#print opaques Classical.axiomOfChoice` returns nothing
 since it is a proposition, hence not computationally relevant. (The command `#print axioms` does
 reveal that `Classical.axiomOfChoice` depends on the `Classical.choice` axiom.)
+
+## \#print
+Defined in: `Lean.Parser.Command.printRaw`
+
+Prints the type and value of a declaration as raw terms (see `raw⟦ … ⟧`), for debugging.
+Attributes and other properties of the declaration are not shown.
 
 ## \#print
 Defined in: `Mathlib.PrintSorries.«command#printSorriesIn_»`
@@ -3033,6 +3044,9 @@ notation3 "MyList[" (x", "* => foldr (a b => MyList.cons a b) MyList.nil) "]" =>
 By default notation is unable to mention any variables defined using `variable`, but
 `local notation3` is able to use such local variables.
 
+The item `(noWs)` forbids whitespace before the next item, as in `syntax`. For example,
+`notation3:max μ (noWs) "[|" s "]" => cond μ s` parses `μ[|s]` but not `μ [|s]`.
+
 Use `notation3 (prettyPrint := false)` to keep the command from generating a pretty printer
 for the notation.
 
@@ -3320,6 +3334,15 @@ Defined in: `Lean.Parser.Command.registerTryTactic`
 An optional priority can be specified with `register_try?_tactic (priority := 500) tac`.
 Higher priority generators are tried first. The default priority is 1000.
 
+## reprove
+Defined in: `Lean.Elab.Command.reprove`
+
+Reproves a list of declarations with a given tactic sequence.
+
+```lean
+reprove theorem1 theorem2 theorem3 by simp
+```
+
 ## reset_grind_attrs%
 Defined in: `Lean.Parser.resetGrindAttrs`
 
@@ -3496,6 +3519,10 @@ Adds more documentation as an extension of the documentation for a given tactic.
 
 The extended documentation is placed in the command's docstring. It is shown as part of a bulleted
 list, so it should be brief.
+
+## test_extern
+Defined in: `Lean.testExternCmd`
+
 
 ## theorem_wanted
 Defined in: `«theorem_wanted»`
