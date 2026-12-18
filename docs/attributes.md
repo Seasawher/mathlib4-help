@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `ebe2be42f06099fe690bac4785355728c030ba37`
+Mathlib version: `44f637c4c4a342a4cfab093181a93c50b4a66a52`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -1071,30 +1071,31 @@ Simplification procedure
 
 ## gcongrAttr
  generalized congruence
-Attribute marking "generalized congruence" (`gcongr`) lemmas.  Such lemmas must have a
+Attribute marking "generalized congruence" \(`gcongr`\) lemmas.  Such lemmas must have a
 conclusion of a form such as `f x₁ y z₁ ∼ f x₂ y z₂`; that is, a relation between the application of
-a function to two argument lists, in which the "varying argument" pairs (here `x₁`/`x₂` and
-`z₁`/`z₂`) are all free variables. These lemmas are used by the `gcongr` and `grw` tactics.
+a function to two argument lists, in which the "varying argument" pairs \(here `x₁`/`x₂` and
+`z₁`/`z₂`\) are all free variables. These lemmas are used by the `gcongr` and `grw` tactics.
 
 The antecedents of such a lemma are classified as generating "main goals" if they are of the form
-`x₁ ≈ x₂` for some "varying argument" pair `x₁`/`x₂` (and a possibly different relation `≈` to `∼`),
-or more generally of the form `∀ i h h' j h'', f₁ i j ≈ f₂ i j` (say) for some "varying argument"
+`x₁ ≈ x₂` for some "varying argument" pair `x₁`/`x₂` \(and a possibly different relation `≈` to `∼`\),
+or more generally of the form `∀ i h h' j h'', f₁ i j ≈ f₂ i j` \(say\) for some "varying argument"
 pair `f₁`/`f₂`, where the arguments of `f₁` and `f₂` are the same list of variables which have to
-be bound by the preceding `∀`. (Other antecedents are considered to generate "side goals".)
+be bound by the preceding `∀`. \(Other antecedents are considered to generate "side goals".\)
 
 If a lemma such as `add_le_add : a ≤ b → c ≤ d → a + c ≤ b + d` has been tagged with `gcongr`,
-then a direct consequence like `a ≤ b → a + c ≤ b + c` does _not_ need to be tagged.
+then a direct consequence like `a ≤ b → a + c ≤ b + c` does *not* need to be tagged.
 However, if a more specific lemma has fewer side conditions, it should also be tagged with `gcongr`.
 For example, `mul_le_mul_of_nonneg_right` and `mul_le_mul_of_nonneg_left` are both tagged.
 
 * `gcongr only` relaxes some checks that ensure that the lemma is suitable for use in `grw`.
   So, a lemma tagged `gcongr only` is not used by `grw`, but it may still be used by `gcongr`.
+
 * `gcongr strict` lets you tag lemmas where the conclusion relates two different constants,
   instead of a constant with itself.
   This allows `grw` to replace one constant with another while doing a rewrite.
-  In particular, we use this to have special support for rewriting with strict inequalities (`<`).
+  In particular, we use this to have special support for rewriting with strict inequalities \(`<`\).
   This is done by applying `gcongr strict` to `lt_of_lt_of_le`, which has the conclusion
-  `b ≤ c → a < c` that relates `LE.le` with `LT.lt` (and similarly for `lt_of_lt_of_le'`).
+  `b ≤ c → a < c` that relates `LE.le` with `LT.lt` \(and similarly for `lt_of_lt_of_le'`\).
   As a result, a rewrite with a strict inequality can turn `<` into `≤`, or `≤` into `<`,
   depending on whether this appears in positive or negative position.
 
@@ -1741,8 +1742,8 @@ Simplification procedure
 ## polynomial_post
  The `polynomial_post` simp attribute uses postprocessing lemmas to turn `algebraMap`s into more specialized functions.
 `polynomial_post` marks a theorem to be used by the `polynomial_nf` tactic as a postprocessing
-lemma. Used only by polynomial_nf. These serve the purpose of rewriting expressions in `algebra`
-normal form into a more readable form. e.g. `a • X` -> `algebraMap _ _ a * X` -> `C a * X`.
+lemma. Used only by `polynomial_nf`. These serve the purpose of rewriting expressions in `algebra`
+normal form into a more readable form. e.g. `a • X` -\> `algebraMap _ _ a * X` -\> `C a * X`.
 
 ## polynomial_pre
  The `polynomial_pre` simp attribute uses preprocessing lemmas to turn specialized functions into `algebraMap`s
@@ -1787,7 +1788,8 @@ Simplification procedure
 The `push` attribute is used to tag lemmas that "push" a constant into an expression.
 
 For example:
-```lean
+
+```
 @[push] theorem log_mul (hx : x ≠ 0) (hy : y ≠ 0) : log (x * y) = log x + log y
 @[push] theorem log_abs : log |x| = log x
 
@@ -1797,8 +1799,8 @@ For example:
 @[push] theorem not_le : ¬a ≤ b ↔ b < a
 ```
 
-Note that some `push` lemmas don't push the constant away from the head (`log_abs`) and
-some `push` lemmas cancel the constant out (`not_not` and `not_le`).
+Note that some `push` lemmas don't push the constant away from the head \(`log_abs`\) and
+some `push` lemmas cancel the constant out \(`not_not` and `not_le`\).
 For the other lemmas that are "genuine" `push` lemmas, a `pull` attribute is automatically added
 in the reverse direction. To not add a `pull` tag, use `@[push only]`.
 
@@ -2099,14 +2101,16 @@ This affects both elaboration and delaboration.
 ## variable_alias
  Attribute to record aliases for the `variable?` command.
 Attribute to record aliases for the `variable?` command. Aliases are structures that have no
-fields, and additional typeclasses are recorded as _arguments_ to the structure.
+fields, and additional typeclasses are recorded as *arguments* to the structure.
 
 Example:
-```lean
+
+```
 @[variable_alias]
 structure VectorSpace (k V : Type*)
   [Field k] [AddCommGroup V] [Module k V]
 ```
+
 Then `variable? [VectorSpace k V]` ensures that these three typeclasses are present in
 the current scope. Notice that it's looking at the arguments to the `VectorSpace` type
 constructor. You should not have any fields in `variable_alias` structures.
