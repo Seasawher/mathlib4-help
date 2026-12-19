@@ -1,6 +1,6 @@
 # Options
 
-Mathlib version: `36f4f7dac47c036a8e9019f2784114768389b5f1`
+Mathlib version: `3b556f815b813d7d43e156c4ffc2c07abb413ce0`
 
 ## Elab.async
 type: `Bool`
@@ -1493,7 +1493,7 @@ type: `Bool`
 
 default: `false`
 
-enable the cases linter
+deprecated: use the `linter.deprecated.syntax` option instead
 
 ## linter.style.cdot
 type: `Bool`
@@ -1584,7 +1584,7 @@ type: `Bool`
 
 default: `false`
 
-enable the induction linter
+deprecated: use the `linter.deprecated.syntax` option instead
 
 ## linter.style.lambdaSyntax
 type: `Bool`
@@ -1682,7 +1682,7 @@ type: `Bool`
 
 default: `false`
 
-enable the refine linter
+deprecated: use the `linter.deprecated.syntax` option instead
 
 ## linter.style.setOption
 type: `Bool`
@@ -2964,7 +2964,7 @@ Number of results requested from statesearch (default 6)
 ## statesearch.revision
 type: `String`
 
-default: `"v4.38.0-rc1"`
+default: `"v4.38.0-rc2"`
 
 Revision of LeanStateSearch to use
 
