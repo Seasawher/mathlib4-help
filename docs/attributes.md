@@ -1,6 +1,6 @@
 # Attributes
 
-Mathlib version: `36f4f7dac47c036a8e9019f2784114768389b5f1`
+Mathlib version: `3b556f815b813d7d43e156c4ffc2c07abb413ce0`
 
 ## PolyInferBaseAttr
  adds a polynomial extension that infers the base ring of a polynomial-like type
@@ -329,7 +329,7 @@ special casing. If the term is an `Expr.mdata` with a single key `k`, `mdata.k` 
  (builtin) control info inference elaborator
 Registers a `ControlInfo` inference handler for the given `doElem` syntax node kind.
 
-A handler should have type `ControlInfoHandler` (i.e. `DoElem → TermElabM ControlInfo`).
+A handler should have type `ControlInfoHandler` (i.e. `DoElem → InferControlInfo.InferM ControlInfo`).
 For pure handlers, use `fun stx => return ControlInfo.pure`.
 
 ## builtin_doElem_elab
@@ -872,7 +872,7 @@ special casing. If the term is an `Expr.mdata` with a single key `k`, `mdata.k` 
  control info inference elaborator
 Registers a `ControlInfo` inference handler for the given `doElem` syntax node kind.
 
-A handler should have type `ControlInfoHandler` (i.e. `DoElem → TermElabM ControlInfo`).
+A handler should have type `ControlInfoHandler` (i.e. `DoElem → InferControlInfo.InferM ControlInfo`).
 For pure handlers, use `fun stx => return ControlInfo.pure`.
 
 ## doElem_elab
