@@ -1,6 +1,6 @@
 # Options
 
-Mathlib version: `3b556f815b813d7d43e156c4ffc2c07abb413ce0`
+Mathlib version: `6399571e4b113b940d98cb355d26a333b5bddaa8`
 
 ## Elab.async
 type: `Bool`
@@ -1571,6 +1571,13 @@ type: `String`
 default: `"Released under Apache 2.0 license as described in the file LICENSE."`
 
 The text required as the second line of the copyright header.
+
+## linter.style.inSection
+type: `Bool`
+
+default: `false`
+
+enable the linter against commands scoped with `in section`
 
 ## linter.style.includeStr
 type: `Bool`
