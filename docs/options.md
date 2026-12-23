@@ -1,6 +1,6 @@
 # Options
 
-Mathlib version: `36878561658c0677ba31eeff99ee19d71aa02b39`
+Mathlib version: `30039a26fb8ea40e9be6857b39d8e5c48a858aa8`
 
 ## Elab.async
 type: `Bool`
@@ -1661,14 +1661,14 @@ type: `Bool`
 
 default: `false`
 
-enable the native-evaluation linter
+deprecated: Lean now checks for native computation by default
 
 ## linter.style.nativeDecide
 type: `Bool`
 
 default: `false`
 
-deprecated: use the `linter.style.native` option instead
+deprecated: Lean now checks for native computation by default
 
 ## linter.style.numericProjections
 type: `Bool`
