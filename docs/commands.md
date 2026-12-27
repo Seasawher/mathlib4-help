@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `28937b8d861110361b10e1743d8059f5ce64e728`
+Mathlib version: `4aa7503215f29fd4a4d3c79d2f0890c9bac3c96c`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
@@ -285,14 +285,16 @@ or declaration type \(for definitions, structures, instances, etc.\) after each 
 ## \#do
 Defined in: `Batteries.Tactic.DoCommand.doCommand`
 
-`#do code` runs `code` with access to all variables from previous `#do` (and `#do_meta`)
+`#do code` runs `code` with access to all variables from previous `#do` \(and `#do_meta`\)
 invocations. Example:
-```lean
+
+```
 #do let x ← IO.rand 0 100
 -- these will both print the same number
 #do IO.println x
 #do IO.println x
 ```
+
 This command can be used to run expensive computations once and refer to them later.
 
 For `#do`, the body is run in the `CommandElabM` monad. For an alternative where computations run
@@ -308,12 +310,14 @@ Defined in: `Batteries.Tactic.DoCommand.doMetaCommand`
 
 `#do_meta code` runs `code` with access to all variables from previous `#do` and `#do_meta`
 invocations in the `MetaM` monad. Example:
-```lean
+
+```
 #do_meta let x ← IO.rand 0 100
 -- these will both print the same number
 #do_meta IO.println x
 #do_meta IO.println x
 ```
+
 This command can be used to run expensive computations once and refer to them later.
 
 For an alternative where computations run in `CommandElabM`, use `#do`.
@@ -824,16 +828,19 @@ Defined in: `Batteries.Tactic.«command#help_Cat+______»`
 The command `#help cat C` shows all syntaxes that have been defined in syntax category `C` in the
 current environment.
 Each syntax has a format like:
-```lean
+
+```
 ## first
 Defined in: `Parser.tactic.first`
 
   `first | tac | ...` runs each `tac` until one succeeds, or else fails.
 ```lean
+
 The quoted string is the leading token of the syntax, if applicable. It is followed by the full
-name of the syntax (which you can also click to go to the definition), and the documentation.
+name of the syntax \(which you can also click to go to the definition\), and the documentation.
 
 * The form `#help cat C id` will show only attributes that begin with `id`.
+
 * The form `#help cat+ C` will also show information about any `macro`s and `elab`s
   associated to the listed syntaxes.
 
@@ -846,15 +853,17 @@ See `#help cat` for more information.
 ## \#help
 Defined in: `Batteries.Tactic.«command#help_AttrAttribute___»`
 
-The command `#help attribute` (or the short form `#help attr`) shows all attributes that have been
+The command `#help attribute` \(or the short form `#help attr`\) shows all attributes that have been
 defined in the current environment.
 Each attribute has a format like:
-```lean
+
+```
 [inline]: mark definition to always be inlined
 ```
+
 This says that `inline` is an attribute that can be placed on definitions like
-`@[inline] def foo := 1`. (Individual attributes may have restrictions on where they can be
-applied; see the attribute's documentation for details.) Both the attribute's `descr` field as well
+`@[inline] def foo := 1`. \(Individual attributes may have restrictions on where they can be
+applied; see the attribute's documentation for details.\) Both the attribute's `descr` field as well
 as the docstring will be displayed here.
 
 The form `#help attr id` will show only attributes that begin with `id`.
@@ -874,12 +883,14 @@ Defined in: `Batteries.Tactic.«command#help_Cats___»`
 The command `#help cats` shows all syntax categories that have been defined in the
 current environment.
 Each syntax has a format like:
-```lean
+
+```
 category command [Lean.Parser.initFn✝]
 ```
+
 The name of the syntax category in this case is `command`, and `Lean.Parser.initFn✝` is the
-name of the declaration that introduced it. (It is often an anonymous declaration like this,
-but you can click to go to the definition.) It also shows the doc string if available.
+name of the declaration that introduced it. \(It is often an anonymous declaration like this,
+but you can click to go to the definition.\) It also shows the doc string if available.
 
 The form `#help cats id` will show only syntax categories that begin with `id`.
 
@@ -900,11 +911,13 @@ Defined in: `Batteries.Tactic.«command#help_Option___»`
 
 The command `#help option` shows all options that have been defined in the current environment.
 Each option has a format like:
-```lean
+
+```
 option pp.all : Bool := false
   (pretty printer) display coercions, implicit parameters, proof terms, fully qualified names,
   universe, and disable beta reduction and notations during pretty printing
 ```
+
 This says that `pp.all` is an option which can be set to a `Bool` value, and the default value is
 `false`. If an option has been modified from the default using e.g. `set_option pp.all true`,
 it will appear as a `(currently: true)` note next to the option.
@@ -1109,7 +1122,7 @@ You can modify the LeanSearch URL by setting the `LEANSEARCHCLIENT_LEANSEARCH_AP
 ## \#lint
 Defined in: `Batteries.Linter.«command#lint+-*Only___»`
 
-The command `#lint` runs the linters on the current file (by default).
+The command `#lint` runs the linters on the current file \(by default\).
 
 `#lint only someLinter` can be used to run only a single linter.
 
@@ -1374,7 +1387,7 @@ the namespace `foo`.
 
 For example, the command below will print out definitions in the `List` namespace:
 
-```lean
+```
 #print prefix List
 ```
 
@@ -1382,18 +1395,20 @@ For example, the command below will print out definitions in the `List` namespac
 options for filtering names and formatting.   For example,
 `#print prefix` by default excludes internal names, but this can be controlled
 via config:
-```lean
-#print prefix (config := {internals := true}) List
+
+```
+#print prefix +internals List
 ```
 
 By default, `#print prefix` prints the type after each name.  This can be controlled
 by setting `showTypes` to `false`:
-```lean
-#print prefix (config := {showTypes := false}) List
+
+```
+#print prefix -showTypes List
 ```
 
 The complete set of flags can be seen in the documentation
-for `Lean.Elab.Command.PrintPrefixConfig`.
+for `Batteries.Tactic.PrintPrefixConfig`.
 
 ## \#print
 Defined in: `Lean.Parser.Command.printSig`
@@ -1430,8 +1445,8 @@ when the input stream is unbounded.
 
 The command `#print opaques Classical.choice` shows that `Classical.choice` is itself an opaque
 definition: it is an axiom. However, `#print opaques Classical.axiomOfChoice` returns nothing
-since it is a proposition, hence not computationally relevant. (The command `#print axioms` does
-reveal that `Classical.axiomOfChoice` depends on the `Classical.choice` axiom.)
+since it is a proposition, hence not computationally relevant. \(The command `#print axioms` does
+reveal that `Classical.axiomOfChoice` depends on the `Classical.choice` axiom.\)
 
 ## \#print
 Defined in: `Lean.Parser.Command.printRaw`
@@ -1465,6 +1480,7 @@ For example, `#print axioms bar'` below shows that `bar'` depends on `Classical.
 why. `#print dependents Classical.choice` says that `bar'` depends on `Classical.choice` because
 it uses `foo` and `foo` uses `Classical.em`. `bar` is not listed because it is proved without using
 `Classical.choice`.
+
 ```
 import Batteries.Tactic.PrintDependents
 
@@ -1677,7 +1693,8 @@ Defined in: `Batteries.Tactic.ShowUnused.«command#show_unused___»`
 `#show_unused decl1 decl2 ..` will highlight every theorem or definition in the current file
 not involved in the definition of declarations `decl1`, `decl2`, etc. The result is shown
 both in the message on `#show_unused`, as well as on the declarations themselves.
-```lean
+
+```
 def foo := 1
 def baz := 2
 def bar := foo
@@ -2248,23 +2265,24 @@ Defined in: `«def_wanted»`
 
 This construction would be a welcome contribution to the library!
 
-The syntax mirrors `theorem_wanted` but admits any `Sort` (not just `Prop`). It accepts the same
+The syntax mirrors `theorem_wanted` but admits any `Sort` \(not just `Prop`\). It accepts the same
 `❰…❱` bracket syntax for cross-referencing earlier `theorem_wanted` or `def_wanted` declarations,
 including parametrised ones — `❰foo❱ x y` applies `foo`'s parameters. A body without any `❰…❱`
 reference is rejected with an actionable "Try this:" suggesting `def`.
 
-A **bodyless** `def_wanted` records an opaque placeholder of type `... → DefWanted type` (a hole). A
+A **bodyless** `def_wanted` records an opaque placeholder of type `... → DefWanted type` \(a hole\). A
 `def_wanted` **with a body** is instead emitted as a genuine `@[reducible]` definition of type
-`... → DerivedWanted type` (carrying the body), so `❰foo❱` inlines it and is definitionally equal to
+`... → DerivedWanted type` \(carrying the body\), so `❰foo❱` inlines it and is definitionally equal to
 its body — letting you derive honest accessors and data on top of opaque holes. The `DerivedWanted`
 wrapper keeps it from being used directly as a value of `type`; only `❰…❱` accesses it. Either
-way no `axiom`/`sorry` is introduced (see the module docstring).
+way no `axiom`/`sorry` is introduced \(see the module docstring\).
 
-Modifiers (such as `@[simp]`) are accepted for syntactic compatibility with `def` but are
+Modifiers \(such as `@[simp]`\) are accepted for syntactic compatibility with `def` but are
 currently ignored.
 
 Typical usage:
-```lean
+
+```
 def_wanted decision_procedure (n : Nat) : Decidable (Nat.Prime n)
 
 def_wanted prime_dec_3 : Decidable (Nat.Prime 3) := ❰decision_procedure❱ 3
@@ -2838,24 +2856,25 @@ Defined in: `«instance_wanted»`
 
 This typeclass instance would be a welcome contribution to the library!
 
-The syntax mirrors `instance` (the name is optional, auto-generated from the class head if
-absent) and the payload must be a typeclass. The placeholder is recorded as
+The syntax mirrors `instance` \(the name is optional, auto-generated from the class head if
+absent\) and the payload must be a typeclass. The placeholder is recorded as
 `DefWanted (TheClass …)` like `def_wanted`, but additionally the declared name is registered so a
 subsequent `theorem_wanted` / `def_wanted` / `instance_wanted` can use it via typeclass synth
 without an explicit `❰…❱` reference — matching the auto-availability of regular `instance`
 declarations.
 
-Inclusion is **on use** (like `variable [inst]`): a later declaration carries a `[d_…]` binder
+Inclusion is **on use** \(like `variable [inst]`\): a later declaration carries a `[d_…]` binder
 for an earlier `instance_wanted` only when its statement or body actually uses it. A declaration
 that does
 not need the instance does not carry it, so unrelated instances do not accumulate as a file grows.
 The registration is **module-scoped and order-sensitive**: only `instance_wanted`s declared earlier
 in the current file are candidates. Registrations persist across `section` / `namespace` boundaries
-within the file and are dropped at module boundaries (the placeholder defs are `private`, so
-nothing propagates to importers).
+within the file and are dropped at module boundaries \(the placeholder defs are `private`, so
+nothing propagates to importers\).
 
 Typical usage:
-```lean
+
+```
 def_wanted Jacobian (C : Over (Spec (.of k))) [IsProper C.hom] : Over (Spec (.of k))
 
 instance_wanted : GrpObj (❰Jacobian❱ C)
@@ -2888,13 +2907,15 @@ Defined in: `Batteries.Util.LibraryNote.commandLibrary_note___`
 `library_note «my note» /-- documentation -/` creates a library note named `my note`
 in the `LibraryNote` namespace, whose content is `/-- documentation -/`.
 This can then be cross-referenced using
+
 ```
 -- See note [some tag]
 ```
+
 in doc-comments.
 You can access the contents using, for example, `#print LibraryNote.my_note`.
-(Note: spaces in the name are converted to underscores in the declaration name for
-compatibility with the Lean export format.)
+\(Note: spaces in the name are converted to underscores in the declaration name for
+compatibility with the Lean export format.\)
 Use `#help note "some tag"` to display all notes with the tag `"some tag"` in the infoview.
 This command can be imported from Batteries.Tactic.HelpCmd .
 
@@ -3067,7 +3088,7 @@ Defined in: `Lean.Elab.Command.openPrivate`
 The command `open private a b c in foo bar` will look for private definitions named `a`, `b`, `c`
 in declarations `foo` and `bar` and open them in the current scope. This does not make the
 definitions public, but rather makes them accessible in the current section by the short name `a`
-instead of the (unnameable) internal name for the private declaration, something like
+instead of the \(unnameable\) internal name for the private declaration, something like
 `_private.Other.Module.0.Other.Namespace.foo.a`, which cannot be typed directly because of the `0`
 name component.
 
@@ -3196,8 +3217,8 @@ Defined in: `Lean.Parser.Command.mixfix`
 ## proof_wanted
 Defined in: `«proof_wanted»`
 
-`proof_wanted` is a synonym for `theorem_wanted`; see its documentation. (It is expected to be
-deprecated in favour of `theorem_wanted` eventually.)
+`proof_wanted` is a synonym for `theorem_wanted`; see its documentation. \(It is expected to be
+deprecated in favour of `theorem_wanted` eventually.\)
 
 ## recall
 Defined in: `Lean.Parser.Command.recallCmd`
@@ -3500,7 +3521,7 @@ Defined in: `commandSuppress_compilation`
 
 Replacing `def` and `instance` by `noncomputable def` and `noncomputable instance`, designed
 to disable the compiler in a given file or a given section.
-This is a hack to work around https://github.com/leanprover-community/mathlib4/issues/7103.
+This is a hack to work around [https://github.com/leanprover-community/mathlib4/issues/7103](https://github.com/leanprover-community/mathlib4/issues/7103).
 Note that it does not work with `notation3`. You need to prefix such a notation declaration with
 `unsuppress_compilation` if `suppress_compilation` is active.
 
@@ -3531,11 +3552,11 @@ This proof would be a welcome contribution to the library!
 
 The syntax of `theorem_wanted` declarations is just like that of `theorem`. Without `:=` and a
 proof body it records a wanted theorem; with one it records a partial proof that still depends on
-other wanted lemmas. Lean checks that `theorem_wanted` declarations are well-formed (e.g. it
+other wanted lemmas. Lean checks that `theorem_wanted` declarations are well-formed \(e.g. it
 ensures that all the mentioned names are in scope, and that the theorem statement is a valid
-proposition), and records a private placeholder declaration of type `... → ProofWanted statement`.
+proposition\), and records a private placeholder declaration of type `... → ProofWanted statement`.
 
-Modifiers (such as `@[simp]`) are accepted for syntactic compatibility with `theorem` but are
+Modifiers \(such as `@[simp]`\) are accepted for syntactic compatibility with `theorem` but are
 currently ignored.
 
 `proof_wanted` is a synonym for `theorem_wanted`.
@@ -3547,11 +3568,12 @@ parametrised `foo : ∀ args, ProofWanted _`, the binder type is itself Π-quant
 y` applies the parameter to `x y`. `❰foo❱` only resolves names within the current file, since
 the placeholders are `private`.
 
-A body must reference at least one `❰…❱` (in the statement or the body); otherwise the body is
+A body must reference at least one `❰…❱` \(in the statement or the body\); otherwise the body is
 a complete proof and the declaration should be a `theorem`.
 
 Typical usage:
-```lean
+
+```
 -- A parameterless wanted fact:
 theorem_wanted size_of_two_pushes_onto_empty :
     ((#[] : Array Nat).push 1 |>.push 2).size = 2
