@@ -1,6 +1,6 @@
 # Tactics
 
-Mathlib version: `8d19eae589817ec2b0ca60d99a44f54e99be7b3c`
+Mathlib version: `dc9f283a69ca34dc8a371dc1d4b94178feb1ad17`
 
 ## \#adaptation_note
 Defined in: `«tactic#adaptation_note_»`
@@ -1260,7 +1260,7 @@ An example use case is
 ```
 -- Calc example: A weak lower bound for `z ↦ z^2 + c`
 lemma le_sqr_add (c z : ℝ) (cz : ‖c‖ ≤ ‖z‖) (z3 : 3 ≤ ‖z‖) :
-    2 * ‖z‖ ≤ ‖z^2 + c‖ := by
+    2 * ‖z‖ ≤ ‖z^2 + c‖ :=
   calc ‖z^2 + c‖
     _ ≥ ‖z^2‖ - ‖c‖ := by bound
     _ ≥ ‖z^2‖ - ‖z‖ := by  bound
