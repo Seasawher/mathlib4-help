@@ -1,6 +1,6 @@
 # Commands
 
-Mathlib version: `dc9f283a69ca34dc8a371dc1d4b94178feb1ad17`
+Mathlib version: `24cd3b96dec7c2cc931a5f7af4d0d55629330e16`
 
 ## \#adaptation_note
 Defined in: `adaptationNoteCmd`
